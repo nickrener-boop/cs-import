@@ -150,6 +150,26 @@
   .busy { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:var(--brand); color:#fff; padding:10px 16px; border-radius:12px; z-index:15; display:flex; gap:10px; align-items:center; box-shadow:0 8px 24px rgba(0,0,0,.2); }
   .busy .spinner { border-color: rgba(255,255,255,.35); border-top-color:#fff; }
   @media (max-width: 720px) { .hide-sm { display:none; } }
+
+  input[type=number], input[type=url] { padding:9px 11px; border:1px solid #c9ced6; border-radius:10px; font:inherit; background:#fff; color:var(--ink); }
+  textarea { padding:9px 11px; border:1px solid #c9ced6; border-radius:10px; font:inherit; width:100%; min-height:70px; resize:vertical; }
+  .mgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+  .mtile { border:1px solid var(--line); border-radius:12px; padding:6px; background:#fff; position:relative; cursor:grab; }
+  .mtile.drag { opacity:.4; } .mtile.over { outline:2px dashed var(--blue); } .mtile.del { opacity:.35; }
+  .mtile .mimg { width:100%; aspect-ratio:1; object-fit:contain; background:#f4f5f7; border-radius:8px; display:block; }
+  .mtile .mvid { width:100%; aspect-ratio:1; display:flex; align-items:center; justify-content:center; background:#1f2933; color:#fff; border-radius:8px; font-weight:700; }
+  .mtile input, .mtile select { width:100%; margin-top:5px; padding:5px 7px; font-size:12px; }
+  .mtile .mx { position:absolute; top:10px; right:10px; border:0; background:rgba(255,255,255,.92); border-radius:50%; width:26px; height:26px; cursor:pointer; font-size:15px; line-height:1; box-shadow:0 1px 3px rgba(0,0,0,.2); }
+  .mtile .mpos { position:absolute; top:10px; left:10px; background:var(--brand); color:#fff; font-size:11px; padding:1px 7px; border-radius:10px; }
+  .madd { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px; }
+  .score { display:inline-flex; align-items:center; justify-content:center; min-width:44px; padding:2px 8px; border-radius:20px; font-weight:750; font-size:12px; }
+  .s-hi { background:var(--greenbg); color:var(--green); } .s-mid { background:var(--amberbg); color:var(--amber); } .s-lo { background:var(--redbg); color:var(--red); }
+  .checks { list-style:none; padding:0; margin:8px 0 0; font-size:13px; } .checks li { padding:2px 0; } .checks .ok { color:var(--green); } .checks .no { color:var(--red); }
+  .counter { float:right; color:var(--muted); font-size:12px; font-weight:500; } .counter.over { color:var(--red); font-weight:700; }
+  .gprev { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-top:14px; background:#fff; max-width:640px; }
+  .gprev .u { color:#1a6a2e; font-size:12px; } .gprev .t { color:#1a0dab; font-size:18px; line-height:1.3; margin:2px 0; } .gprev .d { color:#4d5156; font-size:13px; }
+  .issue { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  .issue:last-child { border-bottom:0; }
 </style>
 </head>
 <body>
@@ -159,6 +179,7 @@
   <symbol id="i-folder" viewBox="0 0 20 20"><path fill="currentColor" d="M2 4.5A1.5 1.5 0 0 1 3.5 3h4l2 2h7A1.5 1.5 0 0 1 18 6.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 2 15.5z"/></symbol>
   <symbol id="i-up" viewBox="0 0 20 20"><path fill="currentColor" d="M10 2.5 5 7.5h3.2V13h3.6V7.5H15zM3 14.5h2v2h10v-2h2v3.5H3z"/></symbol>
   <symbol id="i-help" viewBox="0 0 20 20"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16m.1 12.8a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2m1.6-5.2c-.8.5-1 .8-1 1.5H9c0-1.3.5-1.9 1.4-2.5.7-.4.9-.7.9-1.2 0-.6-.5-1-1.2-1-.8 0-1.3.5-1.3 1.2H7.1C7.1 6 8.4 5 10.1 5S13 6 13 7.4c0 1-.5 1.6-1.3 2.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16m-1.2 11.6-3.4-3.4 1.4-1.4 2 2 4.6-4.6 1.4 1.4z"/></symbol>
   <symbol id="i-ext" viewBox="0 0 20 20"><path fill="currentColor" d="M11 3h6v6h-2V6.4l-6.3 6.3-1.4-1.4L13.6 5H11zM4 5h5v2H5v8h8v-4h2v6H4z"/></symbol>
 </svg>
 
@@ -166,7 +187,7 @@
   <div class="top">
     <div class="brand">
       <div class="logo">C<span>&amp;</span>S</div>
-      <div><h1>Productbeheer</h1><p>Collecties en producten van C&amp;S Safety &amp; Workwear</p></div>
+      <div><h1>Productbeheer</h1><p>Collecties en producten van C&amp;S Safety &amp; Workwear · v4</p></div>
     </div>
     <button class="btn sec small" id="btnRefreshAll">↻ Vernieuwen</button>
   </div>
@@ -176,6 +197,7 @@
   <nav class="tabs" id="nav">
     <button data-tab="home" class="on"><svg class="ico"><use href="#i-home"/></svg>Overzicht</button>
     <button data-tab="products"><svg class="ico"><use href="#i-box"/></svg>Producten</button>
+    <button data-tab="quality"><svg class="ico"><use href="#i-check"/></svg>Kwaliteit</button>
     <button data-tab="collections"><svg class="ico"><use href="#i-folder"/></svg>Collecties</button>
     <button data-tab="import"><svg class="ico"><use href="#i-up"/></svg>Importeren</button>
     <button data-tab="help"><svg class="ico"><use href="#i-help"/></svg>Hulp</button>
@@ -193,6 +215,7 @@
     <div class="quick">
       <button class="qa" data-go="import"><span class="qi" style="background:var(--greenbg);color:var(--green)"><svg class="ico" style="width:22px;height:22px"><use href="#i-up"/></svg></span><span><b>Nieuwe collectie importeren</b><small>CSV of Excel van een leverancier</small></span></button>
       <button class="qa" data-go="products"><span class="qi" style="background:var(--bluebg);color:var(--blue)"><svg class="ico" style="width:22px;height:22px"><use href="#i-box"/></svg></span><span><b>Producten zoeken en beheren</b><small>Online of offline zetten</small></span></button>
+      <button class="qa" data-go="quality"><span class="qi" style="background:var(--redbg);color:var(--red)"><svg class="ico" style="width:22px;height:22px"><use href="#i-check"/></svg></span><span><b>Kwaliteit nakijken</b><small>Wat ontbreekt er nog: foto's, EAN, SEO…</small></span></button>
       <button class="qa" data-go="collections"><span class="qi" style="background:var(--amberbg);color:var(--amber)"><svg class="ico" style="width:22px;height:22px"><use href="#i-folder"/></svg></span><span><b>Collecties bekijken</b><small>Wat staat er op de webshop</small></span></button>
     </div>
 
@@ -241,13 +264,44 @@
         <button class="btn small green" id="bulkOn">Zet online</button>
         <button class="btn small sec" id="bulkOff">Zet offline</button>
         <button class="btn small sec" id="bulkTags">Labels…</button>
+        <button class="btn small sec" id="bulkAlt">Alt-teksten</button>
+        <button class="btn small sec" id="bulkSeo">SEO invullen</button>
         <button class="btn small ghost" style="color:#fff" id="bulkClear">Selectie wissen</button>
       </div>
       <div class="tbl"><table>
-        <thead><tr><th style="width:36px"><input type="checkbox" id="pAll" title="Alles op deze pagina"></th><th style="width:60px"></th><th>Product</th><th>Status</th><th class="hide-sm">Kleuren</th><th>Prijs excl. btw</th><th></th></tr></thead>
+        <thead><tr><th style="width:36px"><input type="checkbox" id="pAll" title="Alles op deze pagina"></th><th style="width:60px"></th><th>Product</th><th>Status</th><th class="hide-sm">Kleuren</th><th class="hide-sm">Kwaliteit</th><th>Prijs excl. btw</th><th></th></tr></thead>
         <tbody id="pRows"></tbody>
       </table></div>
       <div class="pager"><span class="hint" id="pInfo"></span><div style="display:flex;gap:8px"><button class="btn sec small" id="pPrev">← Vorige</button><button class="btn sec small" id="pNext">Volgende →</button></div></div>
+    </div>
+  </section>
+
+  <!-- ===================== KWALITEIT ===================== -->
+  <section id="tab-quality" class="hidden">
+    <div class="card">
+      <h2>Kwaliteitscheck</h2>
+      <p class="lead">Zoekt producten waar nog iets ontbreekt: foto's, foto per kleur, omschrijving, EAN, categorie, SEO, alt-teksten en kenmerken. Elk product krijgt een score van 0 tot 100%. Kies wat je wil nakijken en klik op <b>Start</b>. Er wordt niets gewijzigd.</p>
+      <div class="toolbar">
+        <select id="qVendor"><option value="">Alle merken</option></select>
+        <select id="qTag"><option value="">Alle labels en leveringen</option></select>
+        <div class="seg" id="qStatus"><button data-v="active" class="on">Actief</button><button data-v="draft">Concept</button><button data-v="">Alles</button></div>
+        <button class="btn" id="qStart">Start</button>
+      </div>
+      <div id="qProg" class="hidden"><div class="bar"><i id="qBar"></i></div><div class="hint" id="qText"></div></div>
+    </div>
+    <div id="qResult" class="hidden">
+      <div class="grid4">
+        <div class="kpi"><div class="l">Nagekeken</div><div class="v" id="q-n">–</div></div>
+        <div class="kpi"><div class="l">Gemiddelde score</div><div class="v" id="q-avg">–</div></div>
+        <div class="kpi"><div class="l"><span class="dot" style="background:var(--red)"></span>Onder 60%</div><div class="v" id="q-low">–</div></div>
+        <div class="kpi"><div class="l"><span class="dot" style="background:var(--green)"></span>Volledig (100%)</div><div class="v" id="q-full">–</div></div>
+      </div>
+      <div class="card"><h2>Werkbakken</h2><p class="lead">Wat ontbreekt het vaakst? Klik op <b>Toon</b> voor de lijst. Alt-teksten en SEO kan je in één keer automatisch laten invullen.</p><div id="qIssues"></div></div>
+      <div class="card hidden" id="qListCard">
+        <div class="head"><h2 id="qListTitle"></h2><div class="actions" id="qListActions"></div></div>
+        <div class="tbl"><table><thead><tr><th style="width:60px"></th><th>Product</th><th>Status</th><th>Score</th><th>Ontbreekt</th><th></th></tr></thead><tbody id="qRows"></tbody></table></div>
+        <div class="hint" id="qListInfo" style="margin-top:8px"></div>
+      </div>
     </div>
   </section>
 
@@ -336,10 +390,12 @@
       <h2>Zo werkt het</h2>
       <ol class="help">
         <li><b>Overzicht</b> toont hoeveel producten online en in concept staan, en elke ingeladen leverancierscollectie.</li>
-        <li><b>Producten</b>: zoek op naam, artikelnummer of EAN, filter op merk, collectie, categorie, kleur of label, en zet producten online of offline. Klik op een product (of <b>Bewerken</b>) voor de productpagina: naam, merk, categorie, omschrijving, labels, collecties en per kleur de maten met artikelnummer en prijs. Pas aan en klik onderaan op <b>Opslaan</b>. Vink er meerdere aan om ze tegelijk te wijzigen. Met het pijltje ↗ open je het product in Shopify om tekst, foto's of prijs aan te passen.</li>
+        <li><b>Producten</b>: zoek op naam, artikelnummer of EAN, filter op merk, collectie, categorie, kleur of label, en zet producten online of offline. Klik op een product (of <b>Bewerken</b>) voor de productpagina: naam, merk, categorie, omschrijving, labels, collecties en per kleur de maten met artikelnummer en prijs. Pas aan en klik onderaan op <b>Opslaan</b>. Vink er meerdere aan om ze tegelijk te wijzigen. Met de knop <b>Shopify ↗</b> open je het product in Shopify zelf.</li>
         <li><b>Collecties</b>: zie welke collecties op de webshop staan en hoeveel producten erin zitten. Klik op een collectie om haar producten te zien.</li>
         <li><b>Importeren</b>: vul het bestand in volgens het <a href="shopify-import-sjabloon.csv" download>CS-sjabloon</a>, één rij per variant (kleur + maat). Kies leverancier en prijsregel, controleer en klik op <b>Importeer als concept</b>. Bestaande producten (zelfde handle) worden overgeslagen.</li>
         <li>Kijk een paar producten na en zet de levering dan via <b>Overzicht</b> online.</li>
+        <li><b>Productpagina</b>: sleep foto's in de juiste volgorde, koppel elke foto aan een kleur, vul alt-teksten in, voeg video toe (bestand of YouTube-/Vimeo-link), vul <b>kenmerken</b> in (materiaal, gewicht, normen, pasvorm, maattabel), <b>SEO</b> (met Google-voorbeeld) en de <b>Franse</b> tekst. Klik onderaan op <b>Opslaan</b>.</li>
+        <li><b>Kwaliteit</b>: kies een merk, levering of seizoen en klik op <b>Start</b>. Je ziet per product een score en werkbakken met wat ontbreekt. Alt-teksten en SEO kan je daar in één keer laten invullen.</li>
         <li><b>Labels</b> (bv. FW26, SS27): vink producten aan en klik <b>Labels…</b>, of geef ze mee bij het importeren. Seizoenslabels staan op het Overzicht, waar je er met één klik een collectie van maakt.</li>
       </ol>
       <p class="hint"><b>Online</b> = actief en zichtbaar in de gekozen verkoopkanalen. <b>Offline</b> = terug naar concept: klanten zien het niet meer, maar er wordt niets verwijderd.</p>
@@ -360,7 +416,7 @@
   <p class="hint" id="tHint">Een label verandert niets aan wat klanten zien. Je kan er later op filteren of een collectie van maken.</p>
   <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn sec" id="tNo">Annuleren</button><button class="btn" id="tYes">Toepassen</button></div>
 </div></div>
-<datalist id="tagList"></datalist><datalist id="vendorList"></datalist><datalist id="typeList"></datalist>
+<datalist id="tagList"></datalist><datalist id="normList"></datalist><datalist id="vendorList"></datalist><datalist id="typeList"></datalist>
 <div id="saveBar" class="savebar hidden"><span><b>Niet-opgeslagen wijzigingen</b> <span class="hint" id="saveInfo"></span></span><span class="actions"><button class="btn sec" id="pdDiscard">Annuleren</button><button class="btn green" id="pdSave">Opslaan</button></span></div>
 <div id="busy" class="busy hidden"><span class="spinner"></span><span id="busyText">Bezig…</span></div>
 
@@ -422,10 +478,11 @@ let filtersReady = null;
 function go(tab) {
   document.querySelectorAll('#nav button').forEach((x) => x.classList.toggle('on', x.dataset.tab === (tab === 'product' ? 'products' : tab)));
   if (tab !== 'product') setDirty(false);
-  ['home', 'products', 'collections', 'import', 'help', 'product'].forEach((t) => $('tab-' + t).classList.toggle('hidden', t !== tab));
+  ['home', 'products', 'quality', 'collections', 'import', 'help', 'product'].forEach((t) => $('tab-' + t).classList.toggle('hidden', t !== tab));
   window.scrollTo(0, 0);
   if (!inAdmin) return;
   if (tab === 'products' && !loaded.products) { loaded.products = true; filtersReady = loadFilters(); filtersReady.then(loadProducts); }
+  if (tab === 'quality' && !loaded.quality) { loaded.quality = true; loadQualityFilters(); }
   if (tab === 'collections' && !loaded.collections) { loaded.collections = true; loadCollections(); }
 }
 async function showProductsWith(field, value) {
@@ -600,6 +657,468 @@ async function loadHome() {
   } catch (e) { $('seasonRows').innerHTML = '<tr><td colspan="5" class="empty">' + esc(e.message) + '</td></tr>'; }
 }
 
+// ---------- Kwaliteit (score per product) ----------
+const SCOREF = `mediaCount { count } description(truncateAt: 120) seo { title description } productType vendor
+  options { name values } variants(first: 1) { nodes { barcode price } } mat: metafield(namespace: "cs_pim", key: "materiaal") { value }
+  featuredMedia { alt preview { image { url(transform:{maxWidth:96, maxHeight:96}) } } }`;
+const CHECKS = [
+  { k: 'foto', w: 20, l: 'Foto', fix: "Voeg foto's toe" },
+  { k: 'kleurfoto', w: 10, l: 'Foto per kleur', fix: 'Minstens evenveel foto’s als kleuren' },
+  { k: 'omschrijving', w: 15, l: 'Omschrijving (min. 80 tekens)', fix: 'Schrijf een omschrijving' },
+  { k: 'ean', w: 10, l: 'EAN-code', fix: 'Vul de EAN in bij de varianten' },
+  { k: 'categorie', w: 10, l: 'Categorie', fix: 'Kies een categorie' },
+  { k: 'seo', w: 10, l: 'SEO-titel en -omschrijving', fix: 'Vul SEO in' },
+  { k: 'alt', w: 5, l: 'Alt-tekst op hoofdfoto', fix: 'Vul alt-teksten in' },
+  { k: 'materiaal', w: 10, l: 'Materiaal (kenmerk)', fix: 'Vul kenmerken in' },
+  { k: 'merk', w: 5, l: 'Merk', fix: 'Vul het merk in' },
+  { k: 'prijs', w: 5, l: 'Prijs hoger dan 0', fix: 'Vul een prijs in' },
+];
+function checkProduct(p) {
+  const colorOpt = (p.options || []).find((o) => isColor(o.name));
+  const colors = colorOpt ? colorOpt.values.length : 1;
+  const media = p.mediaCount ? p.mediaCount.count : 0;
+  const v0 = (p.variants && p.variants.nodes && p.variants.nodes[0]) || {};
+  const seo = p.seo || {};
+  const ok = {
+    foto: media > 0,
+    kleurfoto: media > 0 && media >= colors,
+    omschrijving: String(p.description || '').replace(/\s+/g, ' ').trim().length >= 80,
+    ean: !!String(v0.barcode || '').trim(),
+    categorie: !!String(p.productType || '').trim(),
+    seo: !!(seo.title && seo.description),
+    alt: !!(p.featuredMedia && String(p.featuredMedia.alt || '').trim()),
+    materiaal: !!(p.mat && String(p.mat.value || '').trim()),
+    merk: !!String(p.vendor || '').trim(),
+    prijs: +v0.price > 0,
+  };
+  const score = CHECKS.reduce((s, c) => s + (ok[c.k] ? c.w : 0), 0);
+  return { score, ok, missing: CHECKS.filter((c) => !ok[c.k]) };
+}
+const scoreClass = (s) => s >= 80 ? 's-hi' : s >= 50 ? 's-mid' : 's-lo';
+const scoreBadge = (s, title) => '<span class="score ' + scoreClass(s) + '"' + (title ? ' title="' + esc(title) + '"' : '') + '>' + s + '%</span>';
+
+const Q = { status: 'active', results: [], running: false, list: null };
+$('qStatus').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+  $('qStatus').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); Q.status = b.dataset.v;
+}));
+async function loadQualityFilters() {
+  if (!vendorList.length) await loadFilters().catch(() => {});
+  $('qVendor').innerHTML = '<option value="">Alle merken</option>' + vendorList.map((v) => '<option>' + esc(v) + '</option>').join('');
+  const seasons = allTagList.filter((t) => SEASON.test(t));
+  $('qTag').innerHTML = '<option value="">Alle labels en leveringen</option>' +
+    (seasons.length ? '<optgroup label="Seizoenen">' + seasons.map((t) => '<option value="' + esc(t) + '">' + esc(t) + '</option>').join('') + '</optgroup>' : '') +
+    (importTags.length ? '<optgroup label="Leveringen">' + importTags.filter((t) => /^import-/.test(t)).map((t) => '<option value="' + esc(t) + '">' + esc(prettyTag(t)) + '</option>').join('') + '</optgroup>' : '');
+}
+function qualityQuery() {
+  const parts = [];
+  if (Q.status) parts.push('status:' + Q.status);
+  if ($('qVendor').value) parts.push('vendor:' + JSON.stringify($('qVendor').value));
+  if ($('qTag').value) parts.push('tag:' + JSON.stringify($('qTag').value));
+  return parts.join(' AND ') || 'status:active OR status:draft';
+}
+async function runQuality() {
+  if (Q.running) return;
+  Q.running = true; $('qStart').disabled = true;
+  const q = qualityQuery();
+  $('qProg').classList.remove('hidden'); $('qResult').classList.add('hidden'); $('qBar').style.width = '0%';
+  try {
+    const total = (await gql('query($q:String){ productsCount(query:$q, limit:null){count} }', { q })).productsCount.count;
+    const out = []; let after = null;
+    $('qText').textContent = '0 van ' + total.toLocaleString('nl-BE') + ' producten nagekeken…';
+    for (;;) {
+      const d = await gql('query($q:String,$a:String){ products(first: 100, after: $a, query: $q) { nodes { id title status ' + SCOREF + ' } pageInfo { hasNextPage endCursor } } }', { q, a: after });
+      d.products.nodes.forEach((p) => { const c = checkProduct(p); out.push({ id: p.id, title: p.title, vendor: p.vendor, status: p.status, img: p.featuredMedia && p.featuredMedia.preview && p.featuredMedia.preview.image ? p.featuredMedia.preview.image.url : '', score: c.score, missing: c.missing.map((m) => m.k) }); });
+      $('qBar').style.width = Math.min(100, Math.round(out.length / Math.max(1, total) * 100)) + '%';
+      $('qText').textContent = out.length.toLocaleString('nl-BE') + ' van ' + total.toLocaleString('nl-BE') + ' producten nagekeken…';
+      if (!d.products.pageInfo.hasNextPage) break; after = d.products.pageInfo.endCursor;
+    }
+    Q.results = out; renderQuality();
+    $('qText').textContent = out.length.toLocaleString('nl-BE') + ' producten nagekeken.';
+  } catch (e) { toast(e.message, true); $('qText').textContent = e.message; }
+  Q.running = false; $('qStart').disabled = false;
+}
+function renderQuality() {
+  const r = Q.results;
+  $('qResult').classList.remove('hidden');
+  const avg = r.length ? Math.round(r.reduce((s, x) => s + x.score, 0) / r.length) : 0;
+  $('q-n').textContent = r.length.toLocaleString('nl-BE');
+  $('q-avg').innerHTML = scoreBadge(avg).replace('class="score', 'style="font-size:22px" class="score');
+  $('q-low').textContent = r.filter((x) => x.score < 60).length.toLocaleString('nl-BE');
+  $('q-full').textContent = r.filter((x) => x.score === 100).length.toLocaleString('nl-BE');
+  const rows = CHECKS.map((c) => ({ c, n: r.filter((x) => x.missing.includes(c.k)).length })).filter((x) => x.n).sort((a, b) => b.n - a.n);
+  $('qIssues').innerHTML = (rows.length ? rows.map(({ c, n }) => '<div class="issue"><div><b>' + esc(c.l) + ' ontbreekt</b><div class="sub2">' + esc(c.fix) + '</div></div>' +
+    '<div class="actions"><span class="badge b-warn nodot">' + n.toLocaleString('nl-BE') + ' producten</span><button class="btn small sec" data-qi="' + c.k + '">Toon →</button></div></div>').join('') : '<div class="empty">Alles in orde: geen ontbrekende gegevens gevonden.</div>') +
+    '<div class="issue"><div><b>Laagste scores</b><div class="sub2">De 200 producten met de laagste score</div></div><div class="actions"><button class="btn small sec" data-qi="_low">Toon →</button></div></div>';
+  $('qIssues').querySelectorAll('[data-qi]').forEach((b) => b.addEventListener('click', () => showQualityList(b.dataset.qi)));
+  if (Q.list) showQualityList(Q.list);
+}
+const AUTOFIX = { alt: 'Alt-teksten automatisch invullen', seo: 'SEO automatisch invullen' };
+function showQualityList(k) {
+  Q.list = k;
+  const c = CHECKS.find((x) => x.k === k);
+  let list = k === '_low' ? Q.results.slice().sort((a, b) => a.score - b.score).slice(0, 200) : Q.results.filter((x) => x.missing.includes(k));
+  $('qListCard').classList.remove('hidden');
+  $('qListTitle').textContent = k === '_low' ? 'Laagste scores' : c.l + ' ontbreekt (' + list.length + ')';
+  $('qListActions').innerHTML = AUTOFIX[k] && list.length ? '<button class="btn small green" id="qFix">' + AUTOFIX[k] + ' (' + list.length + ')</button>' : '';
+  if ($('qFix')) $('qFix').addEventListener('click', () => (k === 'alt' ? bulkAltFix : bulkSeoFix)(list.map((x) => x.id)));
+  const shown = list.slice(0, 300);
+  $('qRows').innerHTML = shown.map((x) => '<tr><td>' + (x.img ? '<img class="thumb" loading="lazy" src="' + esc(x.img) + '">' : '<div class="thumb"></div>') + '</td>' +
+    '<td><a href="#" class="ttl plink" data-open="' + esc(x.id) + '">' + esc(x.title) + '</a><div class="sub2">' + esc(x.vendor || '') + '</div></td>' +
+    '<td>' + statusBadge({ status: x.status, publishedOnPublication: true }) + '</td><td>' + scoreBadge(x.score) + '</td>' +
+    '<td class="sub2">' + x.missing.map((m) => esc(CHECKS.find((cc) => cc.k === m).l)).join(', ') + '</td>' +
+    '<td><button class="btn small sec" data-open="' + esc(x.id) + '">Bewerken</button></td></tr>').join('') || '<tr><td colspan="6" class="empty">Geen producten.</td></tr>';
+  $('qListInfo').textContent = list.length > shown.length ? 'De eerste ' + shown.length + ' van ' + list.length + ' worden getoond.' : '';
+  $('qRows').querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); openProduct(b.dataset.open); }));
+  $('qListCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+$('qStart').addEventListener('click', runQuality);
+
+// Automatic alt texts: "<title> – <colour>" (brand added when the title does not contain it)
+const altFor = (p, color) => { let t = p.title; if (p.vendor && !t.toLowerCase().includes(p.vendor.toLowerCase())) t = p.vendor + ' ' + t; return color ? t + ' – ' + color : t; };
+async function altFixOne(id, overwrite) {
+  const d = await gql(`query($id: ID!){ product(id: $id){ id title vendor options { name } media(first: 100){ nodes { id alt mediaContentType } }
+    variants(first: 250){ nodes { selectedOptions { name value } media(first: 1){ nodes { id } } } } } }`, { id });
+  const p = d.product; if (!p) return 0;
+  const colorOpt = p.options.find((o) => isColor(o.name));
+  const colorOf = {};
+  if (colorOpt) p.variants.nodes.forEach((v) => { const m = v.media.nodes[0]; const c = (v.selectedOptions.find((o) => o.name === colorOpt.name) || {}).value; if (m && c && !colorOf[m.id]) colorOf[m.id] = c; });
+  const upd = p.media.nodes.filter((m) => overwrite || !String(m.alt || '').trim()).map((m) => ({ id: m.id, alt: altFor(p, colorOf[m.id]) }));
+  if (!upd.length) return 0;
+  const r = await gql('mutation($pid: ID!, $m: [UpdateMediaInput!]!){ productUpdateMedia(productId: $pid, media: $m){ mediaUserErrors { message } } }', { pid: id, m: upd });
+  if (r.productUpdateMedia.mediaUserErrors.length) throw new Error(r.productUpdateMedia.mediaUserErrors[0].message);
+  return upd.length;
+}
+async function bulkAltFix(ids) {
+  if (!await confirmBox('Alt-teksten invullen?', 'Bij ' + ids.length + ' producten krijgen foto’s zonder alt-tekst automatisch "merk + productnaam – kleur". Bestaande alt-teksten blijven staan.', 'Invullen')) return;
+  let n = 0, f = 0, errs = 0;
+  busy('Alt-teksten… 0 / ' + ids.length);
+  await pool(ids, 3, async (id) => { try { f += await altFixOne(id, false); } catch (e) { errs++; } n++; busy('Alt-teksten… ' + n + ' / ' + ids.length); });
+  busy(null); toast(f + ' foto’s kregen een alt-tekst' + (errs ? ', ' + errs + ' fouten' : ''), !!errs);
+  afterFix();
+}
+// Automatic SEO: only fills empty fields
+const plain = (html) => { const d = document.createElement('div'); d.innerHTML = html || ''; return (d.textContent || '').replace(/\s+/g, ' ').trim(); };
+const cut = (s, n) => s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…';
+function seoFor(p) {
+  let t = p.title; if (p.vendor && !t.toLowerCase().includes(p.vendor.toLowerCase())) t += ' | ' + p.vendor;
+  t = cut(t, 52) + ' | C&S Workwear';
+  const d = cut(plain(p.descriptionHtml) || (p.title + ' van ' + (p.vendor || 'C&S') + '. Bestel werkkleding bij C&S Safety & Workwear in Rekem.'), 155);
+  return { title: t, description: d };
+}
+async function bulkSeoFix(ids) {
+  if (!await confirmBox('SEO automatisch invullen?', 'Bij ' + ids.length + ' producten wordt een lege SEO-titel "productnaam | merk | C&S Workwear" en een lege SEO-omschrijving (begin van de productomschrijving, max. 155 tekens) ingevuld. Wat al ingevuld is, blijft staan.', 'Invullen')) return;
+  let n = 0, f = 0, errs = 0;
+  busy('SEO… 0 / ' + ids.length);
+  await pool(ids, 3, async (id) => {
+    try {
+      const p = (await gql('query($id: ID!){ product(id: $id){ id title vendor descriptionHtml seo { title description } } }', { id })).product;
+      const s = seoFor(p), seo = {};
+      if (!p.seo.title) seo.title = s.title; if (!p.seo.description) seo.description = s.description;
+      if (Object.keys(seo).length) {
+        const r = await gql('mutation($p: ProductUpdateInput!){ productUpdate(product: $p){ userErrors { message } } }', { p: { id, seo: Object.assign({ title: p.seo.title, description: p.seo.description }, seo) } });
+        if (r.productUpdate.userErrors.length) errs++; else f++;
+      }
+    } catch (e) { errs++; }
+    n++; busy('SEO… ' + n + ' / ' + ids.length);
+  });
+  busy(null); toast('SEO ingevuld bij ' + f + ' producten' + (errs ? ', ' + errs + ' fouten' : ''), !!errs);
+  afterFix();
+}
+
+// ---------- Kenmerken (metafields, namespace "cs_pim") ----------
+const NORMS = ['EN ISO 20471 klasse 1', 'EN ISO 20471 klasse 2', 'EN ISO 20471 klasse 3', 'EN 343', 'EN 342', 'EN 14058', 'EN ISO 11612', 'EN ISO 11611', 'EN ISO 14116', 'EN 1149-5', 'EN 13034', 'IEC 61482-2', 'EN 17353', 'EN ISO 20345 S1P', 'EN ISO 20345 S3', 'EN ISO 20345 S3S', 'EN ISO 20345 S7', 'EN 388', 'OEKO-TEX'];
+const ATTRS = [
+  { key: 'materiaal', name: 'Materiaal', type: 'single_line_text_field', ph: 'bv. 65% polyester, 35% katoen' },
+  { key: 'gewicht', name: 'Gewicht (g/m²)', type: 'number_integer', ph: 'bv. 280' },
+  { key: 'normen', name: 'Normen', type: 'list.single_line_text_field', list: NORMS },
+  { key: 'pasvorm', name: 'Pasvorm', type: 'single_line_text_field', choices: ['Regular fit', 'Slim fit', 'Comfort fit', 'Loose fit'] },
+  { key: 'doelgroep', name: 'Voor', type: 'single_line_text_field', choices: ['Heren', 'Dames', 'Unisex', 'Kinderen'] },
+  { key: 'wasvoorschrift', name: 'Wasvoorschrift', type: 'multi_line_text_field', ph: 'bv. wassen op 60 °C, niet in de droogkast' },
+  { key: 'leverancierscode', name: 'Artikelcode leverancier', type: 'single_line_text_field', ph: 'bv. 451009' },
+  { key: 'bedrukbaar', name: 'Bedrukbaar met logo', type: 'boolean' },
+];
+$('normList').innerHTML = NORMS.map((n) => '<option value="' + esc(n) + '">').join('');
+let defsReady = null;
+function ensureDefs() {
+  if (defsReady) return defsReady;
+  defsReady = (async () => {
+    const d = await gql('{ metafieldDefinitions(first: 50, ownerType: PRODUCT, namespace: "cs_pim"){ nodes { key } } }');
+    const have = new Set(d.metafieldDefinitions.nodes.map((n) => n.key));
+    for (const a of ATTRS.filter((x) => !have.has(x.key))) {
+      const r = await gql('mutation($d: MetafieldDefinitionInput!){ metafieldDefinitionCreate(definition: $d){ userErrors { message code } } }',
+        { d: { namespace: 'cs_pim', key: a.key, name: a.name, type: a.type, ownerType: 'PRODUCT', pin: true, access: { storefront: 'PUBLIC_READ' } } });
+      const e = r.metafieldDefinitionCreate.userErrors.filter((x) => x.code !== 'TAKEN');
+      if (e.length) console.warn('definitie ' + a.key + ': ' + e[0].message);
+    }
+  })().catch((e) => { defsReady = null; throw e; });
+  return defsReady;
+}
+function attrValue(a) {
+  if (a.type === 'boolean') return $('at-' + a.key).checked ? 'true' : '';
+  if (a.type.startsWith('list.')) return PD.norms.length ? JSON.stringify(PD.norms) : '';
+  return $('at-' + a.key).value.trim();
+}
+function attrOrig(a) { const m = PD.mf[a.key]; return m == null ? '' : (a.type === 'boolean' ? (m === 'true' ? 'true' : '') : m); }
+function renderAttrs() {
+  return '<div class="card"><h2>Kenmerken</h2><p class="lead">Vaste gegevens per product. Ze kunnen later als filter op de webshop komen (bv. op norm) en tellen mee in de kwaliteitsscore.</p><div class="pd-fields">' +
+    ATTRS.map((a) => {
+      const v = attrOrig(a);
+      if (a.type === 'boolean') return '<div class="full"><label class="chip" style="display:inline-flex;margin-top:12px"><input type="checkbox" class="atin" id="at-' + a.key + '"' + (v ? ' checked' : '') + '> ' + esc(a.name) + '</label></div>';
+      if (a.type.startsWith('list.')) return '<div class="full"><label class="f">' + esc(a.name) + ' <span class="hint">(kies of typ, Enter om toe te voegen)</span></label><div class="chipedit" id="pdNorms"></div></div>';
+      if (a.type === 'multi_line_text_field') return '<div class="full"><label class="f" for="at-' + a.key + '">' + esc(a.name) + '</label><textarea class="atin" id="at-' + a.key + '" placeholder="' + esc(a.ph || '') + '">' + esc(v) + '</textarea></div>';
+      if (a.choices) return '<div><label class="f" for="at-' + a.key + '">' + esc(a.name) + '</label><select class="atin" id="at-' + a.key + '"><option value="">–</option>' +
+        [...new Set(a.choices.concat(v ? [v] : []))].map((c) => '<option' + (c === v ? ' selected' : '') + '>' + esc(c) + '</option>').join('') + '</select></div>';
+      return '<div><label class="f" for="at-' + a.key + '">' + esc(a.name) + '</label><input type="' + (a.type === 'number_integer' ? 'number' : 'text') + '" class="atin" id="at-' + a.key + '" value="' + esc(v) + '" placeholder="' + esc(a.ph || '') + '"></div>';
+    }).join('') +
+    '<div class="full"><label class="f">Maattabel</label><div id="pdSize"></div></div>' +
+    '</div></div>';
+}
+let chipRendering = false;
+function renderNorms() {
+  const box = $('pdNorms'); if (!box || chipRendering) return;
+  chipRendering = true; try { box.innerHTML = PD.norms.map((t, i) => '<span class="tagchip season">' + esc(t) + '<button title="Weghalen" data-rn="' + i + '">×</button></span>').join('') +
+    '<input type="text" id="pdNormIn" list="normList" placeholder="Norm toevoegen…">'; } finally { chipRendering = false; }
+  box.querySelectorAll('[data-rn]').forEach((b) => b.addEventListener('click', () => { PD.norms.splice(+b.dataset.rn, 1); setDirty(true); renderNorms(); }));
+  const add = () => { const v = $('pdNormIn').value.trim(); if (v && !PD.norms.includes(v)) PD.norms.push(v); setDirty(true); renderNorms(); $('pdNormIn').focus(); };
+  $('pdNormIn').addEventListener('keydown', (e) => { if (e.key === 'Enter' && $('pdNormIn').value.trim()) { e.preventDefault(); add(); } });
+  $('pdNormIn').addEventListener('change', () => { if (!chipRendering && $('pdNormIn').value.trim()) add(); });
+}
+function renderSizeChart() {
+  const sc = PD.p.sc, url = sc && sc.reference ? (sc.reference.image ? sc.reference.image.url : sc.reference.url) : '';
+  $('pdSize').innerHTML = (url ? '<a href="' + esc(url) + '" target="_blank"><img src="' + esc(url) + '" style="max-width:220px;max-height:160px;border-radius:8px;border:1px solid var(--line)"></a>' : '<span class="hint">Nog geen maattabel.</span>') +
+    '<div class="madd"><button class="btn small sec" id="scUp">' + (url ? 'Andere maattabel kiezen' : 'Maattabel uploaden') + ' (afbeelding of PDF)</button>' +
+    (url ? '<button class="btn small ghost" id="scDel">Weghalen</button>' : '') + '<input type="file" id="scFile" class="hidden" accept="image/*,application/pdf"></div>';
+  $('scUp').addEventListener('click', () => $('scFile').click());
+  $('scFile').addEventListener('change', async (e) => { const f = e.target.files[0]; if (f) await uploadSizeChart(f); });
+  if ($('scDel')) $('scDel').addEventListener('click', async () => {
+    if (!await confirmBox('Maattabel weghalen?', 'De maattabel wordt van dit product losgekoppeld. Het bestand zelf blijft bewaard in Shopify.', 'Weghalen')) return;
+    busy('Bezig…');
+    try { await gql('mutation($m: [MetafieldIdentifierInput!]!){ metafieldsDelete(metafields: $m){ userErrors { message } } }', { m: [{ ownerId: PD.p.id, namespace: 'custom', key: 'size_chart' }] }); toast('Maattabel losgekoppeld'); }
+    catch (err) { toast(err.message, true); }
+    busy(null); openProduct(PD.p.id, true);
+  });
+}
+async function stagedUpload(file, resource) {
+  const d = await gql('mutation($i: [StagedUploadInput!]!){ stagedUploadsCreate(input: $i){ stagedTargets { url resourceUrl parameters { name value } } userErrors { message } } }',
+    { i: [{ resource, filename: file.name, mimeType: file.type || 'application/octet-stream', httpMethod: 'POST', fileSize: String(file.size) }] });
+  const r = d.stagedUploadsCreate; if (r.userErrors.length) throw new Error(r.userErrors[0].message);
+  const t = r.stagedTargets[0], fd = new FormData();
+  t.parameters.forEach((p) => fd.append(p.name, p.value)); fd.append('file', file);
+  const res = await fetch(t.url, { method: 'POST', body: fd });
+  if (!res.ok) throw new Error('Upload mislukt (' + res.status + ')');
+  return t.resourceUrl;
+}
+async function uploadSizeChart(file) {
+  if (file.size > 20e6) { toast('Bestand is te groot (max. 20 MB).', true); return; }
+  busy('Maattabel uploaden…');
+  try {
+    const src = await stagedUpload(file, file.type === 'application/pdf' ? 'FILE' : 'IMAGE');
+    const c = await gql('mutation($f: [FileCreateInput!]!){ fileCreate(files: $f){ files { id fileStatus } userErrors { message } } }',
+      { f: [{ originalSource: src, contentType: file.type === 'application/pdf' ? 'FILE' : 'IMAGE', alt: 'Maattabel ' + PD.p.title }] });
+    if (c.fileCreate.userErrors.length) throw new Error(c.fileCreate.userErrors[0].message);
+    const fid = c.fileCreate.files[0].id;
+    const m = await gql('mutation($m: [MetafieldsSetInput!]!){ metafieldsSet(metafields: $m){ userErrors { message } } }', { m: [{ ownerId: PD.p.id, namespace: 'custom', key: 'size_chart', type: 'file_reference', value: fid }] });
+    if (m.metafieldsSet.userErrors.length) throw new Error(m.metafieldsSet.userErrors[0].message);
+    toast('Maattabel gekoppeld');
+  } catch (e) { toast(/write_files|Access denied|Geen toegang/i.test(e.message) ? 'Uploaden van bestanden werkt pas na de update van de app-rechten (bestanden).' : e.message, true); }
+  busy(null); openProduct(PD.p.id, true);
+}
+
+// ---------- Foto's en video ----------
+function colorOfMedia() {
+  const { colorOpt } = groupByColor(); const out = {};
+  if (!colorOpt) return out;
+  PD.variants.forEach((v) => { const m = v.media.nodes[0]; const c = (v.selectedOptions.find((o) => o.name === colorOpt.name) || {}).value; if (m && c && !out[m.id]) out[m.id] = c; });
+  return out;
+}
+function renderMediaCard() {
+  const { colorOpt } = groupByColor();
+  const colors = colorOpt ? colorOpt.values : [];
+  const html = '<div class="card" id="mediaCard"><div class="head"><div><h2>Foto’s en video</h2><p class="lead">Sleep om de volgorde te wijzigen (de eerste is de hoofdfoto). Koppel elke foto aan een kleur: klanten zien dan de juiste foto als ze die kleur kiezen.</p></div>' +
+    '<div class="actions"><button class="btn small sec" id="mAlt">Alt-teksten automatisch</button></div></div>' +
+    '<div class="mgrid" id="mGrid">' + PD.media.map((m, i) => {
+      const img = m.preview && m.preview.image ? m.preview.image.url : '';
+      const vid = m.mediaContentType === 'VIDEO' || m.mediaContentType === 'EXTERNAL_VIDEO';
+      return '<div class="mtile' + (m.del ? ' del' : '') + '" draggable="true" data-mi="' + i + '"><span class="mpos">' + (i ? i + 1 : 'Hoofdfoto') + '</span>' +
+        '<button class="mx" title="' + (m.del ? 'Toch houden' : 'Verwijderen') + '" data-mdel="' + i + '">' + (m.del ? '↺' : '×') + '</button>' +
+        (img ? '<img class="mimg" src="' + esc(img) + '" draggable="false">' : '<div class="mvid">' + (vid ? '▶ video' : esc(m.status === 'READY' ? '' : 'verwerken…')) + '</div>') +
+        (vid && img ? '<div class="sub2" style="margin-top:3px">▶ video</div>' : '') +
+        '<input type="text" placeholder="Alt-tekst" data-malt="' + i + '" value="' + esc(m.alt || '') + '">' +
+        (colors.length && !vid ? '<select data-mcol="' + i + '"><option value="">Geen kleur</option>' + colors.map((c) => '<option' + (m.color === c ? ' selected' : '') + '>' + esc(c) + '</option>').join('') + '</select>' : '') +
+        '</div>';
+    }).join('') + '</div>' +
+    (PD.media.length ? '' : '<div class="empty">Nog geen foto’s of video.</div>') +
+    '<div class="madd"><button class="btn small" id="mUp">+ Foto’s of video uploaden</button><input type="file" id="mFile" class="hidden" multiple accept="image/*,video/mp4,video/quicktime,video/webm">' +
+    '<input type="text" id="mUrl" placeholder="of plak een link: foto-URL, YouTube of Vimeo" style="flex:1;min-width:240px"><button class="btn small sec" id="mUrlAdd">Toevoegen</button></div>' +
+    '<div class="hint">Video: mp4 of mov tot 1 GB, of een YouTube-/Vimeo-link. Nieuwe foto’s komen achteraan; verwijderen gebeurt pas bij Opslaan.</div></div>';
+  return html;
+}
+function bindMediaCard() {
+  const grid = $('mGrid'); let dragFrom = null;
+  grid.querySelectorAll('.mtile').forEach((t) => {
+    t.addEventListener('dragstart', (e) => { dragFrom = +t.dataset.mi; t.classList.add('drag'); e.dataTransfer.effectAllowed = 'move'; });
+    t.addEventListener('dragend', () => t.classList.remove('drag'));
+    t.addEventListener('dragover', (e) => { e.preventDefault(); t.classList.add('over'); });
+    t.addEventListener('dragleave', () => t.classList.remove('over'));
+    t.addEventListener('drop', (e) => {
+      e.preventDefault(); t.classList.remove('over');
+      const to = +t.dataset.mi; if (dragFrom === null || dragFrom === to) return;
+      const [m] = PD.media.splice(dragFrom, 1); PD.media.splice(to, 0, m); PD.mediaOrderDirty = true; setDirty(true); rerenderMedia();
+    });
+  });
+  grid.querySelectorAll('[data-mdel]').forEach((b) => b.addEventListener('click', () => { const m = PD.media[+b.dataset.mdel]; m.del = !m.del; setDirty(true); rerenderMedia(); }));
+  grid.querySelectorAll('[data-malt]').forEach((i) => i.addEventListener('input', () => { PD.media[+i.dataset.malt].alt = i.value; PD.media[+i.dataset.malt].altDirty = true; setDirty(true); }));
+  grid.querySelectorAll('[data-mcol]').forEach((s) => s.addEventListener('change', () => { const m = PD.media[+s.dataset.mcol]; m.color = s.value; PD.colorDirty = true; setDirty(true); }));
+  $('mUp').addEventListener('click', () => $('mFile').click());
+  $('mFile').addEventListener('change', (e) => addMediaFiles([...e.target.files]));
+  $('mUrlAdd').addEventListener('click', addMediaUrl);
+  $('mUrl').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addMediaUrl(); } });
+  $('mAlt').addEventListener('click', () => {
+    PD.media.forEach((m) => { if (!String(m.alt || '').trim()) { m.alt = altFor(PD.p, m.color); m.altDirty = true; } });
+    setDirty(true); rerenderMedia(); toast('Lege alt-teksten ingevuld. Klik op Opslaan.');
+  });
+}
+function rerenderMedia() { $('mediaCard').outerHTML = renderMediaCard(); bindMediaCard(); }
+async function addMediaToProduct(media) {
+  const d = await gql('mutation($p: ProductUpdateInput!, $m: [CreateMediaInput!]){ productUpdate(product: $p, media: $m){ userErrors { message } } }', { p: { id: PD.p.id }, m: media });
+  if (d.productUpdate.userErrors.length) throw new Error(d.productUpdate.userErrors[0].message);
+}
+async function addMediaFiles(files) {
+  if (!files.length) return;
+  if (PD.dirty && !await confirmBox('Eerst opslaan?', 'Na het uploaden wordt het product opnieuw geladen. Niet-opgeslagen wijzigingen gaan dan verloren.', 'Toch uploaden')) return;
+  let n = 0;
+  try {
+    for (const f of files) {
+      const video = /^video\//.test(f.type);
+      if (f.size > (video ? 1e9 : 20e6)) { toast(f.name + ' is te groot.', true); continue; }
+      busy('Uploaden ' + (++n) + ' / ' + files.length + ': ' + f.name);
+      const src = await stagedUpload(f, video ? 'VIDEO' : 'IMAGE');
+      await addMediaToProduct([{ originalSource: src, mediaContentType: video ? 'VIDEO' : 'IMAGE', alt: altFor(PD.p, '') }]);
+    }
+    toast(n + (n === 1 ? ' bestand' : ' bestanden') + ' toegevoegd. Shopify verwerkt ze nog even.');
+  } catch (e) { toast(e.message, true); }
+  busy(null); setDirty(false); setTimeout(() => openProduct(PD.p.id, true), 1500);
+}
+async function addMediaUrl() {
+  const url = $('mUrl').value.trim();
+  if (!/^https:\/\//i.test(url)) { toast('Plak een volledige link die begint met https://', true); return; }
+  if (PD.dirty && !await confirmBox('Eerst opslaan?', 'Na het toevoegen wordt het product opnieuw geladen. Niet-opgeslagen wijzigingen gaan dan verloren.', 'Toch toevoegen')) return;
+  const ext = /youtube\.com|youtu\.be|vimeo\.com/i.test(url);
+  busy('Toevoegen…');
+  try { await addMediaToProduct([{ originalSource: url, mediaContentType: ext ? 'EXTERNAL_VIDEO' : 'IMAGE', alt: altFor(PD.p, '') }]); toast(ext ? 'Video toegevoegd' : 'Foto toegevoegd. Shopify verwerkt ze nog even.'); }
+  catch (e) { toast(e.message, true); }
+  busy(null); setDirty(false); setTimeout(() => openProduct(PD.p.id, true), 1200);
+}
+async function saveMedia(errs) {
+  const p = PD.p;
+  const del = PD.media.filter((m) => m.del).map((m) => m.id);
+  const alts = PD.media.filter((m) => m.altDirty && !m.del).map((m) => ({ id: m.id, alt: m.alt || '' }));
+  if (alts.length) {
+    const r = await gql('mutation($pid: ID!, $m: [UpdateMediaInput!]!){ productUpdateMedia(productId: $pid, media: $m){ mediaUserErrors { message } } }', { pid: p.id, m: alts });
+    errs.push(...r.productUpdateMedia.mediaUserErrors.map((e) => e.message));
+  }
+  if (PD.colorDirty) {
+    const { colorOpt } = groupByColor();
+    const want = {}; PD.media.filter((m) => m.color && !m.del).forEach((m) => { if (!want[m.color]) want[m.color] = m.id; });
+    const detach = [], append = [];
+    PD.variants.forEach((v) => {
+      const c = (v.selectedOptions.find((o) => o.name === colorOpt.name) || {}).value;
+      const cur = v.media.nodes[0] ? v.media.nodes[0].id : null, target = want[c] || null;
+      if (cur === target) return;
+      if (cur) detach.push({ variantId: v.id, mediaIds: [cur] });
+      if (target) append.push({ variantId: v.id, mediaIds: [target] });
+    });
+    for (let i = 0; i < detach.length; i += 100) {
+      const r = await gql('mutation($pid: ID!, $v: [ProductVariantDetachMediaInput!]!){ productVariantDetachMedia(productId: $pid, variantMedia: $v){ userErrors { message } } }', { pid: p.id, v: detach.slice(i, i + 100) });
+      errs.push(...r.productVariantDetachMedia.userErrors.map((e) => e.message));
+    }
+    for (let i = 0; i < append.length; i += 100) {
+      const r = await gql('mutation($pid: ID!, $v: [ProductVariantAppendMediaInput!]!){ productVariantAppendMedia(productId: $pid, variantMedia: $v){ userErrors { message } } }', { pid: p.id, v: append.slice(i, i + 100) });
+      errs.push(...r.productVariantAppendMedia.userErrors.map((e) => e.message));
+    }
+  }
+  if (PD.mediaOrderDirty) {
+    const keep = PD.media.filter((m) => !m.del);
+    const moves = keep.map((m, i) => ({ id: m.id, newPosition: String(i) })).filter((mv, i) => PD.p.media.nodes.findIndex((x) => x.id === mv.id) !== i);
+    if (moves.length) {
+      const r = await gql('mutation($id: ID!, $m: [MoveInput!]!){ productReorderMedia(id: $id, moves: $m){ mediaUserErrors { message } } }', { id: p.id, m: moves });
+      errs.push(...r.productReorderMedia.mediaUserErrors.map((e) => e.message));
+    }
+  }
+  if (del.length) {
+    const r = await gql('mutation($pid: ID!, $ids: [ID!]!){ productDeleteMedia(productId: $pid, mediaIds: $ids){ mediaUserErrors { message } } }', { pid: p.id, ids: del });
+    errs.push(...r.productDeleteMedia.mediaUserErrors.map((e) => e.message));
+  }
+}
+const mediaChanged = () => PD.mediaOrderDirty || PD.colorDirty || PD.media.some((m) => m.del || m.altDirty);
+
+// ---------- SEO ----------
+function renderSeoCard() {
+  const p = PD.p, s = p.seo || {};
+  return '<div class="card"><h2>Vindbaarheid (SEO)</h2><p class="lead">Wat Google toont. Leeg = Shopify gebruikt de productnaam en het begin van de omschrijving.</p>' +
+    '<div class="pd-fields"><div class="full"><label class="f" for="seoTitle">SEO-titel <span class="counter" id="cTitle"></span></label><input type="text" id="seoTitle" value="' + esc(s.title || '') + '" placeholder="' + esc(p.title) + '"></div>' +
+    '<div class="full"><label class="f" for="seoDesc">SEO-omschrijving <span class="counter" id="cDesc"></span></label><textarea id="seoDesc" placeholder="Korte wervende omschrijving, max. 160 tekens">' + esc(s.description || '') + '</textarea></div>' +
+    '<div class="full"><label class="f" for="seoHandle">URL</label><div style="display:flex;align-items:center;gap:6px"><span class="hint" style="margin:0">csworkwear.eu/products/</span><input type="text" id="seoHandle" value="' + esc(p.handle) + '" style="flex:1"></div>' +
+    '<div class="hint">Wijzig je de URL, dan wordt de oude automatisch doorverwezen.</div></div>' +
+    '<div class="full"><button class="btn small sec" id="seoAuto">Automatisch voorstel</button></div></div>' +
+    '<div class="gprev"><div class="u">csworkwear.eu › products › <span id="gpH"></span></div><div class="t" id="gpT"></div><div class="d" id="gpD"></div></div></div>';
+}
+function bindSeoCard() {
+  const upd = () => {
+    const t = $('seoTitle').value, d = $('seoDesc').value;
+    $('cTitle').textContent = t.length + ' / 70'; $('cTitle').classList.toggle('over', t.length > 70);
+    $('cDesc').textContent = d.length + ' / 160'; $('cDesc').classList.toggle('over', d.length > 160);
+    $('gpT').textContent = cut(t || PD.p.title, 70); $('gpD').textContent = cut(d || plain($('pdDesc').innerHTML), 160); $('gpH').textContent = $('seoHandle').value;
+  };
+  ['seoTitle', 'seoDesc', 'seoHandle'].forEach((i) => $(i).addEventListener('input', () => { upd(); setDirty(true); }));
+  $('seoAuto').addEventListener('click', () => {
+    const s = seoFor({ title: $('pdTitle').value.trim() || PD.p.title, vendor: $('pdVendor').value.trim(), descriptionHtml: $('pdDesc').innerHTML });
+    $('seoTitle').value = s.title; $('seoDesc').value = s.description; upd(); setDirty(true);
+  });
+  upd();
+}
+
+// ---------- Frans (vertalingen) ----------
+const FR_KEYS = [['title', 'Productnaam'], ['body_html', 'Omschrijving'], ['meta_title', 'SEO-titel'], ['meta_description', 'SEO-omschrijving']];
+async function loadFrench() {
+  const box = $('frBody'); if (!box) return;
+  try {
+    const d = await gql('query($id: ID!){ translatableResource(resourceId: $id){ translatableContent { key value digest } translations(locale: "fr"){ key value outdated } } }', { id: PD.p.id });
+    const r = d.translatableResource;
+    PD.fr = { content: {}, tr: {} };
+    r.translatableContent.forEach((c) => { PD.fr.content[c.key] = c; });
+    r.translations.forEach((t) => { PD.fr.tr[t.key] = t; });
+    const done = FR_KEYS.filter(([k]) => PD.fr.tr[k] && PD.fr.tr[k].value).length;
+    $('frState').innerHTML = done === FR_KEYS.length ? '<span class="badge b-ok">Vertaald</span>' : done ? '<span class="badge b-warn">' + done + ' / ' + FR_KEYS.length + ' vertaald</span>' : '<span class="badge b-grey">Nog niet vertaald</span>';
+    box.innerHTML = '<div class="pd-fields fr">' + FR_KEYS.filter(([k]) => PD.fr.content[k]).map(([k, label]) => {
+      const t = PD.fr.tr[k], c = PD.fr.content[k];
+      const val = t ? t.value : '';
+      const nl = k === 'body_html' ? plain(c.value) : c.value;
+      return '<div class="full"><label class="f">' + label + ' (FR)' + (t && t.outdated ? ' <span class="badge b-warn">Nederlandse tekst is gewijzigd, nakijken</span>' : '') + '</label>' +
+        (k === 'body_html' ? '<div class="rte frin" contenteditable="true" data-k="' + k + '">' + (val || '') + '</div>' : '<input type="text" class="frin" data-k="' + k + '" value="' + esc(val) + '">') +
+        '<div class="hint">NL: ' + esc(cut(nl || '', 140)) + '</div></div>';
+    }).join('') + '</div>';
+    box.querySelectorAll('.frin').forEach((i) => i.addEventListener('input', () => { i.dataset.dirty = '1'; setDirty(true); }));
+  } catch (e) {
+    $('frState').innerHTML = '';
+    box.innerHTML = /read_translations|Access denied|Geen toegang/i.test(e.message)
+      ? '<div class="notice warn">Vertalen werkt zodra de app de nieuwe rechten (vertalingen) heeft. Nick: deploy de app-update en klik in Shopify op <b>Bijwerken</b>.</div>'
+      : '<div class="notice warn">' + esc(e.message) + '</div>';
+  }
+}
+async function saveFrench(errs) {
+  const ins = [...document.querySelectorAll('.frin[data-dirty="1"]')];
+  if (!ins.length || !PD.fr) return;
+  const tr = ins.map((i) => {
+    const k = i.dataset.k, v = k === 'body_html' ? i.innerHTML.trim() : i.value.trim();
+    return { locale: 'fr', key: k, value: v, translatableContentDigest: PD.fr.content[k].digest };
+  }).filter((t) => t.value);
+  if (!tr.length) return;
+  const r = await gql('mutation($id: ID!, $t: [TranslationInput!]!){ translationsRegister(resourceId: $id, translations: $t){ userErrors { message } } }', { id: PD.p.id, t: tr });
+  errs.push(...r.translationsRegister.userErrors.map((e) => e.message));
+}
+function afterFix() { if (Q.results.length) runQuality(); if (loaded.products) loadProducts(); }
+
 // ---------- Producten ----------
 const P = { status: '', cursor: null, history: [], page: 1, selected: new Set(), nodes: [], next: {} };
 let collList = [];
@@ -645,7 +1164,7 @@ function productQuery() {
 }
 const PQ = `query($q:String, $a:String, $p:ID!) { products(first: 50, after: $a, query: $q, sortKey: UPDATED_AT, reverse: true) {
   nodes { id title vendor status totalVariants tags options { name values }
-    featuredMedia { preview { image { url(transform:{maxWidth:96, maxHeight:96}) } } }
+    ${SCOREF}
     priceRangeV2 { minVariantPrice { amount } maxVariantPrice { amount } }
     compareAtPriceRange { maxVariantCompareAtPrice { amount } }
     publishedOnPublication(publicationId: $p) }
@@ -653,7 +1172,7 @@ const PQ = `query($q:String, $a:String, $p:ID!) { products(first: 50, after: $a,
 let loadSeq = 0;
 async function loadProducts() {
   const seq = ++loadSeq;
-  $('pRows').innerHTML = Array.from({ length: 6 }, () => '<tr class="skel">' + '<td><div></div></td>'.repeat(7) + '</tr>').join('');
+  $('pRows').innerHTML = Array.from({ length: 6 }, () => '<tr class="skel">' + '<td><div></div></td>'.repeat(8) + '</tr>').join('');
   try {
     await loadPubs();
     const q = productQuery();
@@ -667,7 +1186,7 @@ async function loadProducts() {
     const total = cnt.productsCount.count, from = (P.page - 1) * 50 + 1, to = from + P.nodes.length - 1;
     $('pInfo').textContent = total ? from + '–' + to + ' van ' + total.toLocaleString('nl-BE') + ' producten' : '';
     $('pPrev').disabled = P.page === 1; $('pNext').disabled = !P.next.hasNextPage;
-  } catch (e) { if (seq === loadSeq) $('pRows').innerHTML = '<tr><td colspan="7" class="empty">' + esc(e.message) + '</td></tr>'; }
+  } catch (e) { if (seq === loadSeq) $('pRows').innerHTML = '<tr><td colspan="8" class="empty">' + esc(e.message) + '</td></tr>'; }
 }
 function statusBadge(p) {
   if (p.status === 'ACTIVE') return p.publishedOnPublication ? '<span class="badge b-ok">Online</span>' : '<span class="badge b-warn" title="Actief, maar niet zichtbaar in de Online Store">Niet op webshop</span>';
@@ -687,7 +1206,7 @@ function tagChips(tags) {
   return '<div class="tagrow">' + own.slice(0, 4).map((t) => '<span class="tagchip' + (SEASON.test(t) ? ' season' : '') + '">' + esc(t) + '</span>').join('') + (own.length > 4 ? '<span class="tagchip">+' + (own.length - 4) + '</span>' : '') + '</div>';
 }
 function renderProducts() {
-  if (!P.nodes.length) { $('pRows').innerHTML = '<tr><td colspan="7" class="empty">Geen producten gevonden.</td></tr>'; updateBulk(); return; }
+  if (!P.nodes.length) { $('pRows').innerHTML = '<tr><td colspan="8" class="empty">Geen producten gevonden.</td></tr>'; updateBulk(); return; }
   $('pRows').innerHTML = P.nodes.map((p) => {
     const img = p.featuredMedia && p.featuredMedia.preview && p.featuredMedia.preview.image ? p.featuredMedia.preview.image.url : '';
     const lo = +p.priceRangeV2.minVariantPrice.amount, hi = +p.priceRangeV2.maxVariantPrice.amount;
@@ -697,6 +1216,7 @@ function renderProducts() {
       '<td>' + (img ? '<img class="thumb" loading="lazy" src="' + esc(img) + '">' : '<div class="thumb"></div>') + '</td>' +
       '<td><a href="#" class="ttl plink" data-open="' + esc(p.id) + '">' + esc(p.title) + '</a><div class="sub2">' + esc(p.vendor || '') + '</div>' + tagChips(p.tags) + '</td>' +
       '<td>' + statusBadge(p) + '</td><td class="hide-sm">' + variantSummary(p) + '</td>' +
+      '<td class="hide-sm">' + (() => { const c = checkProduct(p); return scoreBadge(c.score, c.missing.length ? 'Ontbreekt: ' + c.missing.map((m) => m.l).join(', ') : 'Volledig'); })() + '</td>' +
       '<td>' + (lo === hi ? eur(lo) : eur(lo) + ' – ' + eur(hi)) + (cmp > hi ? '<span class="strike">' + eur(cmp) + '</span>' : '') + '</td>' +
       '<td><div class="actions">' + (online ? '' : '<button class="btn small green" data-pon="' + esc(p.id) + '">Online</button>') +
         (p.status === 'ACTIVE' ? '<button class="btn small sec" data-poff="' + esc(p.id) + '">Offline</button>' : '') +
@@ -714,6 +1234,8 @@ function updateBulk() { $('bulk').classList.toggle('hidden', !P.selected.size); 
 $('pAll').addEventListener('change', (e) => { P.nodes.forEach((p) => e.target.checked ? P.selected.add(p.id) : P.selected.delete(p.id)); renderProducts(); });
 $('bulkClear').addEventListener('click', () => { P.selected.clear(); renderProducts(); });
 $('bulkOn').addEventListener('click', async () => { if (await setProductsOnline([...P.selected], true)) { P.selected.clear(); loadProducts(); } });
+$('bulkAlt').addEventListener('click', () => bulkAltFix([...P.selected]));
+$('bulkSeo').addEventListener('click', () => bulkSeoFix([...P.selected]));
 $('bulkOff').addEventListener('click', async () => { if (await setProductsOnline([...P.selected], false)) { P.selected.clear(); loadProducts(); } });
 function resetAndLoad() { P.cursor = null; P.history = []; P.page = 1; loadProducts(); }
 let tSearch; $('pSearch').addEventListener('input', () => { clearTimeout(tSearch); tSearch = setTimeout(resetAndLoad, 400); });
@@ -788,10 +1310,12 @@ const PD = { p: null, variants: [], dirty: false };
 const num2 = (v) => { if (v === null || v === undefined || String(v).trim() === '') return null; const n = Number(String(v).replace(/\s/g, '').replace(',', '.')); return isFinite(n) ? n : NaN; };
 const fmt2 = (v) => (v === null || v === undefined || v === '') ? '' : Number(v).toFixed(2).replace('.', ',');
 const PDQ = `query($id: ID!, $a: String, $p: ID!) { product(id: $id) {
-  id title handle vendor productType status descriptionHtml tags onlineStoreUrl
+  id title handle vendor productType status descriptionHtml tags onlineStoreUrl seo { title description } mediaCount { count } description(truncateAt: 120)
+  mf: metafields(first: 30, namespace: "cs_pim") { nodes { key value } }
+  sc: metafield(namespace: "custom", key: "size_chart") { value reference { ... on MediaImage { image { url(transform:{maxWidth:400}) } } ... on GenericFile { url } } }
   publishedOnPublication(publicationId: $p)
   options { name position values }
-  media(first: 100) { nodes { id alt preview { image { url(transform:{maxWidth:900}) } } ... on MediaImage { image { url(transform:{maxWidth:120}) } } } }
+  media(first: 100) { nodes { id alt mediaContentType status preview { image { url(transform:{maxWidth:900}) } } ... on MediaImage { image { url(transform:{maxWidth:120}) } } } }
   collections(first: 50) { nodes { id title ruleSet { appliedDisjunctively } } }
   variants(first: 250, after: $a) { nodes { id title sku barcode price compareAtPrice position
     selectedOptions { name value } media(first: 1) { nodes { id ... on MediaImage { image { url(transform:{maxWidth:120}) } } } } }
@@ -835,6 +1359,11 @@ function groupByColor() {
 }
 function renderProductPage() {
   const p = PD.p;
+  PD.mf = {}; (p.mf ? p.mf.nodes : []).forEach((m) => { PD.mf[m.key] = m.value; });
+  try { PD.norms = PD.mf.normen ? JSON.parse(PD.mf.normen) : []; } catch (e) { PD.norms = []; }
+  PD.mediaOrderDirty = false; PD.colorDirty = false; PD.fr = null;
+  { const col = colorOfMedia(); PD.media = p.media.nodes.map((m) => Object.assign({}, m, { color: col[m.id] || '' })); }
+  const chk = checkProduct(Object.assign({}, p, { variants: { nodes: PD.variants }, mat: PD.mf.materiaal ? { value: PD.mf.materiaal } : null, featuredMedia: p.media.nodes[0] || null, mediaCount: { count: p.media.nodes.length } }));
   const imgs = p.media.nodes.filter((m) => m.preview && m.preview.image);
   const online = p.status === 'ACTIVE' && p.publishedOnPublication;
   $('pdTopActions').innerHTML = statusBadge(p) +
@@ -850,7 +1379,7 @@ function renderProductPage() {
     '<div class="card"><div class="pd-grid"><div>' +
       (imgs.length ? '<img class="pd-main" id="pdMain" src="' + esc(imgs[0].preview.image.url) + '">' : '<div class="pd-main"></div>') +
       '<div class="pd-thumbs">' + imgs.map((m, i) => '<img src="' + esc(m.preview.image.url) + '" data-i="' + i + '"' + (i ? '' : ' class="on"') + ' title="' + esc(m.alt || '') + '">').join('') + '</div>' +
-      '<div class="hint">' + imgs.length + " foto's. Foto's toevoegen of verwijderen doe je in Shopify.</div>" +
+      '<div style="margin-top:14px"><b>Kwaliteit</b> ' + scoreBadge(chk.score) + '<ul class="checks">' + CHECKS.map((c) => '<li class="' + (chk.ok[c.k] ? 'ok' : 'no') + '">' + (chk.ok[c.k] ? '\u2713 ' : '\u2717 ') + esc(c.l) + '</li>').join('') + '</ul></div>' +
     '</div><div class="pd-fields">' +
       '<div class="full"><label class="f" for="pdTitle">Productnaam</label><input type="text" id="pdTitle" value="' + esc(p.title) + '"></div>' +
       '<div><label class="f" for="pdVendor">Merk</label><input type="text" id="pdVendor" list="vendorList" value="' + esc(p.vendor) + '"></div>' +
@@ -861,7 +1390,7 @@ function renderProductPage() {
       '<div class="full sub2" style="margin-top:8px">Handle: /' + esc(p.handle) + ' · ' + PD.variants.length + ' varianten' + (colorOpt ? ' in ' + colorOpt.values.length + ' kleuren' : '') + '</div>' +
     '</div></div></div>' +
     '<div class="card"><h2>Omschrijving</h2><div class="rte-bar"><button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="insertUnorderedList">• Lijst</button><button data-cmd="removeFormat">Opmaak wissen</button></div>' +
-      '<div class="rte" id="pdDesc" contenteditable="true"></div></div>' +
+      '<div class="rte" id="pdDesc" contenteditable="true"></div></div>' + renderMediaCard() + renderAttrs() +
     '<div class="card"><div class="head"><div><h2>Kleuren en varianten</h2><p class="lead">Per kleur de maten met artikelnummer, EAN en prijs (excl. btw). Een doorstreepte prijs is de oude prijs die klanten doorstreept zien.</p></div>' +
       '<div class="actions"><button class="btn small ghost" id="pdOpenAll">Alles openklappen</button></div></div>' +
       '<div class="cg-bulk"><b>Hele product:</b> prijs <input type="text" inputmode="decimal" id="allPrice" placeholder="bv. 24,90"> doorstreept <input type="text" inputmode="decimal" id="allCmp" placeholder="leeg = geen"> <button class="btn small sec" id="allApply">Toepassen op alle varianten</button></div>' +
@@ -880,10 +1409,13 @@ function renderProductPage() {
             '<td><input type="text" inputmode="decimal" class="vin" data-v="' + esc(v.id) + '" data-f="price" value="' + fmt2(v.price) + '"></td>' +
             '<td><input type="text" inputmode="decimal" class="vin" data-v="' + esc(v.id) + '" data-f="compareAtPrice" value="' + fmt2(v.compareAtPrice) + '"></td></tr>').join('') +
           '</tbody></table></div></div></details>';
-      }).join('') + '</div>';
+      }).join('') + '</div>' + renderSeoCard() +
+    '<div class="card"><div class="head"><div><h2>Frans</h2><p class="lead">Wat Franstalige klanten zien. Leeg = de webshop toont de Nederlandse tekst.</p></div><div id="frState"></div></div><div id="frBody"><span class="spinner"></span></div></div>';
   $('pdDesc').innerHTML = p.descriptionHtml || '';
   PD.tags = p.tags.slice(); PD.colls = inColl.map((c) => c.id);
   renderChipEditors(manual);
+  bindMediaCard(); renderNorms(); renderSizeChart(); bindSeoCard(); loadFrench();
+  $('pdBody').querySelectorAll('.atin').forEach((i) => i.addEventListener(i.type === 'checkbox' || i.tagName === 'SELECT' ? 'change' : 'input', () => setDirty(true)));
   // events
   $('pdBody').querySelectorAll('.pd-thumbs img').forEach((im) => im.addEventListener('click', () => {
     $('pdMain').src = imgs[+im.dataset.i].preview.image.url; $('pdBody').querySelectorAll('.pd-thumbs img').forEach((x) => x.classList.toggle('on', x === im));
@@ -918,12 +1450,13 @@ function markVin(i) {
 }
 function renderChipEditors(manual) {
   const tagBox = $('pdTags');
-  tagBox.innerHTML = PD.tags.map((t, i) => '<span class="tagchip' + (SEASON.test(t) ? ' season' : '') + '">' + esc(t) + '<button title="Weghalen" data-rt="' + i + '">×</button></span>').join('') +
-    '<input type="text" id="pdTagIn" list="tagList" placeholder="Label toevoegen…">';
+  if (chipRendering) return;
+  chipRendering = true; try { tagBox.innerHTML = PD.tags.map((t, i) => '<span class="tagchip' + (SEASON.test(t) ? ' season' : '') + '">' + esc(t) + '<button title="Weghalen" data-rt="' + i + '">×</button></span>').join('') +
+    '<input type="text" id="pdTagIn" list="tagList" placeholder="Label toevoegen…">'; } finally { chipRendering = false; }
   tagBox.querySelectorAll('[data-rt]').forEach((b) => b.addEventListener('click', () => { PD.tags.splice(+b.dataset.rt, 1); setDirty(true); renderChipEditors(manual); }));
   const add = () => { splitTags($('pdTagIn').value).forEach((t) => { if (!PD.tags.some((x) => x.toLowerCase() === t.toLowerCase())) PD.tags.push(t); }); setDirty(true); renderChipEditors(manual); $('pdTagIn').focus(); };
   $('pdTagIn').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ',') && $('pdTagIn').value.trim()) { e.preventDefault(); add(); } });
-  $('pdTagIn').addEventListener('change', () => { if ($('pdTagIn').value.trim()) add(); });
+  $('pdTagIn').addEventListener('change', () => { if (!chipRendering && $('pdTagIn').value.trim()) add(); });
   const collBox = $('pdColls');
   const byId = (id) => collList.find((c) => c.id === id) || PD.p.collections.nodes.find((c) => c.id === id) || { id, title: id };
   collBox.innerHTML = PD.colls.map((id) => { const c = byId(id); return '<span class="tagchip">' + esc(c.title) + (c.ruleSet ? ' <span class="sub2">(auto)</span>' : '<button title="Uit collectie halen" data-rc="' + esc(id) + '">×</button>') + '</span>'; }).join('') +
@@ -946,6 +1479,21 @@ async function saveProduct() {
   const join = PD.colls.filter((c) => !before.includes(c)), leave = before.filter((c) => !PD.colls.includes(c));
   if (join.length) input.collectionsToJoin = join;
   if (leave.length) input.collectionsToLeave = leave;
+  const seoT = $('seoTitle').value.trim(), seoD = $('seoDesc').value.trim(), ps = p.seo || {};
+  if (seoT !== (ps.title || '') || seoD !== (ps.description || '')) input.seo = { title: seoT, description: seoD };
+  const newHandle = $('seoHandle').value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+  if (newHandle && newHandle !== p.handle) { input.handle = newHandle; input.redirectNewHandle = true; }
+  const mfSet = [], mfDel = [];
+  for (const a of ATTRS) {
+    const v = attrValue(a); let o = attrOrig(a);
+    if (a.type.startsWith('list.')) { try { o = PD.mf[a.key] ? JSON.stringify(JSON.parse(PD.mf[a.key])) : ''; } catch (e) { o = ''; } if (o === '[]') o = ''; }
+    if (a.type === 'number_integer' && v && !/^\d+$/.test(v)) { toast(a.name + ': vul een geheel getal in.', true); return; }
+    if (v === o) continue;
+    if (v) mfSet.push({ ownerId: p.id, namespace: 'cs_pim', key: a.key, type: a.type, value: v });
+    else if (PD.mf[a.key] != null) mfDel.push({ ownerId: p.id, namespace: 'cs_pim', key: a.key });
+  }
+  const frDirty = document.querySelectorAll('.frin[data-dirty="1"]').length;
+  const nDel = PD.media.filter((m) => m.del).length;
   const vchanges = new Map(); let bad = false;
   $('pdBody').querySelectorAll('.vin.dirty').forEach((i) => {
     const id = i.dataset.v, f = i.dataset.f;
@@ -957,9 +1505,13 @@ async function saveProduct() {
   if (bad) { toast('Er staat een ongeldige prijs in. Gebruik bv. 24,90 (prijs mag niet leeg zijn).', true); return; }
   const warn = [...vchanges.values()].filter((c) => c.compareAtPrice && c.price === undefined ? +c.compareAtPrice <= +PD.variants.find((v) => v.id === c.id).price : c.compareAtPrice && +c.compareAtPrice <= +c.price).length;
   const nFields = Object.keys(input).length - 1;
-  if (!nFields && !vchanges.size) { setDirty(false); toast('Niets gewijzigd'); return; }
+  if (!nFields && !vchanges.size && !mfSet.length && !mfDel.length && !mediaChanged() && !frDirty) { setDirty(false); toast('Niets gewijzigd'); return; }
   if (!await confirmBox('Wijzigingen opslaan?', (nFields ? 'Productgegevens worden bijgewerkt. ' : '') + (vchanges.size ? vchanges.size + (vchanges.size === 1 ? ' variant krijgt' : ' varianten krijgen') + ' een nieuwe prijs of artikelnummer. ' : '') +
-    (warn ? warn + ' keer is de doorstreepte prijs niet hoger dan de prijs: klanten zien dan geen korting. ' : '') + 'Dit is meteen zichtbaar als het product online staat.', 'Opslaan')) return;
+    (warn ? warn + ' keer is de doorstreepte prijs niet hoger dan de prijs: klanten zien dan geen korting. ' : '') +
+    (mfSet.length || mfDel.length ? 'Kenmerken worden bijgewerkt. ' : '') + (mediaChanged() ? 'Foto\u2019s worden bijgewerkt. ' : '') +
+    (nDel ? nDel + (nDel === 1 ? ' foto of video wordt' : ' foto\u2019s of video\u2019s worden') + ' definitief verwijderd. ' : '') +
+    (input.handle ? 'De URL wordt /products/' + input.handle + ' (de oude link verwijst door). ' : '') + (frDirty ? 'Franse tekst wordt opgeslagen. ' : '') +
+    'Dit is meteen zichtbaar als het product online staat.', 'Opslaan')) return;
   busy('Opslaan…'); let errs = [];
   try {
     if (nFields) {
@@ -971,6 +1523,19 @@ async function saveProduct() {
       const d = await gql('mutation($pid: ID!, $v: [ProductVariantsBulkInput!]!){ productVariantsBulkUpdate(productId: $pid, variants: $v){ userErrors { field message } } }', { pid: p.id, v: list.slice(i, i + 100) });
       errs.push(...d.productVariantsBulkUpdate.userErrors.map((e) => e.message));
     }
+    if (mfSet.length || mfDel.length) {
+      try { await ensureDefs(); } catch (e) { console.warn(e); }
+      for (let i = 0; i < mfSet.length; i += 25) {
+        const d = await gql('mutation($m: [MetafieldsSetInput!]!){ metafieldsSet(metafields: $m){ userErrors { field message } } }', { m: mfSet.slice(i, i + 25) });
+        errs.push(...d.metafieldsSet.userErrors.map((e) => e.message));
+      }
+      if (mfDel.length) {
+        const d = await gql('mutation($m: [MetafieldIdentifierInput!]!){ metafieldsDelete(metafields: $m){ userErrors { message } } }', { m: mfDel });
+        errs.push(...d.metafieldsDelete.userErrors.map((e) => e.message));
+      }
+    }
+    if (mediaChanged()) await saveMedia(errs);
+    if (frDirty) await saveFrench(errs);
   } catch (e) { errs.push(e.message); }
   busy(null);
   if (errs.length) { toast('Niet alles is opgeslagen: ' + errs[0], true); return; }
