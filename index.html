@@ -401,8 +401,8 @@ async function setProductsOnline(ids, online, label) {
   if (!ids.length) { toast('Er is niets om te wijzigen.'); return false; }
   const what = ids.length === 1 ? '1 product' : ids.length + ' producten';
   const ok = await confirmBox(online ? 'Online zetten?' : 'Offline zetten?',
-    online ? what + (label ? ' (' + label + ')' : '') + ' worden actief en zichtbaar in: ' + pubNames() + '.'
-           : what + (label ? ' (' + label + ')' : '') + ' gaan terug naar concept. Klanten zien ze niet meer. Er wordt niets verwijderd.',
+    online ? what + (label ? ' (' + label + ')' : '') + (ids.length === 1 ? ' wordt' : ' worden') + ' actief en zichtbaar in: ' + pubNames() + '.'
+           : what + (label ? ' (' + label + ')' : '') + (ids.length === 1 ? ' gaat' : ' gaan') + ' terug naar concept. Klanten zien ' + (ids.length === 1 ? 'het' : 'ze') + ' niet meer. Er wordt niets verwijderd.',
     online ? 'Zet online' : 'Zet offline');
   if (!ok) return false;
   let n = 0, errs = 0;
@@ -554,9 +554,8 @@ function renderProducts() {
       '<td><div class="ttl">' + esc(p.title) + '</div><div class="sub2">' + esc(p.vendor || '') + '</div></td>' +
       '<td>' + statusBadge(p) + '</td><td class="hide-sm">' + p.totalVariants + '</td>' +
       '<td>' + (lo === hi ? eur(lo) : eur(lo) + ' – ' + eur(hi)) + (cmp > hi ? '<span class="strike">' + eur(cmp) + '</span>' : '') + '</td>' +
-      '<td><div class="actions">' + (online
-        ? '<button class="btn small sec" data-poff="' + esc(p.id) + '">Offline</button>'
-        : '<button class="btn small green" data-pon="' + esc(p.id) + '">Online</button>') +
+      '<td><div class="actions">' + (online ? '' : '<button class="btn small green" data-pon="' + esc(p.id) + '">Online</button>') +
+        (p.status === 'ACTIVE' ? '<button class="btn small sec" data-poff="' + esc(p.id) + '">Offline</button>' : '') +
       '<a class="btn small ghost" target="_top" title="Openen in Shopify" href="' + adminLink('products/' + gidNum(p.id)) + '"><svg class="ico"><use href="#i-ext"/></svg></a></div></td></tr>';
   }).join('');
   $('pRows').querySelectorAll('.psel').forEach((c) => c.addEventListener('change', () => { c.checked ? P.selected.add(c.value) : P.selected.delete(c.value); updateBulk(); }));
