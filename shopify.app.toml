@@ -1,0 +1,24 @@
+# Shopify app configuration for "CS import Agent" (deploy once with: shopify app deploy)
+client_id = "f5e59aab38bddab50a6c1796767d56a4"
+name = "CS import Agent"
+application_url = "https://nickrener-boop.github.io/cs-import/"
+embedded = true
+
+[build]
+include_config_on_deploy = true
+
+[webhooks]
+api_version = "2026-10"
+
+[access_scopes]
+scopes = "read_products,write_products,read_inventory,write_inventory,read_publications,write_publications,read_files,write_files,read_translations,write_translations"
+
+[access.admin]
+direct_api_mode = "online"
+embedded_app_direct_api_access = true
+
+[auth]
+redirect_urls = [ "https://nickrener-boop.github.io/cs-import/" ]
+
+[pos]
+embedded = false
