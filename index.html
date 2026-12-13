@@ -170,6 +170,9 @@
   .gprev .u { color:#1a6a2e; font-size:12px; } .gprev .t { color:#1a0dab; font-size:18px; line-height:1.3; margin:2px 0; } .gprev .d { color:#4d5156; font-size:13px; }
   .issue { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); flex-wrap:wrap; }
   .issue:last-child { border-bottom:0; }
+  .btn.danger { background:var(--red); color:#fff; }
+  .btn.danger-ghost { background:transparent; color:var(--red); box-shadow: inset 0 0 0 1px #f0b4bd; }
+  .actbadge { display:inline-block; margin-left:6px; font-size:11px; padding:1px 7px; border-radius:10px; background:var(--redbg); color:var(--red); font-weight:650; white-space:nowrap; }
 </style>
 </head>
 <body>
@@ -180,6 +183,7 @@
   <symbol id="i-up" viewBox="0 0 20 20"><path fill="currentColor" d="M10 2.5 5 7.5h3.2V13h3.6V7.5H15zM3 14.5h2v2h10v-2h2v3.5H3z"/></symbol>
   <symbol id="i-help" viewBox="0 0 20 20"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16m.1 12.8a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2m1.6-5.2c-.8.5-1 .8-1 1.5H9c0-1.3.5-1.9 1.4-2.5.7-.4.9-.7.9-1.2 0-.6-.5-1-1.2-1-.8 0-1.3.5-1.3 1.2H7.1C7.1 6 8.4 5 10.1 5S13 6 13 7.4c0 1-.5 1.6-1.3 2.2"/></symbol>
   <symbol id="i-check" viewBox="0 0 20 20"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16m-1.2 11.6-3.4-3.4 1.4-1.4 2 2 4.6-4.6 1.4 1.4z"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 20 20"><path fill="currentColor" d="M2 3.5A1.5 1.5 0 0 1 3.5 2h6l8.5 8.5-7.5 7.5L2 9.5zM6 7.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/></symbol>
   <symbol id="i-ext" viewBox="0 0 20 20"><path fill="currentColor" d="M11 3h6v6h-2V6.4l-6.3 6.3-1.4-1.4L13.6 5H11zM4 5h5v2H5v8h8v-4h2v6H4z"/></symbol>
 </svg>
 
@@ -187,7 +191,7 @@
   <div class="top">
     <div class="brand">
       <div class="logo">C<span>&amp;</span>S</div>
-      <div><h1>Productbeheer</h1><p>Collecties en producten van C&amp;S Safety &amp; Workwear · v4</p></div>
+      <div><h1>Productbeheer</h1><p>Collecties en producten van C&amp;S Safety &amp; Workwear · v4.1</p></div>
     </div>
     <button class="btn sec small" id="btnRefreshAll">↻ Vernieuwen</button>
   </div>
@@ -198,6 +202,7 @@
     <button data-tab="home" class="on"><svg class="ico"><use href="#i-home"/></svg>Overzicht</button>
     <button data-tab="products"><svg class="ico"><use href="#i-box"/></svg>Producten</button>
     <button data-tab="quality"><svg class="ico"><use href="#i-check"/></svg>Kwaliteit</button>
+    <button data-tab="actions"><svg class="ico"><use href="#i-tag"/></svg>Acties</button>
     <button data-tab="collections"><svg class="ico"><use href="#i-folder"/></svg>Collecties</button>
     <button data-tab="import"><svg class="ico"><use href="#i-up"/></svg>Importeren</button>
     <button data-tab="help"><svg class="ico"><use href="#i-help"/></svg>Hulp</button>
@@ -266,6 +271,8 @@
         <button class="btn small sec" id="bulkTags">Labels…</button>
         <button class="btn small sec" id="bulkAlt">Alt-teksten</button>
         <button class="btn small sec" id="bulkSeo">SEO invullen</button>
+        <button class="btn small sec" id="bulkArch">Archiveren</button>
+        <button class="btn small danger" id="bulkDel">Verwijderen</button>
         <button class="btn small ghost" style="color:#fff" id="bulkClear">Selectie wissen</button>
       </div>
       <div class="tbl"><table>
@@ -312,6 +319,32 @@
       <div class="actions" id="pdTopActions"></div>
     </div>
     <div id="pdBody"><div class="card"><span class="spinner"></span> Product laden…</div></div>
+  </section>
+
+  <!-- ===================== ACTIES ===================== -->
+  <section id="tab-actions" class="hidden">
+    <div class="card">
+      <h2>Nieuwe actie</h2>
+      <p class="lead">Geef producten tijdelijk korting, bv. <b>Black Friday 2027</b> of <b>Solden 2027</b>. Kies de producten, eventueel alleen bepaalde kleuren. Klanten zien de oude prijs doorstreept. De oude prijzen worden per variant bewaard, zodat <b>Actie stoppen</b> alles exact terugzet.</p>
+      <div class="pd-fields" style="max-width:760px">
+        <div><label class="f" for="aName">Naam van de actie (wordt ook een label)</label><input type="text" id="aName" placeholder="bv. Black Friday 2027"></div>
+        <div><label class="f" for="aPct">Korting in %</label><input type="number" id="aPct" min="1" max="89" placeholder="bv. 20"></div>
+        <div><label class="f" for="aVendor">Merk</label><select id="aVendor"><option value="">Alle merken</option></select></div>
+        <div><label class="f" for="aColl">Collectie</label><select id="aColl"><option value="">Alle collecties</option></select></div>
+        <div><label class="f" for="aTag">Label</label><select id="aTag"><option value="">Alle labels</option></select></div>
+        <div><label class="f" for="aStatus">Status</label><select id="aStatus"><option value="active">Alleen actieve producten</option><option value="">Alle</option></select></div>
+        <div class="full"><label class="f" for="aColors">Alleen deze kleuren (optioneel)</label><input type="text" id="aColors" list="colorList" placeholder="bv. Black, Navy (leeg = alle kleuren)"><div class="hint">Zo kan bv. alleen de kleur Black in de solden, terwijl de andere kleuren hun prijs houden.</div></div>
+      </div>
+      <div class="toolbar" style="margin-top:14px"><button class="btn sec" id="aPreview">Toon voorbeeld</button><button class="btn green" id="aStart" disabled>Start actie</button></div>
+      <div id="aPrev" class="hidden"><div class="stats" id="aPrevStats"></div>
+        <div class="tbl"><table><thead><tr><th>Product</th><th>Variant</th><th>Nu</th><th>Tijdens actie</th></tr></thead><tbody id="aPrevRows"></tbody></table></div>
+        <div class="hint">Voorbeeld van de eerste producten.</div></div>
+    </div>
+    <div class="card">
+      <h2>Lopende acties</h2>
+      <p class="lead">Stop een actie om de oude prijzen terug te zetten. Varianten die je tijdens een actie zelf een andere prijs gaf, krijgen ook de prijs van vóór de actie terug.</p>
+      <div class="tbl"><table><tbody id="aRunning"><tr><td class="empty">–</td></tr></tbody></table></div>
+    </div>
   </section>
 
   <!-- ===================== COLLECTIES ===================== -->
@@ -396,6 +429,8 @@
         <li>Kijk een paar producten na en zet de levering dan via <b>Overzicht</b> online.</li>
         <li><b>Productpagina</b>: sleep foto's in de juiste volgorde, koppel elke foto aan een kleur, vul alt-teksten in, voeg video toe (bestand of YouTube-/Vimeo-link), vul <b>kenmerken</b> in (materiaal, gewicht, normen, pasvorm, maattabel), <b>SEO</b> (met Google-voorbeeld) en de <b>Franse</b> tekst. Klik onderaan op <b>Opslaan</b>.</li>
         <li><b>Kwaliteit</b>: kies een merk, levering of seizoen en klik op <b>Start</b>. Je ziet per product een score en werkbakken met wat ontbreekt. Alt-teksten en SEO kan je daar in één keer laten invullen.</li>
+        <li><b>Acties</b>: geef tijdelijk korting (bv. Black Friday 2027), op een merk, collectie of label en eventueel alleen op bepaalde kleuren. <b>Actie stoppen</b> zet de oude prijzen exact terug.</li>
+        <li><b>Verwijderen</b>: vink producten aan of open een product en klik <b>Verwijderen</b>. Je moet VERWIJDER typen; dit kan niet ongedaan gemaakt worden. Twijfel je, kies dan <b>Archiveren</b> of zet het product offline.</li>
         <li><b>Labels</b> (bv. FW26, SS27): vink producten aan en klik <b>Labels…</b>, of geef ze mee bij het importeren. Seizoenslabels staan op het Overzicht, waar je er met één klik een collectie van maakt.</li>
       </ol>
       <p class="hint"><b>Online</b> = actief en zichtbaar in de gekozen verkoopkanalen. <b>Offline</b> = terug naar concept: klanten zien het niet meer, maar er wordt niets verwijderd.</p>
@@ -405,6 +440,7 @@
 
 <div id="modal" class="modal-bg hidden"><div class="modal">
   <h3 id="mTitle"></h3><p id="mText"></p>
+  <div id="mTypeBox" class="hidden" style="margin-bottom:12px"><label class="f" for="mType">Typ <b id="mTypeWord"></b> om te bevestigen</label><input type="text" id="mType" class="w-full" autocomplete="off"></div>
   <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn sec" id="mNo">Annuleren</button><button class="btn" id="mYes">Ja, doorgaan</button></div>
 </div></div>
 <div id="tagModal" class="modal-bg hidden"><div class="modal">
@@ -478,10 +514,11 @@ let filtersReady = null;
 function go(tab) {
   document.querySelectorAll('#nav button').forEach((x) => x.classList.toggle('on', x.dataset.tab === (tab === 'product' ? 'products' : tab)));
   if (tab !== 'product') setDirty(false);
-  ['home', 'products', 'quality', 'collections', 'import', 'help', 'product'].forEach((t) => $('tab-' + t).classList.toggle('hidden', t !== tab));
+  ['home', 'products', 'quality', 'actions', 'collections', 'import', 'help', 'product'].forEach((t) => $('tab-' + t).classList.toggle('hidden', t !== tab));
   window.scrollTo(0, 0);
   if (!inAdmin) return;
   if (tab === 'products' && !loaded.products) { loaded.products = true; filtersReady = loadFilters(); filtersReady.then(loadProducts); }
+  if (tab === 'actions') loadActionsTab();
   if (tab === 'quality' && !loaded.quality) { loaded.quality = true; loadQualityFilters(); }
   if (tab === 'collections' && !loaded.collections) { loaded.collections = true; loadCollections(); }
 }
@@ -580,7 +617,7 @@ const SEASON = /^(FW|SS|AW|HW)[ -]?\d{2}(\d{2})?$/i;
 const normTag = (t) => { t = String(t).trim().replace(/\s+/g, ' '); return SEASON.test(t) ? t.toUpperCase().replace(/[ -]/, '') : t; };
 const splitTags = (v) => [...new Set(String(v || '').split(',').map(normTag).filter(Boolean))];
 function fillTagLists() {
-  $('tagList').innerHTML = allTagList.filter((t) => !/^(import|offline)-/i.test(t)).map((t) => '<option value="' + esc(t) + '">').join('');
+  $('tagList').innerHTML = allTagList.filter((t) => !/^(import-|offline-|actie:)/i.test(t)).map((t) => '<option value="' + esc(t) + '">').join('');
   fillTagFilter();
 }
 async function tagCounts(tags) {
@@ -1119,6 +1156,185 @@ async function saveFrench(errs) {
 }
 function afterFix() { if (Q.results.length) runQuality(); if (loaded.products) loadProducts(); }
 
+// ---------- Verwijderen (definitief, met typ-bevestiging) ----------
+function confirmTyped(title, text, word, yes) {
+  return new Promise((resolve) => {
+    $('mTitle').textContent = title; $('mText').textContent = text; $('mYes').textContent = yes;
+    $('mTypeBox').classList.remove('hidden'); $('mTypeWord').textContent = word; $('mType').value = '';
+    $('mYes').disabled = true; $('mYes').classList.add('danger');
+    $('mType').oninput = () => { $('mYes').disabled = $('mType').value.trim().toUpperCase() !== word; };
+    $('modal').classList.remove('hidden'); setTimeout(() => $('mType').focus(), 50);
+    const done = (v) => { $('modal').classList.add('hidden'); $('mTypeBox').classList.add('hidden'); $('mYes').disabled = false; $('mYes').classList.remove('danger'); $('mYes').onclick = $('mNo').onclick = $('mType').oninput = null; resolve(v); };
+    $('mYes').onclick = () => done(true); $('mNo').onclick = () => done(false);
+  });
+}
+async function deleteProducts(ids, label) {
+  if (!ids.length) return false;
+  const what = ids.length === 1 ? (label ? '"' + label + '"' : '1 product') : ids.length + ' producten';
+  if (!await confirmTyped('Definitief verwijderen?', what + ' ' + (ids.length === 1 ? 'wordt' : 'worden') + ' definitief verwijderd, met alle varianten en foto’s. Dit kan niet ongedaan gemaakt worden. Wil je het later misschien terug? Zet het dan offline (concept) of in het archief.', 'VERWIJDER', 'Definitief verwijderen')) return false;
+  let n = 0, errs = 0;
+  busy('Verwijderen… 0 / ' + ids.length);
+  await pool(ids, 2, async (id) => {
+    try { const d = await gql('mutation($i: ProductDeleteInput!){ productDelete(input: $i, synchronous: true){ deletedProductId userErrors { message } } }', { i: { id } }); if (d.productDelete.userErrors.length) errs++; }
+    catch (e) { errs++; }
+    n++; busy('Verwijderen… ' + n + ' / ' + ids.length);
+  });
+  busy(null);
+  toast('Verwijderd: ' + (ids.length - errs) + (errs ? ', ' + errs + ' fouten' : ''), !!errs);
+  return true;
+}
+async function archiveProducts(ids) {
+  if (!ids.length || !await confirmBox('Naar archief?', ids.length + (ids.length === 1 ? ' product gaat' : ' producten gaan') + ' naar het archief: onzichtbaar voor klanten en uit de lijsten, maar later terug te halen.', 'Archiveren')) return false;
+  let errs = 0; busy('Archiveren…');
+  await pool(ids, 3, async (id) => { try { const d = await gql('mutation($p: ProductUpdateInput!){ productUpdate(product: $p){ userErrors { message } } }', { p: { id, status: 'ARCHIVED' } }); if (d.productUpdate.userErrors.length) errs++; } catch (e) { errs++; } });
+  busy(null); toast('Gearchiveerd: ' + (ids.length - errs) + (errs ? ', ' + errs + ' fouten' : ''), !!errs); return true;
+}
+
+// ---------- Acties (Black Friday, Solden…): korting per product of per kleur via een label ----------
+const ACT_PREFIX = 'actie:';
+const A = { preview: null };
+const round2 = (n) => Math.round(n * 100) / 100;
+async function loadActionsTab() {
+  if (!vendorList.length) await loadFilters().catch(() => {});
+  if (!collList.length) await fetchCollections().catch(() => {});
+  $('aVendor').innerHTML = '<option value="">Alle merken</option>' + vendorList.map((v) => '<option>' + esc(v) + '</option>').join('');
+  $('aColl').innerHTML = '<option value="">Alle collecties</option>' + collList.map((c) => '<option value="' + gidNum(c.id) + '">' + esc(c.title) + '</option>').join('');
+  const own = allTagList.filter((t) => !/^(import|offline|actie:)/i.test(t));
+  $('aTag').innerHTML = '<option value="">Alle labels</option>' + own.map((t) => '<option value="' + esc(t) + '">' + esc(t) + '</option>').join('');
+  renderRunningActions();
+}
+function actionQuery() {
+  const parts = [];
+  if ($('aVendor').value) parts.push('vendor:' + JSON.stringify($('aVendor').value));
+  if ($('aColl').value) parts.push('collection_id:' + $('aColl').value);
+  if ($('aTag').value) parts.push('tag:' + JSON.stringify($('aTag').value));
+  if ($('aStatus').value) parts.push('status:' + $('aStatus').value);
+  return parts.join(' AND ');
+}
+const actColors = () => $('aColors').value.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+async function fetchActionProducts(q, withVariants) {
+  const out = []; let after = null;
+  const vf = withVariants ? 'variants(first: 250){ nodes { id title price compareAtPrice selectedOptions { name value } metafield(namespace: "cs_pim", key: "actie"){ value } } }' : '';
+  for (;;) {
+    const d = await gql('query($q:String,$a:String){ products(first: ' + (withVariants ? 25 : 250) + ', after: $a, query: $q){ nodes { id title tags options { name } ' + vf + ' } pageInfo { hasNextPage endCursor } } }', { q, a: after });
+    out.push(...d.products.nodes);
+    if (!d.products.pageInfo.hasNextPage) return out; after = d.products.pageInfo.endCursor;
+    busy('Producten ophalen… ' + out.length);
+  }
+}
+function planAction(products, pct, colors) {
+  const plan = []; let skipped = 0;
+  products.forEach((p) => {
+    const colorOpt = p.options.find((o) => isColor(o.name));
+    const vs = p.variants.nodes.filter((v) => {
+      if (!colors.length) return true;
+      const c = colorOpt ? (v.selectedOptions.find((o) => o.name === colorOpt.name) || {}).value : '';
+      return c && colors.includes(String(c).toLowerCase());
+    });
+    const ch = [];
+    vs.forEach((v) => {
+      if (v.metafield && v.metafield.value) { skipped++; return; }
+      const price = +v.price, cmp = v.compareAtPrice ? +v.compareAtPrice : null;
+      const np = round2(price * (1 - pct / 100));
+      if (!(np > 0)) return;
+      ch.push({ v, price, cmp, np, ncmp: cmp && cmp > price ? cmp : price });
+    });
+    if (ch.length) plan.push({ p, ch });
+  });
+  return { plan, skipped };
+}
+async function previewAction() {
+  const name = $('aName').value.trim(), pct = num2($('aPct').value);
+  if (!name) { toast('Geef de actie een naam, bv. Black Friday 2027', true); return; }
+  if (!(pct > 0 && pct < 90)) { toast('Vul een korting in tussen 1 en 89%', true); return; }
+  const q = actionQuery();
+  if (!q && !await confirmBox('Hele winkel?', 'Je hebt geen merk, collectie of label gekozen: de actie geldt dan voor alle producten. Doorgaan met het voorbeeld?', 'Ja, toon voorbeeld')) return;
+  busy('Producten ophalen…');
+  try {
+    const products = await fetchActionProducts(q || null, true);
+    const colors = actColors();
+    const { plan, skipped } = planAction(products, pct, colors);
+    A.preview = { name, pct, colors, plan, skipped };
+    const nv = plan.reduce((s, x) => s + x.ch.length, 0);
+    $('aPrev').classList.remove('hidden');
+    $('aPrevStats').innerHTML = '<div class="stat"><div class="v">' + plan.length + '</div><div class="l">producten</div></div><div class="stat"><div class="v">' + nv + '</div><div class="l">varianten' + (colors.length ? ' in ' + esc(colors.join(', ')) : '') + '</div></div><div class="stat"><div class="v">−' + pct + '%</div><div class="l">korting</div></div>' +
+      (skipped ? '<div class="stat"><div class="v">' + skipped + '</div><div class="l">overgeslagen (zitten al in een actie)</div></div>' : '');
+    const rows = []; plan.slice(0, 15).forEach((x) => x.ch.slice(0, 3).forEach((c) => rows.push('<tr><td>' + esc(x.p.title) + '</td><td>' + esc(c.v.title) + '</td><td>' + eur(c.price) + '</td><td><b>' + eur(c.np) + '</b><span class="strike">' + eur(c.ncmp) + '</span></td></tr>')));
+    $('aPrevRows').innerHTML = rows.join('') || '<tr><td colspan="4" class="empty">Geen varianten gevonden.</td></tr>';
+    $('aStart').disabled = !nv;
+  } catch (e) { toast(e.message, true); }
+  busy(null);
+}
+async function startAction() {
+  const P0 = A.preview; if (!P0 || !P0.plan.length) return;
+  const nv = P0.plan.reduce((s, x) => s + x.ch.length, 0);
+  if (!await confirmBox('Actie "' + P0.name + '" starten?', nv + ' varianten in ' + P0.plan.length + ' producten krijgen −' + P0.pct + '%. Klanten zien de oude prijs doorstreept. De producten krijgen het label "' + P0.name + '". Met "Actie stoppen" komen de oude prijzen exact terug.', 'Start actie')) return;
+  let n = 0, errs = 0;
+  busy('Actie starten… 0 / ' + P0.plan.length);
+  await pool(P0.plan, 3, async (x) => {
+    try {
+      const vars = x.ch.map((c) => ({ id: c.v.id, price: c.np.toFixed(2), compareAtPrice: c.ncmp.toFixed(2),
+        metafields: [{ namespace: 'cs_pim', key: 'actie', type: 'json', value: JSON.stringify({ a: P0.name, p: c.price.toFixed(2), c: c.cmp === null ? null : c.cmp.toFixed(2) }) }] }));
+      const d = await gql('mutation($pid: ID!, $v: [ProductVariantsBulkInput!]!){ productVariantsBulkUpdate(productId: $pid, variants: $v){ userErrors { message } } }', { pid: x.p.id, v: vars });
+      if (d.productVariantsBulkUpdate.userErrors.length) { errs++; return; }
+      await gql('mutation($id: ID!, $t: [String!]!){ tagsAdd(id: $id, tags: $t){ userErrors { message } } }', { id: x.p.id, t: [P0.name, ACT_PREFIX + P0.name] });
+    } catch (e) { errs++; }
+    n++; busy('Actie starten… ' + n + ' / ' + P0.plan.length);
+  });
+  busy(null);
+  toast('Actie gestart bij ' + (P0.plan.length - errs) + ' producten' + (errs ? ', ' + errs + ' fouten' : ''), !!errs);
+  A.preview = null; $('aPrev').classList.add('hidden');
+  allTagList = (await allTags()).sort((a, b) => a.localeCompare(b, 'nl'));
+  if (!allTagList.includes(ACT_PREFIX + P0.name)) allTagList.push(ACT_PREFIX + P0.name, P0.name);
+  renderRunningActions();
+}
+async function renderRunningActions() {
+  const acts = [...new Set(allTagList.filter((t) => t.toLowerCase().startsWith(ACT_PREFIX)))];
+  if (!acts.length) { $('aRunning').innerHTML = '<tr><td colspan="3" class="empty">Geen lopende acties.</td></tr>'; return; }
+  $('aRunning').innerHTML = '<tr><td colspan="3"><span class="spinner"></span></td></tr>';
+  const rows = await Promise.all(acts.map(async (t) => {
+    const c = await gql('query($q:String!){ productsCount(query:$q, limit:null){count} }', { q: 'tag:' + JSON.stringify(t) }).catch(() => ({ productsCount: { count: '?' } }));
+    const name = t.slice(ACT_PREFIX.length);
+    return '<tr><td><b>' + esc(name) + '</b></td><td class="r">' + c.productsCount.count + ' producten</td><td><div class="actions">' +
+      '<button class="btn small ghost" data-aview="' + esc(name) + '">Bekijk →</button><button class="btn small sec" data-astop="' + esc(name) + '">Actie stoppen</button></div></td></tr>';
+  }));
+  $('aRunning').innerHTML = rows.join('');
+  $('aRunning').querySelectorAll('[data-aview]').forEach((b) => b.addEventListener('click', () => showProductsWith('pTag', b.dataset.aview)));
+  $('aRunning').querySelectorAll('[data-astop]').forEach((b) => b.addEventListener('click', () => stopAction(b.dataset.astop)));
+}
+async function stopAction(name) {
+  if (!await confirmBox('Actie "' + name + '" stoppen?', 'Alle varianten in deze actie krijgen hun oude prijs en doorstreepte prijs terug, zoals ze waren vóór de actie. Het label "' + name + '" wordt weggehaald.', 'Stop actie')) return;
+  busy('Producten ophalen…');
+  let products = [];
+  try { products = await fetchActionProducts('tag:' + JSON.stringify(ACT_PREFIX + name), true); } catch (e) { busy(null); toast(e.message, true); return; }
+  let n = 0, errs = 0, restored = 0;
+  await pool(products, 3, async (p) => {
+    try {
+      const vars = [], dels = [];
+      p.variants.nodes.forEach((v) => {
+        let m = null; try { m = v.metafield && JSON.parse(v.metafield.value); } catch (e) { m = null; }
+        if (!m || m.a !== name) return;
+        vars.push({ id: v.id, price: m.p, compareAtPrice: m.c });
+        dels.push({ ownerId: v.id, namespace: 'cs_pim', key: 'actie' });
+      });
+      if (vars.length) {
+        const d = await gql('mutation($pid: ID!, $v: [ProductVariantsBulkInput!]!){ productVariantsBulkUpdate(productId: $pid, variants: $v){ userErrors { message } } }', { pid: p.id, v: vars });
+        if (d.productVariantsBulkUpdate.userErrors.length) { errs++; return; }
+        await gql('mutation($m: [MetafieldIdentifierInput!]!){ metafieldsDelete(metafields: $m){ userErrors { message } } }', { m: dels });
+        restored += vars.length;
+      }
+      await gql('mutation($id: ID!, $t: [String!]!){ tagsRemove(id: $id, tags: $t){ userErrors { message } } }', { id: p.id, t: [name, ACT_PREFIX + name] });
+    } catch (e) { errs++; }
+    n++; busy('Prijzen terugzetten… ' + n + ' / ' + products.length);
+  });
+  busy(null);
+  toast('Actie gestopt: ' + restored + ' prijzen teruggezet' + (errs ? ', ' + errs + ' fouten' : ''), !!errs);
+  allTagList = (await allTags()).sort((a, b) => a.localeCompare(b, 'nl')).filter((t) => t !== ACT_PREFIX + name);
+  renderRunningActions(); loadHome();
+}
+$('aPreview').addEventListener('click', previewAction);
+$('aStart').addEventListener('click', startAction);
+
 // ---------- Producten ----------
 const P = { status: '', cursor: null, history: [], page: 1, selected: new Set(), nodes: [], next: {} };
 let collList = [];
@@ -1141,7 +1357,7 @@ async function loadFilters() {
 function fillTagFilter() {
   const cur = $('pTag').value;
   const opt = (t, label) => '<option value="' + esc(t) + '">' + esc(label || t) + '</option>';
-  const seasons = allTagList.filter((t) => SEASON.test(t)), other = allTagList.filter((t) => !SEASON.test(t) && !/^(import|offline)-/i.test(t));
+  const seasons = allTagList.filter((t) => SEASON.test(t)), other = allTagList.filter((t) => !SEASON.test(t) && !/^(import-|offline-|actie:)/i.test(t));
   $('pTag').innerHTML = '<option value="">Alle labels</option>' +
     (seasons.length ? '<optgroup label="Seizoenen">' + seasons.map((t) => opt(t)).join('') + '</optgroup>' : '') +
     (importTags.length ? '<optgroup label="Leveringen (import)">' + importTags.map((t) => opt(t, prettyTag(t))).join('') + '</optgroup>' : '') +
@@ -1200,7 +1416,7 @@ function variantSummary(p) {
   return (c ? c.values.length + (c.values.length === 1 ? ' kleur' : ' kleuren') + '<div class="sub2">' : '') + p.totalVariants + ' var.' + (c ? '</div>' : '');
 }
 function tagChips(tags) {
-  const own = (tags || []).filter((t) => !/^(import|offline)-/i.test(t));
+  const own = (tags || []).filter((t) => !/^(import-|offline-|actie:)/i.test(t));
   own.sort((a, b) => (SEASON.test(b) - SEASON.test(a)) || a.localeCompare(b));
   if (!own.length) return '';
   return '<div class="tagrow">' + own.slice(0, 4).map((t) => '<span class="tagchip' + (SEASON.test(t) ? ' season' : '') + '">' + esc(t) + '</span>').join('') + (own.length > 4 ? '<span class="tagchip">+' + (own.length - 4) + '</span>' : '') + '</div>';
@@ -1236,6 +1452,8 @@ $('bulkClear').addEventListener('click', () => { P.selected.clear(); renderProdu
 $('bulkOn').addEventListener('click', async () => { if (await setProductsOnline([...P.selected], true)) { P.selected.clear(); loadProducts(); } });
 $('bulkAlt').addEventListener('click', () => bulkAltFix([...P.selected]));
 $('bulkSeo').addEventListener('click', () => bulkSeoFix([...P.selected]));
+$('bulkArch').addEventListener('click', async () => { if (await archiveProducts([...P.selected])) { P.selected.clear(); loadProducts(); } });
+$('bulkDel').addEventListener('click', async () => { if (await deleteProducts([...P.selected])) { P.selected.clear(); loadProducts(); loadHome(); } });
 $('bulkOff').addEventListener('click', async () => { if (await setProductsOnline([...P.selected], false)) { P.selected.clear(); loadProducts(); } });
 function resetAndLoad() { P.cursor = null; P.history = []; P.page = 1; loadProducts(); }
 let tSearch; $('pSearch').addEventListener('input', () => { clearTimeout(tSearch); tSearch = setTimeout(resetAndLoad, 400); });
@@ -1318,7 +1536,7 @@ const PDQ = `query($id: ID!, $a: String, $p: ID!) { product(id: $id) {
   media(first: 100) { nodes { id alt mediaContentType status preview { image { url(transform:{maxWidth:900}) } } ... on MediaImage { image { url(transform:{maxWidth:120}) } } } }
   collections(first: 50) { nodes { id title ruleSet { appliedDisjunctively } } }
   variants(first: 250, after: $a) { nodes { id title sku barcode price compareAtPrice position
-    selectedOptions { name value } media(first: 1) { nodes { id ... on MediaImage { image { url(transform:{maxWidth:120}) } } } } }
+    selectedOptions { name value } actie: metafield(namespace: "cs_pim", key: "actie") { value } media(first: 1) { nodes { id ... on MediaImage { image { url(transform:{maxWidth:120}) } } } } }
     pageInfo { hasNextPage endCursor } } } }`;
 async function leaveProduct() {
   if (!PD.dirty) return true;
@@ -1370,7 +1588,8 @@ function renderProductPage() {
     (online ? '' : '<button class="btn small green" id="pdOn">Zet online</button>') +
     (p.status === 'ACTIVE' ? '<button class="btn small sec" id="pdOff">Zet offline</button>' : '') +
     (p.onlineStoreUrl && online ? '<a class="btn small ghost" target="_blank" href="' + esc(p.onlineStoreUrl) + '">Bekijk op webshop</a>' : '') +
-    '<a class="btn small ghost" target="_top" title="Openen in Shopify" href="' + adminLink('products/' + gidNum(p.id)) + '">Shopify <svg class="ico"><use href="#i-ext"/></svg></a>';
+    '<a class="btn small ghost" target="_top" title="Openen in Shopify" href="' + adminLink('products/' + gidNum(p.id)) + '">Shopify <svg class="ico"><use href="#i-ext"/></svg></a>' +
+    (p.status !== 'ARCHIVED' ? '<button class="btn small sec" id="pdArch">Archiveren</button>' : '') + '<button class="btn small danger-ghost" id="pdDel">Verwijderen</button>';
   const { colorOpt, groups } = groupByColor();
   const otherOpts = p.options.filter((o) => o !== colorOpt).map((o) => o.name);
   const manual = collList.filter((c) => !c.ruleSet);
@@ -1407,7 +1626,7 @@ function renderProductPage() {
             '<td><input type="text" class="vin" data-v="' + esc(v.id) + '" data-f="sku" value="' + esc(v.sku || '') + '"></td>' +
             '<td class="hide-sm sub2">' + esc(v.barcode || '–') + '</td>' +
             '<td><input type="text" inputmode="decimal" class="vin" data-v="' + esc(v.id) + '" data-f="price" value="' + fmt2(v.price) + '"></td>' +
-            '<td><input type="text" inputmode="decimal" class="vin" data-v="' + esc(v.id) + '" data-f="compareAtPrice" value="' + fmt2(v.compareAtPrice) + '"></td></tr>').join('') +
+            '<td><input type="text" inputmode="decimal" class="vin" data-v="' + esc(v.id) + '" data-f="compareAtPrice" value="' + fmt2(v.compareAtPrice) + '">' + (() => { try { const a = v.actie && JSON.parse(v.actie.value); return a ? '<span class="actbadge" title="Prijs v\u00f3\u00f3r de actie: ' + esc(eur(a.p)) + '">' + esc(a.a) + '</span>' : ''; } catch (e) { return ''; } })() + '</td></tr>').join('') +
           '</tbody></table></div></div></details>';
       }).join('') + '</div>' + renderSeoCard() +
     '<div class="card"><div class="head"><div><h2>Frans</h2><p class="lead">Wat Franstalige klanten zien. Leeg = de webshop toont de Nederlandse tekst.</p></div><div id="frState"></div></div><div id="frBody"><span class="spinner"></span></div></div>';
@@ -1438,6 +1657,8 @@ function renderProductPage() {
     const g = b.dataset.ga; applyTo($('pdBody').querySelectorAll('tr[data-g="' + g + '"]'), $('pdBody').querySelector('[data-gp="' + g + '"]').value, $('pdBody').querySelector('[data-gc="' + g + '"]').value);
   }));
   $('pdOpenAll').addEventListener('click', () => { const ds = $('pdBody').querySelectorAll('details.colorgrp'); const open = ![...ds].every((d) => d.open); ds.forEach((d) => { d.open = open; }); });
+  if ($('pdArch')) $('pdArch').addEventListener('click', async () => { if (await leaveProduct() && await archiveProducts([p.id])) { setDirty(false); openProduct(p.id); } });
+  $('pdDel').addEventListener('click', async () => { if (!await leaveProduct()) return; if (await deleteProducts([p.id], p.title)) { setDirty(false); PD.p = null; go('products'); loadProducts(); loadHome(); } });
   if ($('pdOn')) $('pdOn').addEventListener('click', async () => { if (await leaveProduct() && await setProductsOnline([p.id], true)) openProduct(p.id); });
   if ($('pdOff')) $('pdOff').addEventListener('click', async () => { if (await leaveProduct() && await setProductsOnline([p.id], false)) openProduct(p.id); });
 }
