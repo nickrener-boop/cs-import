@@ -109,6 +109,40 @@
   ol.help li { margin-bottom: 9px; }
   .chips { display:flex; gap:8px; flex-wrap:wrap; }
   .chip { display:flex; gap:7px; align-items:center; border:1px solid var(--line); border-radius:10px; padding:7px 11px; cursor:pointer; }
+  .tagrow { display:flex; flex-wrap:wrap; gap:4px; margin-top:4px; }
+  .tagchip { font-size:11px; padding:1px 7px; border-radius:999px; background:#eef0f3; color:#3c4249; }
+  .tagchip.season { background:var(--amberbg); color:var(--amber); font-weight:600; }
+  .plink { color:inherit; text-decoration:none; } .plink:hover { color:var(--blue); text-decoration:underline; }
+  .pd-grid { display:grid; grid-template-columns: 320px 1fr; gap:20px; }
+  @media (max-width: 820px) { .pd-grid { grid-template-columns: 1fr; } }
+  .pd-main { width:100%; aspect-ratio:3/4; object-fit:contain; background:#f4f5f7; border-radius:12px; }
+  .pd-thumbs { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .pd-thumbs img { width:52px; height:52px; object-fit:cover; border-radius:8px; cursor:pointer; border:2px solid transparent; background:#f4f5f7; }
+  .pd-thumbs img.on { border-color:var(--blue); }
+  .pd-fields { display:grid; grid-template-columns:1fr 1fr; gap:4px 14px; }
+  .pd-fields .full { grid-column: 1 / -1; }
+  .pd-fields input, .pd-fields select { width:100%; }
+  .chipedit { display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding:6px; border:1px solid var(--line, #d8dce1); border-radius:10px; background:#fff; }
+  .chipedit .tagchip { font-size:12px; padding:3px 8px; display:inline-flex; gap:6px; align-items:center; }
+  .chipedit .tagchip button { border:0; background:transparent; cursor:pointer; padding:0; color:inherit; font-size:14px; line-height:1; }
+  .chipedit input { border:0 !important; outline:0; flex:1; min-width:140px; padding:4px !important; box-shadow:none !important; }
+  .rte-bar { display:flex; gap:4px; margin-bottom:6px; }
+  .rte-bar button { border:1px solid #d8dce1; background:#fff; border-radius:7px; padding:3px 9px; cursor:pointer; font:inherit; }
+  .rte { min-height:140px; max-height:420px; overflow:auto; border:1px solid #d8dce1; border-radius:10px; padding:10px 12px; background:#fff; line-height:1.5; }
+  .rte:focus { outline:2px solid var(--bluebg); }
+  .colorgrp { border:1px solid #e3e6ea; border-radius:12px; margin-bottom:10px; overflow:hidden; }
+  .colorgrp > summary { list-style:none; display:flex; align-items:center; gap:12px; padding:10px 12px; cursor:pointer; background:#fafbfc; }
+  .colorgrp > summary::-webkit-details-marker { display:none; }
+  .colorgrp > summary img, .colorgrp > summary .ph { width:44px; height:44px; border-radius:8px; object-fit:cover; background:#eef0f3; flex:none; }
+  .colorgrp .cg-name { font-weight:700; }
+  .colorgrp .cg-meta { color:var(--muted); font-size:12px; }
+  .colorgrp .cg-body { padding:10px 12px; }
+  .colorgrp table input { width:100%; min-width:70px; padding:5px 7px; }
+  .cg-bulk { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px; font-size:13px; }
+  .cg-bulk input { width:90px; }
+  input.dirty { background:#fff8e6; border-color:#e8b339 !important; }
+  .savebar { position:fixed; left:0; right:0; bottom:0; background:#1f2933; color:#fff; padding:12px 22px; display:flex; justify-content:space-between; align-items:center; gap:12px; z-index:15; box-shadow:0 -6px 20px rgba(0,0,0,.15); }
+  .savebar .hint { color:#c9d1d9; }
   .modal-bg { position:fixed; inset:0; background:rgba(15,23,42,.4); display:flex; align-items:center; justify-content:center; z-index:20; }
   .modal { background:#fff; border-radius:16px; padding:22px; width:min(470px, 92vw); box-shadow:0 20px 50px rgba(0,0,0,.2); }
   .modal h3 { margin:0 0 8px; font-size:17px; }
@@ -169,6 +203,12 @@
     </div>
 
     <div class="card">
+      <h2>Seizoenen en eigen labels</h2>
+      <p class="lead">Geef producten een label zoals <b>FW26</b> of <b>SS27</b> (in <b>Producten</b> of bij het importeren). Ze verschijnen hier vanzelf. Zet een heel seizoen online of offline, of maak er een collectie van.</p>
+      <div class="tbl"><table><thead><tr><th>Label</th><th class="r">Producten</th><th class="r">Online</th><th class="r">Concept</th><th></th></tr></thead><tbody id="seasonRows"><tr><td colspan="5" class="empty"><span class="spinner"></span></td></tr></tbody></table></div>
+    </div>
+
+    <div class="card">
       <h2>Verkoopkanalen</h2>
       <p class="lead">Waar komt een product of collectie te staan als je op <b>online</b> klikt?</p>
       <div class="chips" id="pubList"><span class="spinner"></span></div>
@@ -179,9 +219,9 @@
   <section id="tab-products" class="hidden">
     <div class="card">
       <h2>Producten</h2>
-      <p class="lead">Zoek op naam, artikelnummer of merk. Vink producten aan om er meerdere tegelijk online of offline te zetten.</p>
+      <p class="lead">Zoek op naam, artikelnummer of merk. Vink producten aan om er meerdere tegelijk online of offline te zetten of een label (bv. FW26) te geven.</p>
       <div class="toolbar">
-        <input type="search" id="pSearch" placeholder="Zoeken… (bv. jacket, 351427, polo)">
+        <input type="search" id="pSearch" placeholder="Zoeken op naam, artikelnummer, EAN of merk… (bv. jacket, 351427, polo)">
         <div class="seg" id="pStatus">
           <button data-v="" class="on">Alles</button><button data-v="active">Actief</button><button data-v="draft">Concept</button><button data-v="archived">Archief</button>
         </div>
@@ -189,21 +229,35 @@
       <div class="toolbar">
         <select id="pVendor"><option value="">Alle merken</option></select>
         <select id="pColl"><option value="">Alle collecties</option></select>
-        <select id="pTag"><option value="">Alle imports</option></select>
+        <select id="pType"><option value="">Alle categorieën</option></select>
+        <input type="search" id="pColor" list="colorList" placeholder="Kleur (bv. Navy)" style="max-width:170px">
+        <datalist id="colorList"></datalist>
+        <select id="pTag"><option value="">Alle labels</option></select>
         <button class="btn small ghost" id="pReset">Filters wissen</button>
+        <button class="btn small sec" id="pLabels" title="Label toevoegen of verwijderen bij alle producten van deze zoekopdracht">Labels…</button>
       </div>
       <div class="bulk hidden" id="bulk">
         <b id="bulkCount">0 geselecteerd</b>
         <button class="btn small green" id="bulkOn">Zet online</button>
         <button class="btn small sec" id="bulkOff">Zet offline</button>
+        <button class="btn small sec" id="bulkTags">Labels…</button>
         <button class="btn small ghost" style="color:#fff" id="bulkClear">Selectie wissen</button>
       </div>
       <div class="tbl"><table>
-        <thead><tr><th style="width:36px"><input type="checkbox" id="pAll" title="Alles op deze pagina"></th><th style="width:60px"></th><th>Product</th><th>Status</th><th class="hide-sm">Varianten</th><th>Prijs excl. btw</th><th></th></tr></thead>
+        <thead><tr><th style="width:36px"><input type="checkbox" id="pAll" title="Alles op deze pagina"></th><th style="width:60px"></th><th>Product</th><th>Status</th><th class="hide-sm">Kleuren</th><th>Prijs excl. btw</th><th></th></tr></thead>
         <tbody id="pRows"></tbody>
       </table></div>
       <div class="pager"><span class="hint" id="pInfo"></span><div style="display:flex;gap:8px"><button class="btn sec small" id="pPrev">← Vorige</button><button class="btn sec small" id="pNext">Volgende →</button></div></div>
     </div>
+  </section>
+
+  <!-- ===================== PRODUCTPAGINA ===================== -->
+  <section id="tab-product" class="hidden">
+    <div class="toolbar" style="justify-content:space-between">
+      <button class="btn sec small" id="pdBack">← Terug naar producten</button>
+      <div class="actions" id="pdTopActions"></div>
+    </div>
+    <div id="pdBody"><div class="card"><span class="spinner"></span> Product laden…</div></div>
   </section>
 
   <!-- ===================== COLLECTIES ===================== -->
@@ -231,6 +285,9 @@
       <input type="text" class="w-full" id="supplier" list="supplierList" placeholder="bv. New Wave, L-Shop, Tricorp">
       <datalist id="supplierList"></datalist>
       <div class="hint">Alle producten krijgen het label <b id="tagPreview">import-…</b>. Daarmee zet je de hele levering later in één keer online of offline.</div>
+      <label class="f" for="extraTags">Seizoen of extra labels (optioneel)</label>
+      <input type="text" class="w-full" id="extraTags" list="tagList" placeholder="bv. FW26 of SS27, meerdere scheiden met een komma">
+      <div class="hint">Elk product van dit bestand krijgt deze labels erbij.</div>
       <label class="f" for="rule">Prijs</label>
       <select id="rule" class="w-full"></select>
       <div class="hint">Alle prijzen zijn <b>exclusief btw</b>. Bij "adviesprijs −10%" verschijnt de adviesprijs als doorstreepte prijs.</div>
@@ -279,10 +336,11 @@
       <h2>Zo werkt het</h2>
       <ol class="help">
         <li><b>Overzicht</b> toont hoeveel producten online en in concept staan, en elke ingeladen leverancierscollectie.</li>
-        <li><b>Producten</b>: zoek, filter op merk, collectie of import, en zet producten online of offline. Vink er meerdere aan om ze tegelijk te wijzigen. Met het pijltje ↗ open je het product in Shopify om tekst, foto's of prijs aan te passen.</li>
+        <li><b>Producten</b>: zoek op naam, artikelnummer of EAN, filter op merk, collectie, categorie, kleur of label, en zet producten online of offline. Klik op een product (of <b>Bewerken</b>) voor de productpagina: naam, merk, categorie, omschrijving, labels, collecties en per kleur de maten met artikelnummer en prijs. Pas aan en klik onderaan op <b>Opslaan</b>. Vink er meerdere aan om ze tegelijk te wijzigen. Met het pijltje ↗ open je het product in Shopify om tekst, foto's of prijs aan te passen.</li>
         <li><b>Collecties</b>: zie welke collecties op de webshop staan en hoeveel producten erin zitten. Klik op een collectie om haar producten te zien.</li>
         <li><b>Importeren</b>: vul het bestand in volgens het <a href="shopify-import-sjabloon.csv" download>CS-sjabloon</a>, één rij per variant (kleur + maat). Kies leverancier en prijsregel, controleer en klik op <b>Importeer als concept</b>. Bestaande producten (zelfde handle) worden overgeslagen.</li>
         <li>Kijk een paar producten na en zet de levering dan via <b>Overzicht</b> online.</li>
+        <li><b>Labels</b> (bv. FW26, SS27): vink producten aan en klik <b>Labels…</b>, of geef ze mee bij het importeren. Seizoenslabels staan op het Overzicht, waar je er met één klik een collectie van maakt.</li>
       </ol>
       <p class="hint"><b>Online</b> = actief en zichtbaar in de gekozen verkoopkanalen. <b>Offline</b> = terug naar concept: klanten zien het niet meer, maar er wordt niets verwijderd.</p>
     </div>
@@ -293,6 +351,17 @@
   <h3 id="mTitle"></h3><p id="mText"></p>
   <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn sec" id="mNo">Annuleren</button><button class="btn" id="mYes">Ja, doorgaan</button></div>
 </div></div>
+<div id="tagModal" class="modal-bg hidden"><div class="modal">
+  <h3>Labels</h3>
+  <div class="seg" id="tMode" style="margin-bottom:10px"><button data-v="add" class="on">Toevoegen</button><button data-v="remove">Verwijderen</button></div>
+  <label class="f" for="tInput">Label(s)</label>
+  <input type="text" class="w-full" id="tInput" list="tagList" placeholder="bv. FW26 (meerdere met een komma)">
+  <div id="tScope" style="margin:12px 0;display:grid;gap:6px"></div>
+  <p class="hint" id="tHint">Een label verandert niets aan wat klanten zien. Je kan er later op filteren of een collectie van maken.</p>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn sec" id="tNo">Annuleren</button><button class="btn" id="tYes">Toepassen</button></div>
+</div></div>
+<datalist id="tagList"></datalist><datalist id="vendorList"></datalist><datalist id="typeList"></datalist>
+<div id="saveBar" class="savebar hidden"><span><b>Niet-opgeslagen wijzigingen</b> <span class="hint" id="saveInfo"></span></span><span class="actions"><button class="btn sec" id="pdDiscard">Annuleren</button><button class="btn green" id="pdSave">Opslaan</button></span></div>
 <div id="busy" class="busy hidden"><span class="spinner"></span><span id="busyText">Bezig…</span></div>
 
 <script>
@@ -351,8 +420,9 @@ async function pool(items, n, fn) {
 const loaded = {};
 let filtersReady = null;
 function go(tab) {
-  document.querySelectorAll('#nav button').forEach((x) => x.classList.toggle('on', x.dataset.tab === tab));
-  ['home', 'products', 'collections', 'import', 'help'].forEach((t) => $('tab-' + t).classList.toggle('hidden', t !== tab));
+  document.querySelectorAll('#nav button').forEach((x) => x.classList.toggle('on', x.dataset.tab === (tab === 'product' ? 'products' : tab)));
+  if (tab !== 'product') setDirty(false);
+  ['home', 'products', 'collections', 'import', 'help', 'product'].forEach((t) => $('tab-' + t).classList.toggle('hidden', t !== tab));
   window.scrollTo(0, 0);
   if (!inAdmin) return;
   if (tab === 'products' && !loaded.products) { loaded.products = true; filtersReady = loadFilters(); filtersReady.then(loadProducts); }
@@ -363,10 +433,10 @@ async function showProductsWith(field, value) {
   if (first) { loaded.products = true; filtersReady = loadFilters(); }
   go('products');
   await filtersReady;
-  ['pVendor', 'pColl', 'pTag'].forEach((id) => { $(id).value = ''; });
+  ['pVendor', 'pColl', 'pTag', 'pType', 'pColor'].forEach((id) => { $(id).value = ''; });
   $(field).value = value; resetAndLoad();
 }
-document.querySelectorAll('#nav button').forEach((b) => b.addEventListener('click', () => go(b.dataset.tab)));
+document.querySelectorAll('#nav button').forEach((b) => b.addEventListener('click', async () => { if (await leaveProduct()) go(b.dataset.tab); }));
 document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => go(b.dataset.go)));
 $('btnRefreshAll').addEventListener('click', () => { loadHome(); if (loaded.products) loadProducts(); if (loaded.collections) loadCollections(); });
 
@@ -448,6 +518,65 @@ async function idsFor(query) {
   }
 }
 let importTags = [];
+let allTagList = [];
+const SEASON = /^(FW|SS|AW|HW)[ -]?\d{2}(\d{2})?$/i;
+const normTag = (t) => { t = String(t).trim().replace(/\s+/g, ' '); return SEASON.test(t) ? t.toUpperCase().replace(/[ -]/, '') : t; };
+const splitTags = (v) => [...new Set(String(v || '').split(',').map(normTag).filter(Boolean))];
+function fillTagLists() {
+  $('tagList').innerHTML = allTagList.filter((t) => !/^(import|offline)-/i.test(t)).map((t) => '<option value="' + esc(t) + '">').join('');
+  fillTagFilter();
+}
+async function tagCounts(tags) {
+  const rows = [];
+  await pool(tags.slice(), 2, async (t) => {
+    const q = (st) => 'tag:' + JSON.stringify(t) + (st ? ' AND status:' + st : '');
+    const c = await gql('query($a:String!,$b:String!,$c:String!){ all: productsCount(query:$a, limit:null){count} act: productsCount(query:$b, limit:null){count} dr: productsCount(query:$c, limit:null){count} }', { a: q(''), b: q('active'), c: q('draft') });
+    rows.push({ tag: t, all: c.all.count, act: c.act.count, dr: c.dr.count });
+  });
+  return tags.map((t) => rows.find((r) => r.tag === t));
+}
+const collForTag = (t) => collList.find((c) => c.ruleSet && (c.ruleSet.rules || []).some((r) => r.column === 'TAG' && String(r.condition).toLowerCase() === t.toLowerCase()));
+function renderTagTable(tbody, rows, opts) {
+  $(tbody).innerHTML = rows.map((r) => {
+    const coll = opts.collections ? collForTag(r.tag) : null;
+    return '<tr><td><div class="ttl">' + esc(opts.pretty ? prettyTag(r.tag) : r.tag) + '</div>' + (opts.pretty ? '<div class="sub2">' + esc(r.tag) + '</div>' : (coll ? '<div class="sub2">Collectie: ' + esc(coll.title) + '</div>' : '')) + '</td>' +
+      '<td class="r">' + r.all + '</td><td class="r"><span class="badge b-ok">' + r.act + '</span></td><td class="r"><span class="badge b-grey">' + r.dr + '</span></td>' +
+      '<td><div class="actions">' +
+      '<button class="btn small green" data-on="' + esc(r.tag) + '"' + (r.dr ? '' : ' disabled') + '>Zet online</button>' +
+      '<button class="btn small sec" data-off="' + esc(r.tag) + '"' + (r.act ? '' : ' disabled') + '>Zet offline</button>' +
+      '<button class="btn small ghost" data-view="' + esc(r.tag) + '">Bekijk →</button>' +
+      (opts.collections ? (coll ? '<button class="btn small ghost" data-cview="' + gidNum(coll.id) + '">Collectie →</button>' : '<button class="btn small sec" data-mkcoll="' + esc(r.tag) + '">Maak collectie</button>') : '') +
+      '</div></td></tr>';
+  }).join('');
+  const el = $(tbody);
+  el.querySelectorAll('[data-on],[data-off]').forEach((b) => b.addEventListener('click', async () => {
+    const tag = b.dataset.on || b.dataset.off, online = !!b.dataset.on;
+    busy('Producten opzoeken…');
+    const ids = await idsFor('tag:' + JSON.stringify(tag) + ' AND status:' + (online ? 'draft' : 'active'));
+    busy(null);
+    if (await setProductsOnline(ids, online, opts.pretty ? prettyTag(tag) : tag)) loadHome();
+  }));
+  el.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => showProductsWith('pTag', b.dataset.view)));
+  el.querySelectorAll('[data-cview]').forEach((b) => b.addEventListener('click', () => showProductsWith('pColl', b.dataset.cview)));
+  el.querySelectorAll('[data-mkcoll]').forEach((b) => b.addEventListener('click', () => createTagCollection(b.dataset.mkcoll)));
+}
+async function createTagCollection(tag) {
+  const ok = await confirmBox('Collectie maken van "' + tag + '"?',
+    'Er komt een automatische collectie "' + tag + '" met alle producten die dit label hebben, nu en later. Ze staat nog niet op de webshop: dat doe je daarna in Collecties.', 'Maak collectie');
+  if (!ok) return;
+  busy('Collectie maken…');
+  try {
+    const d = await gql('mutation($c: CollectionCreateInput!){ collectionCreate(collection: $c){ collection { id } userErrors { message } } }', { c: {
+      title: tag,
+      sources: [{ source: { title: 'Label ' + tag, inclusion: { matchType: 'ALL', conditions: [{ productTag: { relation: 'TAGGED_WITH', values: [tag], matchType: 'ANY' } }] } } }],
+    } });
+    const r = d.collectionCreate;
+    if (r.userErrors.length) toast(r.userErrors[0].message, true);
+    else toast('Collectie "' + tag + '" gemaakt (nog niet op de webshop)');
+  } catch (e) { toast(e.message, true); }
+  busy(null);
+  collList = []; loaded.collections = false; loadHome();
+}
 async function loadHome() {
   try {
     const d = await gql('{ a: productsCount(query:"status:active", limit:null){count} d: productsCount(query:"status:draft", limit:null){count} c: collectionsCount{count} v: productVendors(first: 250){ nodes } }');
@@ -455,41 +584,36 @@ async function loadHome() {
     $('k-coll').textContent = d.c.count; $('k-brands').textContent = d.v.nodes.length;
   } catch (e) { toast(e.message, true); }
   try {
-    importTags = (await allTags()).filter((t) => /^(import|offline)-/i.test(t)).sort().reverse();
+    allTagList = (await allTags()).sort((a, b) => a.localeCompare(b, 'nl'));
+    importTags = allTagList.filter((t) => /^(import|offline)-/i.test(t)).sort().reverse();
     const names = [...new Set(importTags.filter((t) => /^import-/.test(t)).map((t) => t.replace(/^import-/, '').replace(/-\d{4}-\d{2}$/, '')))];
     $('supplierList').innerHTML = names.map((n) => '<option value="' + esc(n) + '">').join('');
-    fillTagFilter();
-    if (!importTags.length) { $('importRows').innerHTML = '<tr><td colspan="5" class="empty">Nog geen ingeladen collecties.</td></tr>'; return; }
-    const rows = [];
-    for (const t of importTags) {
-      const q = (s) => 'tag:' + JSON.stringify(t) + (s ? ' AND status:' + s : '');
-      const c = await gql('query($a:String!,$b:String!,$c:String!){ all: productsCount(query:$a, limit:null){count} act: productsCount(query:$b, limit:null){count} dr: productsCount(query:$c, limit:null){count} }', { a: q(''), b: q('active'), c: q('draft') });
-      rows.push({ tag: t, all: c.all.count, act: c.act.count, dr: c.dr.count });
-    }
-    $('importRows').innerHTML = rows.map((r) => '<tr><td><div class="ttl">' + esc(prettyTag(r.tag)) + '</div><div class="sub2">' + esc(r.tag) + '</div></td>' +
-      '<td class="r">' + r.all + '</td><td class="r"><span class="badge b-ok">' + r.act + '</span></td><td class="r"><span class="badge b-grey">' + r.dr + '</span></td>' +
-      '<td><div class="actions">' +
-      '<button class="btn small green" data-on="' + esc(r.tag) + '"' + (r.dr ? '' : ' disabled') + '>Zet online</button>' +
-      '<button class="btn small sec" data-off="' + esc(r.tag) + '"' + (r.act ? '' : ' disabled') + '>Zet offline</button>' +
-      '<button class="btn small ghost" data-view="' + esc(r.tag) + '">Bekijk →</button></div></td></tr>').join('');
-    $('importRows').querySelectorAll('[data-on],[data-off]').forEach((b) => b.addEventListener('click', async () => {
-      const tag = b.dataset.on || b.dataset.off, online = !!b.dataset.on;
-      busy('Producten opzoeken…');
-      const ids = await idsFor('tag:' + JSON.stringify(tag) + ' AND status:' + (online ? 'draft' : 'active'));
-      busy(null);
-      if (await setProductsOnline(ids, online, prettyTag(tag))) loadHome();
-    }));
-    $('importRows').querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => showProductsWith('pTag', b.dataset.view)));
+    fillTagLists();
+    if (!importTags.length) $('importRows').innerHTML = '<tr><td colspan="5" class="empty">Nog geen ingeladen collecties.</td></tr>';
+    else renderTagTable('importRows', await tagCounts(importTags), { pretty: true });
   } catch (e) { $('importRows').innerHTML = '<tr><td colspan="5" class="empty">' + esc(e.message) + '</td></tr>'; }
+  try {
+    const seasons = allTagList.filter((t) => SEASON.test(t));
+    if (!seasons.length) { $('seasonRows').innerHTML = '<tr><td colspan="5" class="empty">Nog geen seizoenslabels. Geef producten een label zoals FW26 via <b>Producten → Labels…</b></td></tr>'; return; }
+    if (!collList.length) await fetchCollections();
+    renderTagTable('seasonRows', await tagCounts(seasons), { collections: true });
+  } catch (e) { $('seasonRows').innerHTML = '<tr><td colspan="5" class="empty">' + esc(e.message) + '</td></tr>'; }
 }
 
 // ---------- Producten ----------
 const P = { status: '', cursor: null, history: [], page: 1, selected: new Set(), nodes: [], next: {} };
 let collList = [];
+let vendorList = [], typeList = [];
+const COLORS = ['Black', 'White', 'Navy', 'Dark Navy', 'Grey', 'Grey Melange', 'Anthracite', 'Charcoal', 'Red', 'Royal Blue', 'Blue', 'Light Blue', 'Green', 'Bottle Green', 'Olive', 'Khaki', 'Beige', 'Brown', 'Orange', 'Yellow', 'Pink', 'Purple', 'Burgundy', 'Fluor Yellow', 'Fluor Orange'];
+$('colorList').innerHTML = COLORS.map((c) => '<option value="' + c + '">').join('');
 async function loadFilters() {
   try {
-    const d = await gql('{ productVendors(first: 250){ nodes } }');
-    $('pVendor').innerHTML = '<option value="">Alle merken</option>' + d.productVendors.nodes.map((v) => '<option>' + esc(v) + '</option>').join('');
+    const d = await gql('{ productVendors(first: 250){ nodes } productTypes(first: 250){ nodes } }');
+    vendorList = d.productVendors.nodes; typeList = d.productTypes.nodes;
+    $('pVendor').innerHTML = '<option value="">Alle merken</option>' + vendorList.map((v) => '<option>' + esc(v) + '</option>').join('');
+    $('pType').innerHTML = '<option value="">Alle categorieën</option>' + typeList.map((v) => '<option>' + esc(v) + '</option>').join('');
+    $('vendorList').innerHTML = vendorList.map((v) => '<option value="' + esc(v) + '">').join('');
+    $('typeList').innerHTML = typeList.map((v) => '<option value="' + esc(v) + '">').join('');
   } catch (e) { /* filter stays empty */ }
   try { if (!collList.length) await fetchCollections(); } catch (e) { /* ignore */ }
   $('pColl').innerHTML = '<option value="">Alle collecties</option>' + collList.map((c) => '<option value="' + gidNum(c.id) + '">' + esc(c.title) + ' (' + c.productsCount.count + ')</option>').join('');
@@ -497,21 +621,30 @@ async function loadFilters() {
 }
 function fillTagFilter() {
   const cur = $('pTag').value;
-  $('pTag').innerHTML = '<option value="">Alle imports</option>' + importTags.map((t) => '<option value="' + esc(t) + '">' + esc(prettyTag(t)) + '</option>').join('');
+  const opt = (t, label) => '<option value="' + esc(t) + '">' + esc(label || t) + '</option>';
+  const seasons = allTagList.filter((t) => SEASON.test(t)), other = allTagList.filter((t) => !SEASON.test(t) && !/^(import|offline)-/i.test(t));
+  $('pTag').innerHTML = '<option value="">Alle labels</option>' +
+    (seasons.length ? '<optgroup label="Seizoenen">' + seasons.map((t) => opt(t)).join('') + '</optgroup>' : '') +
+    (importTags.length ? '<optgroup label="Leveringen (import)">' + importTags.map((t) => opt(t, prettyTag(t))).join('') + '</optgroup>' : '') +
+    (other.length ? '<optgroup label="Andere labels">' + other.map((t) => opt(t)).join('') + '</optgroup>' : '');
+  if (cur && !allTagList.includes(cur)) $('pTag').insertAdjacentHTML('beforeend', opt(cur));
   $('pTag').value = cur;
 }
 function productQuery() {
   const parts = [];
   const s = $('pSearch').value.trim();
-  if (s) parts.push(s.split(/\s+/).map((w) => { const c = w.replace(/["():*\\]/g, ''); return c ? '(title:*' + c + '* OR sku:' + JSON.stringify(c) + ' OR vendor:' + JSON.stringify(c) + ')' : ''; }).filter(Boolean).join(' AND '));
+  if (s) parts.push(s.split(/\s+/).map((w) => { const c = w.replace(/["():*\\]/g, ''); return c ? '(title:*' + c + '* OR sku:' + JSON.stringify(c) + ' OR barcode:' + JSON.stringify(c) + ' OR vendor:' + JSON.stringify(c) + ')' : ''; }).filter(Boolean).join(' AND '));
   if (P.status) parts.push('status:' + P.status);
   if ($('pVendor').value) parts.push('vendor:' + JSON.stringify($('pVendor').value));
   if ($('pColl').value) parts.push('collection_id:' + $('pColl').value);
   if ($('pTag').value) parts.push('tag:' + JSON.stringify($('pTag').value));
+  if ($('pType').value) parts.push('product_type:' + JSON.stringify($('pType').value));
+  const col = $('pColor').value.trim().replace(/["():*\\]/g, '');
+  if (col) parts.push('variant_title:*' + col + '*');
   return parts.filter(Boolean).join(' AND ');
 }
 const PQ = `query($q:String, $a:String, $p:ID!) { products(first: 50, after: $a, query: $q, sortKey: UPDATED_AT, reverse: true) {
-  nodes { id title vendor status totalVariants
+  nodes { id title vendor status totalVariants tags options { name values }
     featuredMedia { preview { image { url(transform:{maxWidth:96, maxHeight:96}) } } }
     priceRangeV2 { minVariantPrice { amount } maxVariantPrice { amount } }
     compareAtPriceRange { maxVariantCompareAtPrice { amount } }
@@ -542,6 +675,17 @@ function statusBadge(p) {
   if (p.status === 'ARCHIVED') return '<span class="badge b-grey">Archief</span>';
   return '<span class="badge b-grey">' + esc(p.status) + '</span>';
 }
+const isColor = (n) => /^(colou?r|kleur|farbe|couleur)$/i.test(String(n).trim());
+function variantSummary(p) {
+  const c = (p.options || []).find((o) => isColor(o.name));
+  return (c ? c.values.length + (c.values.length === 1 ? ' kleur' : ' kleuren') + '<div class="sub2">' : '') + p.totalVariants + ' var.' + (c ? '</div>' : '');
+}
+function tagChips(tags) {
+  const own = (tags || []).filter((t) => !/^(import|offline)-/i.test(t));
+  own.sort((a, b) => (SEASON.test(b) - SEASON.test(a)) || a.localeCompare(b));
+  if (!own.length) return '';
+  return '<div class="tagrow">' + own.slice(0, 4).map((t) => '<span class="tagchip' + (SEASON.test(t) ? ' season' : '') + '">' + esc(t) + '</span>').join('') + (own.length > 4 ? '<span class="tagchip">+' + (own.length - 4) + '</span>' : '') + '</div>';
+}
 function renderProducts() {
   if (!P.nodes.length) { $('pRows').innerHTML = '<tr><td colspan="7" class="empty">Geen producten gevonden.</td></tr>'; updateBulk(); return; }
   $('pRows').innerHTML = P.nodes.map((p) => {
@@ -551,13 +695,14 @@ function renderProducts() {
     const online = p.status === 'ACTIVE' && p.publishedOnPublication;
     return '<tr><td><input type="checkbox" class="psel" value="' + esc(p.id) + '"' + (P.selected.has(p.id) ? ' checked' : '') + '></td>' +
       '<td>' + (img ? '<img class="thumb" loading="lazy" src="' + esc(img) + '">' : '<div class="thumb"></div>') + '</td>' +
-      '<td><div class="ttl">' + esc(p.title) + '</div><div class="sub2">' + esc(p.vendor || '') + '</div></td>' +
-      '<td>' + statusBadge(p) + '</td><td class="hide-sm">' + p.totalVariants + '</td>' +
+      '<td><a href="#" class="ttl plink" data-open="' + esc(p.id) + '">' + esc(p.title) + '</a><div class="sub2">' + esc(p.vendor || '') + '</div>' + tagChips(p.tags) + '</td>' +
+      '<td>' + statusBadge(p) + '</td><td class="hide-sm">' + variantSummary(p) + '</td>' +
       '<td>' + (lo === hi ? eur(lo) : eur(lo) + ' – ' + eur(hi)) + (cmp > hi ? '<span class="strike">' + eur(cmp) + '</span>' : '') + '</td>' +
       '<td><div class="actions">' + (online ? '' : '<button class="btn small green" data-pon="' + esc(p.id) + '">Online</button>') +
         (p.status === 'ACTIVE' ? '<button class="btn small sec" data-poff="' + esc(p.id) + '">Offline</button>' : '') +
-      '<a class="btn small ghost" target="_top" title="Openen in Shopify" href="' + adminLink('products/' + gidNum(p.id)) + '"><svg class="ico"><use href="#i-ext"/></svg></a></div></td></tr>';
+      '<button class="btn small sec" data-open="' + esc(p.id) + '">Bewerken</button></div></td></tr>';
   }).join('');
+  $('pRows').querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); openProduct(b.dataset.open); }));
   $('pRows').querySelectorAll('.psel').forEach((c) => c.addEventListener('change', () => { c.checked ? P.selected.add(c.value) : P.selected.delete(c.value); updateBulk(); }));
   $('pRows').querySelectorAll('[data-pon],[data-poff]').forEach((b) => b.addEventListener('click', async () => {
     if (await setProductsOnline([b.dataset.pon || b.dataset.poff], !!b.dataset.pon)) loadProducts();
@@ -572,9 +717,10 @@ $('bulkOn').addEventListener('click', async () => { if (await setProductsOnline(
 $('bulkOff').addEventListener('click', async () => { if (await setProductsOnline([...P.selected], false)) { P.selected.clear(); loadProducts(); } });
 function resetAndLoad() { P.cursor = null; P.history = []; P.page = 1; loadProducts(); }
 let tSearch; $('pSearch').addEventListener('input', () => { clearTimeout(tSearch); tSearch = setTimeout(resetAndLoad, 400); });
-['pVendor', 'pColl', 'pTag'].forEach((id) => $(id).addEventListener('change', resetAndLoad));
+['pVendor', 'pColl', 'pTag', 'pType'].forEach((id) => $(id).addEventListener('change', resetAndLoad));
+let tColor; $('pColor').addEventListener('input', () => { clearTimeout(tColor); tColor = setTimeout(resetAndLoad, 500); });
 $('pReset').addEventListener('click', () => {
-  $('pSearch').value = ''; ['pVendor', 'pColl', 'pTag'].forEach((id) => { $(id).value = ''; });
+  $('pSearch').value = ''; ['pVendor', 'pColl', 'pTag', 'pType', 'pColor'].forEach((id) => { $(id).value = ''; });
   P.status = ''; $('pStatus').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x.dataset.v === '')); resetAndLoad();
 });
 $('pStatus').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
@@ -583,6 +729,260 @@ $('pStatus').querySelectorAll('button').forEach((b) => b.addEventListener('click
 $('pNext').addEventListener('click', () => { P.history.push(P.cursor); P.cursor = P.next.endCursor; P.page++; loadProducts(); });
 $('pPrev').addEventListener('click', () => { P.cursor = P.history.pop() || null; P.page = Math.max(1, P.page - 1); loadProducts(); });
 
+// ---------- Labels (tags) ----------
+let tMode = 'add';
+$('tMode').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+  tMode = b.dataset.v; $('tMode').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+}));
+async function openTagModal(preferSelection) {
+  const q = productQuery();
+  busy('Tellen…');
+  let total = 0;
+  try { total = (await gql('query($q:String){ productsCount(query:$q, limit:null){count} }', { q: q || null })).productsCount.count; } catch (e) { toast(e.message, true); }
+  busy(null);
+  const sel = P.selected.size;
+  $('tScope').innerHTML =
+    (sel ? '<label><input type="radio" name="tscope" value="sel"' + (preferSelection ? ' checked' : '') + '> De ' + (sel === 1 ? '1 aangevinkte product' : sel + ' aangevinkte producten') + '</label>' : '') +
+    '<label><input type="radio" name="tscope" value="all"' + (!sel || !preferSelection ? ' checked' : '') + '> Alle ' + total.toLocaleString('nl-BE') + ' producten van deze zoekopdracht' + (q ? '' : ' <b>(de hele winkel!)</b>') + '</label>';
+  $('tInput').value = ''; $('tagModal').classList.remove('hidden'); $('tInput').focus();
+  const choice = await new Promise((resolve) => {
+    const done = (v) => { $('tagModal').classList.add('hidden'); $('tYes').onclick = $('tNo').onclick = null; resolve(v); };
+    $('tNo').onclick = () => done(null);
+    $('tYes').onclick = () => {
+      const tags = splitTags($('tInput').value);
+      if (!tags.length) { toast('Typ eerst een label, bv. FW26', true); return; }
+      done({ tags, scope: (document.querySelector('input[name=tscope]:checked') || {}).value, mode: tMode });
+    };
+  });
+  if (!choice) return;
+  if (choice.mode === 'remove' && choice.tags.some((t) => /^(import|offline)-/i.test(t)) &&
+      !await confirmBox('Leveringslabel verwijderen?', 'Labels die met import- of offline- beginnen houden bij van welke levering een product komt. Zonder dat label kan je de levering niet meer in één keer online of offline zetten.', 'Toch verwijderen')) return;
+  busy('Producten opzoeken…');
+  const ids = choice.scope === 'sel' ? [...P.selected] : await idsFor(q || 'status:active OR status:draft OR status:archived').catch((e) => { toast(e.message, true); return []; });
+  busy(null);
+  if (!ids.length) { toast('Geen producten gevonden.'); return; }
+  const what = ids.length === 1 ? '1 product' : ids.length.toLocaleString('nl-BE') + ' producten';
+  const list = choice.tags.map((t) => '"' + t + '"').join(', ');
+  if (!await confirmBox(choice.mode === 'add' ? 'Label toevoegen?' : 'Label verwijderen?',
+    choice.mode === 'add' ? what + ' krijgen het label ' + list + '. Wat klanten zien verandert niet.' : 'Het label ' + list + ' wordt weggehaald bij ' + what + '. De producten zelf blijven bestaan.',
+    choice.mode === 'add' ? 'Toevoegen' : 'Verwijderen')) return;
+  const m = choice.mode === 'add' ? 'tagsAdd' : 'tagsRemove';
+  let n = 0, errs = 0;
+  busy('Labels… 0 / ' + ids.length);
+  await pool(ids, 3, async (id) => {
+    try {
+      const d = await gql('mutation($id: ID!, $t: [String!]!){ ' + m + '(id: $id, tags: $t){ userErrors { message } } }', { id, t: choice.tags });
+      if (d[m].userErrors.length) errs++;
+    } catch (e) { errs++; }
+    n++; busy('Labels… ' + n + ' / ' + ids.length);
+  });
+  busy(null);
+  toast((choice.mode === 'add' ? 'Label toegevoegd bij ' : 'Label verwijderd bij ') + (ids.length - errs) + ' producten' + (errs ? ', ' + errs + ' fouten' : ''), !!errs);
+  P.selected.clear(); loadProducts(); loadHome();
+}
+$('pLabels').addEventListener('click', () => openTagModal(false));
+$('bulkTags').addEventListener('click', () => openTagModal(true));
+
+// ---------- Productpagina (PIM) ----------
+const PD = { p: null, variants: [], dirty: false };
+const num2 = (v) => { if (v === null || v === undefined || String(v).trim() === '') return null; const n = Number(String(v).replace(/\s/g, '').replace(',', '.')); return isFinite(n) ? n : NaN; };
+const fmt2 = (v) => (v === null || v === undefined || v === '') ? '' : Number(v).toFixed(2).replace('.', ',');
+const PDQ = `query($id: ID!, $a: String, $p: ID!) { product(id: $id) {
+  id title handle vendor productType status descriptionHtml tags onlineStoreUrl
+  publishedOnPublication(publicationId: $p)
+  options { name position values }
+  media(first: 100) { nodes { id alt preview { image { url(transform:{maxWidth:900}) } } ... on MediaImage { image { url(transform:{maxWidth:120}) } } } }
+  collections(first: 50) { nodes { id title ruleSet { appliedDisjunctively } } }
+  variants(first: 250, after: $a) { nodes { id title sku barcode price compareAtPrice position
+    selectedOptions { name value } media(first: 1) { nodes { id ... on MediaImage { image { url(transform:{maxWidth:120}) } } } } }
+    pageInfo { hasNextPage endCursor } } } }`;
+async function leaveProduct() {
+  if (!PD.dirty) return true;
+  return confirmBox('Wijzigingen niet opgeslagen', 'Je hebt dit product aangepast maar nog niet opgeslagen. Wijzigingen weggooien?', 'Weggooien');
+}
+function setDirty(v) {
+  PD.dirty = v; $('saveBar').classList.toggle('hidden', !v);
+  if (v) $('saveInfo').textContent = PD.p ? '· ' + PD.p.title : '';
+}
+async function openProduct(id) {
+  if (PD.p && PD.p.id !== id && !await leaveProduct()) return;
+  setDirty(false);
+  go('product');
+  $('pdBody').innerHTML = '<div class="card"><span class="spinner"></span> Product laden…</div>'; $('pdTopActions').innerHTML = '';
+  try {
+    await loadPubs();
+    if (!collList.length) await fetchCollections().catch(() => {});
+    if (!vendorList.length) await loadFilters().catch(() => {});
+    let after = null, p = null; const vars = [];
+    for (;;) {
+      const d = await gql(PDQ, { id, a: after, p: onlineStoreId });
+      p = p || d.product; vars.push(...d.product.variants.nodes);
+      if (!d.product.variants.pageInfo.hasNextPage) break; after = d.product.variants.pageInfo.endCursor;
+    }
+    PD.p = p; PD.variants = vars; renderProductPage();
+  } catch (e) { $('pdBody').innerHTML = '<div class="card empty">' + esc(e.message) + '</div>'; }
+}
+function groupByColor() {
+  const colorOpt = PD.p.options.find((o) => isColor(o.name));
+  const groups = new Map();
+  if (colorOpt) colorOpt.values.forEach((v) => groups.set(v, []));
+  PD.variants.forEach((v) => {
+    const c = colorOpt ? (v.selectedOptions.find((o) => o.name === colorOpt.name) || {}).value : 'Alle varianten';
+    if (!groups.has(c)) groups.set(c, []);
+    groups.get(c).push(v);
+  });
+  return { colorOpt, groups };
+}
+function renderProductPage() {
+  const p = PD.p;
+  const imgs = p.media.nodes.filter((m) => m.preview && m.preview.image);
+  const online = p.status === 'ACTIVE' && p.publishedOnPublication;
+  $('pdTopActions').innerHTML = statusBadge(p) +
+    (online ? '' : '<button class="btn small green" id="pdOn">Zet online</button>') +
+    (p.status === 'ACTIVE' ? '<button class="btn small sec" id="pdOff">Zet offline</button>' : '') +
+    (p.onlineStoreUrl && online ? '<a class="btn small ghost" target="_blank" href="' + esc(p.onlineStoreUrl) + '">Bekijk op webshop</a>' : '') +
+    '<a class="btn small ghost" target="_top" title="Openen in Shopify" href="' + adminLink('products/' + gidNum(p.id)) + '">Shopify <svg class="ico"><use href="#i-ext"/></svg></a>';
+  const { colorOpt, groups } = groupByColor();
+  const otherOpts = p.options.filter((o) => o !== colorOpt).map((o) => o.name);
+  const manual = collList.filter((c) => !c.ruleSet);
+  const inColl = p.collections.nodes;
+  $('pdBody').innerHTML =
+    '<div class="card"><div class="pd-grid"><div>' +
+      (imgs.length ? '<img class="pd-main" id="pdMain" src="' + esc(imgs[0].preview.image.url) + '">' : '<div class="pd-main"></div>') +
+      '<div class="pd-thumbs">' + imgs.map((m, i) => '<img src="' + esc(m.preview.image.url) + '" data-i="' + i + '"' + (i ? '' : ' class="on"') + ' title="' + esc(m.alt || '') + '">').join('') + '</div>' +
+      '<div class="hint">' + imgs.length + " foto's. Foto's toevoegen of verwijderen doe je in Shopify.</div>" +
+    '</div><div class="pd-fields">' +
+      '<div class="full"><label class="f" for="pdTitle">Productnaam</label><input type="text" id="pdTitle" value="' + esc(p.title) + '"></div>' +
+      '<div><label class="f" for="pdVendor">Merk</label><input type="text" id="pdVendor" list="vendorList" value="' + esc(p.vendor) + '"></div>' +
+      '<div><label class="f" for="pdType">Categorie</label><input type="text" id="pdType" list="typeList" value="' + esc(p.productType) + '"></div>' +
+      '<div class="full"><label class="f">Labels <span class="hint">(bv. FW26, SS27; Enter om toe te voegen)</span></label><div class="chipedit" id="pdTags"></div></div>' +
+      '<div class="full"><label class="f">Collecties</label><div class="chipedit" id="pdColls"></div>' +
+        '<div class="hint">Automatische collecties volgen hun regels (bv. een label). Handmatige collecties kan je hier toevoegen of weghalen.</div></div>' +
+      '<div class="full sub2" style="margin-top:8px">Handle: /' + esc(p.handle) + ' · ' + PD.variants.length + ' varianten' + (colorOpt ? ' in ' + colorOpt.values.length + ' kleuren' : '') + '</div>' +
+    '</div></div></div>' +
+    '<div class="card"><h2>Omschrijving</h2><div class="rte-bar"><button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="insertUnorderedList">• Lijst</button><button data-cmd="removeFormat">Opmaak wissen</button></div>' +
+      '<div class="rte" id="pdDesc" contenteditable="true"></div></div>' +
+    '<div class="card"><div class="head"><div><h2>Kleuren en varianten</h2><p class="lead">Per kleur de maten met artikelnummer, EAN en prijs (excl. btw). Een doorstreepte prijs is de oude prijs die klanten doorstreept zien.</p></div>' +
+      '<div class="actions"><button class="btn small ghost" id="pdOpenAll">Alles openklappen</button></div></div>' +
+      '<div class="cg-bulk"><b>Hele product:</b> prijs <input type="text" inputmode="decimal" id="allPrice" placeholder="bv. 24,90"> doorstreept <input type="text" inputmode="decimal" id="allCmp" placeholder="leeg = geen"> <button class="btn small sec" id="allApply">Toepassen op alle varianten</button></div>' +
+      [...groups.entries()].map(([color, vs], gi) => {
+        const img = (vs.find((v) => v.media.nodes[0] && v.media.nodes[0].image) || { media: { nodes: [{}] } }).media.nodes[0];
+        const prices = vs.map((v) => +v.price), lo = Math.min(...prices), hi = Math.max(...prices);
+        return '<details class="colorgrp"' + (groups.size <= 3 ? ' open' : '') + '><summary>' +
+          (img && img.image ? '<img src="' + esc(img.image.url) + '">' : '<span class="ph"></span>') +
+          '<div style="flex:1"><div class="cg-name">' + esc(color) + '</div><div class="cg-meta">' + vs.length + (vs.length === 1 ? ' variant' : ' varianten') + (vs.length ? ' · ' + (lo === hi ? eur(lo) : eur(lo) + ' – ' + eur(hi)) : '') + '</div></div>' +
+          '<span class="hint">▾</span></summary><div class="cg-body">' +
+          (vs.length > 1 ? '<div class="cg-bulk">Hele kleur: prijs <input type="text" inputmode="decimal" data-gp="' + gi + '" placeholder="prijs"> doorstreept <input type="text" inputmode="decimal" data-gc="' + gi + '" placeholder="leeg = geen"> <button class="btn small sec" data-ga="' + gi + '">Toepassen</button></div>' : '') +
+          '<div class="tbl"><table><thead><tr><th>' + esc(otherOpts.join(' / ') || 'Variant') + '</th><th>Artikelnummer (SKU)</th><th class="hide-sm">EAN</th><th>Prijs</th><th>Doorstreept</th></tr></thead><tbody>' +
+          vs.map((v) => '<tr data-g="' + gi + '"><td>' + esc(v.selectedOptions.filter((o) => !colorOpt || o.name !== colorOpt.name).map((o) => o.value).join(' / ') || v.title) + '</td>' +
+            '<td><input type="text" class="vin" data-v="' + esc(v.id) + '" data-f="sku" value="' + esc(v.sku || '') + '"></td>' +
+            '<td class="hide-sm sub2">' + esc(v.barcode || '–') + '</td>' +
+            '<td><input type="text" inputmode="decimal" class="vin" data-v="' + esc(v.id) + '" data-f="price" value="' + fmt2(v.price) + '"></td>' +
+            '<td><input type="text" inputmode="decimal" class="vin" data-v="' + esc(v.id) + '" data-f="compareAtPrice" value="' + fmt2(v.compareAtPrice) + '"></td></tr>').join('') +
+          '</tbody></table></div></div></details>';
+      }).join('') + '</div>';
+  $('pdDesc').innerHTML = p.descriptionHtml || '';
+  PD.tags = p.tags.slice(); PD.colls = inColl.map((c) => c.id);
+  renderChipEditors(manual);
+  // events
+  $('pdBody').querySelectorAll('.pd-thumbs img').forEach((im) => im.addEventListener('click', () => {
+    $('pdMain').src = imgs[+im.dataset.i].preview.image.url; $('pdBody').querySelectorAll('.pd-thumbs img').forEach((x) => x.classList.toggle('on', x === im));
+  }));
+  ['pdTitle', 'pdVendor', 'pdType'].forEach((i) => $(i).addEventListener('input', () => setDirty(true)));
+  PD.descDirty = false;
+  $('pdDesc').addEventListener('input', () => { PD.descDirty = true; setDirty(true); });
+  $('pdBody').querySelectorAll('.rte-bar button').forEach((b) => b.addEventListener('click', () => { $('pdDesc').focus(); document.execCommand(b.dataset.cmd); PD.descDirty = true; setDirty(true); }));
+  $('pdBody').querySelectorAll('.vin').forEach((i) => i.addEventListener('input', () => { markVin(i); }));
+  const applyTo = (rows, price, cmp) => {
+    const pv = num2(price), cv = num2(cmp);
+    if (Number.isNaN(pv) || Number.isNaN(cv)) { toast('Ongeldige prijs. Gebruik bv. 24,90', true); return; }
+    rows.forEach((tr) => {
+      if (pv !== null) { const i = tr.querySelector('[data-f=price]'); i.value = fmt2(pv); markVin(i); }
+      const c = tr.querySelector('[data-f=compareAtPrice]'); c.value = cv === null ? '' : fmt2(cv); markVin(c);
+    });
+  };
+  $('allApply').addEventListener('click', () => applyTo($('pdBody').querySelectorAll('tr[data-g]'), $('allPrice').value, $('allCmp').value));
+  $('pdBody').querySelectorAll('[data-ga]').forEach((b) => b.addEventListener('click', () => {
+    const g = b.dataset.ga; applyTo($('pdBody').querySelectorAll('tr[data-g="' + g + '"]'), $('pdBody').querySelector('[data-gp="' + g + '"]').value, $('pdBody').querySelector('[data-gc="' + g + '"]').value);
+  }));
+  $('pdOpenAll').addEventListener('click', () => { const ds = $('pdBody').querySelectorAll('details.colorgrp'); const open = ![...ds].every((d) => d.open); ds.forEach((d) => { d.open = open; }); });
+  if ($('pdOn')) $('pdOn').addEventListener('click', async () => { if (await leaveProduct() && await setProductsOnline([p.id], true)) openProduct(p.id); });
+  if ($('pdOff')) $('pdOff').addEventListener('click', async () => { if (await leaveProduct() && await setProductsOnline([p.id], false)) openProduct(p.id); });
+}
+function markVin(i) {
+  const v = PD.variants.find((x) => x.id === i.dataset.v), f = i.dataset.f;
+  const orig = f === 'sku' ? (v.sku || '') : fmt2(v[f]);
+  const now = f === 'sku' ? i.value.trim() : (num2(i.value) === null ? '' : fmt2(num2(i.value)));
+  i.classList.toggle('dirty', now !== orig || (f !== 'sku' && Number.isNaN(num2(i.value))));
+  setDirty(true);
+}
+function renderChipEditors(manual) {
+  const tagBox = $('pdTags');
+  tagBox.innerHTML = PD.tags.map((t, i) => '<span class="tagchip' + (SEASON.test(t) ? ' season' : '') + '">' + esc(t) + '<button title="Weghalen" data-rt="' + i + '">×</button></span>').join('') +
+    '<input type="text" id="pdTagIn" list="tagList" placeholder="Label toevoegen…">';
+  tagBox.querySelectorAll('[data-rt]').forEach((b) => b.addEventListener('click', () => { PD.tags.splice(+b.dataset.rt, 1); setDirty(true); renderChipEditors(manual); }));
+  const add = () => { splitTags($('pdTagIn').value).forEach((t) => { if (!PD.tags.some((x) => x.toLowerCase() === t.toLowerCase())) PD.tags.push(t); }); setDirty(true); renderChipEditors(manual); $('pdTagIn').focus(); };
+  $('pdTagIn').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ',') && $('pdTagIn').value.trim()) { e.preventDefault(); add(); } });
+  $('pdTagIn').addEventListener('change', () => { if ($('pdTagIn').value.trim()) add(); });
+  const collBox = $('pdColls');
+  const byId = (id) => collList.find((c) => c.id === id) || PD.p.collections.nodes.find((c) => c.id === id) || { id, title: id };
+  collBox.innerHTML = PD.colls.map((id) => { const c = byId(id); return '<span class="tagchip">' + esc(c.title) + (c.ruleSet ? ' <span class="sub2">(auto)</span>' : '<button title="Uit collectie halen" data-rc="' + esc(id) + '">×</button>') + '</span>'; }).join('') +
+    '<select id="pdCollAdd" style="border:0;flex:1;min-width:160px"><option value="">+ Toevoegen aan collectie…</option>' + manual.filter((c) => !PD.colls.includes(c.id)).map((c) => '<option value="' + esc(c.id) + '">' + esc(c.title) + '</option>').join('') + '</select>';
+  collBox.querySelectorAll('[data-rc]').forEach((b) => b.addEventListener('click', () => { PD.colls = PD.colls.filter((x) => x !== b.dataset.rc); setDirty(true); renderChipEditors(manual); }));
+  $('pdCollAdd').addEventListener('change', () => { if ($('pdCollAdd').value) { PD.colls.push($('pdCollAdd').value); setDirty(true); renderChipEditors(manual); } });
+}
+async function saveProduct() {
+  const p = PD.p;
+  const input = { id: p.id };
+  const title = $('pdTitle').value.trim();
+  if (!title) { toast('De productnaam mag niet leeg zijn.', true); return; }
+  if (title !== p.title) input.title = title;
+  if ($('pdVendor').value.trim() !== (p.vendor || '')) input.vendor = $('pdVendor').value.trim();
+  if ($('pdType').value.trim() !== (p.productType || '')) input.productType = $('pdType').value.trim();
+  const desc = $('pdDesc').innerHTML;
+  if (PD.descDirty) input.descriptionHtml = desc;
+  if (JSON.stringify(PD.tags) !== JSON.stringify(p.tags)) input.tags = PD.tags;
+  const before = p.collections.nodes.map((c) => c.id);
+  const join = PD.colls.filter((c) => !before.includes(c)), leave = before.filter((c) => !PD.colls.includes(c));
+  if (join.length) input.collectionsToJoin = join;
+  if (leave.length) input.collectionsToLeave = leave;
+  const vchanges = new Map(); let bad = false;
+  $('pdBody').querySelectorAll('.vin.dirty').forEach((i) => {
+    const id = i.dataset.v, f = i.dataset.f;
+    const ch = vchanges.get(id) || { id };
+    if (f === 'sku') ch.inventoryItem = { sku: i.value.trim() };
+    else { const n = num2(i.value); if (Number.isNaN(n) || (f === 'price' && n === null)) bad = true; else ch[f] = n === null ? null : n.toFixed(2); }
+    vchanges.set(id, ch);
+  });
+  if (bad) { toast('Er staat een ongeldige prijs in. Gebruik bv. 24,90 (prijs mag niet leeg zijn).', true); return; }
+  const warn = [...vchanges.values()].filter((c) => c.compareAtPrice && c.price === undefined ? +c.compareAtPrice <= +PD.variants.find((v) => v.id === c.id).price : c.compareAtPrice && +c.compareAtPrice <= +c.price).length;
+  const nFields = Object.keys(input).length - 1;
+  if (!nFields && !vchanges.size) { setDirty(false); toast('Niets gewijzigd'); return; }
+  if (!await confirmBox('Wijzigingen opslaan?', (nFields ? 'Productgegevens worden bijgewerkt. ' : '') + (vchanges.size ? vchanges.size + (vchanges.size === 1 ? ' variant krijgt' : ' varianten krijgen') + ' een nieuwe prijs of artikelnummer. ' : '') +
+    (warn ? warn + ' keer is de doorstreepte prijs niet hoger dan de prijs: klanten zien dan geen korting. ' : '') + 'Dit is meteen zichtbaar als het product online staat.', 'Opslaan')) return;
+  busy('Opslaan…'); let errs = [];
+  try {
+    if (nFields) {
+      const d = await gql('mutation($p: ProductUpdateInput!){ productUpdate(product: $p){ userErrors { field message } } }', { p: input });
+      errs.push(...d.productUpdate.userErrors.map((e) => e.message));
+    }
+    const list = [...vchanges.values()];
+    for (let i = 0; i < list.length; i += 100) {
+      const d = await gql('mutation($pid: ID!, $v: [ProductVariantsBulkInput!]!){ productVariantsBulkUpdate(productId: $pid, variants: $v){ userErrors { field message } } }', { pid: p.id, v: list.slice(i, i + 100) });
+      errs.push(...d.productVariantsBulkUpdate.userErrors.map((e) => e.message));
+    }
+  } catch (e) { errs.push(e.message); }
+  busy(null);
+  if (errs.length) { toast('Niet alles is opgeslagen: ' + errs[0], true); return; }
+  toast('Opgeslagen'); setDirty(false);
+  if (input.tags) loadHome();
+  openProduct(p.id);
+}
+$('pdSave').addEventListener('click', saveProduct);
+$('pdDiscard').addEventListener('click', () => { setDirty(false); openProduct(PD.p.id); });
+$('pdBack').addEventListener('click', async () => { if (await leaveProduct()) { setDirty(false); go('products'); if (!loaded.products) { loaded.products = true; filtersReady = loadFilters(); filtersReady.then(loadProducts); } else loadProducts(); } });
+window.addEventListener('beforeunload', (e) => { if (PD.dirty) { e.preventDefault(); e.returnValue = ''; } });
+
 // ---------- Collecties ----------
 let cFilter = '';
 async function fetchCollections() {
@@ -590,7 +990,7 @@ async function fetchCollections() {
   const out = []; let after = null;
   for (;;) {
     const d = await gql(`query($a:String, $p:ID!){ collections(first: 100, after: $a, sortKey: TITLE) { nodes { id title handle
-      productsCount { count } ruleSet { appliedDisjunctively } image { url(transform:{maxWidth:96, maxHeight:96}) }
+      productsCount { count } ruleSet { appliedDisjunctively rules { column condition } } image { url(transform:{maxWidth:96, maxHeight:96}) }
       publishedOnPublication(publicationId: $p) } pageInfo { hasNextPage endCursor } } }`, { a: after, p: onlineStoreId });
     out.push(...d.collections.nodes);
     if (!d.collections.pageInfo.hasNextPage) break; after = d.collections.pageInfo.endCursor;
@@ -650,6 +1050,7 @@ const state = { headers: null, rows: null, built: null, existing: new Set(), imp
 function currentTag() { const s = $('supplier').value.trim(); return s ? L.supplierTag(s) : ''; }
 $('supplier').addEventListener('input', () => { $('tagPreview').textContent = currentTag() || 'import-…'; rebuild(); });
 $('rule').addEventListener('change', rebuild);
+let tExtra; $('extraTags').addEventListener('input', () => { clearTimeout(tExtra); tExtra = setTimeout(rebuild, 300); });
 const drop = $('drop');
 drop.addEventListener('click', () => $('file').click());
 drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
@@ -685,6 +1086,8 @@ function setData(headers, rows) {
 function rebuild() {
   if (!state.rows) return;
   state.built = L.buildProducts(state.headers, state.rows, { supplier: $('supplier').value.trim(), rule: $('rule').value, importTag: currentTag() });
+  const extra = splitTags($('extraTags').value);
+  state.built.products.forEach((p) => extra.forEach((t) => { if (!p.tags.some((x) => x.toLowerCase() === t.toLowerCase())) p.tags.push(t); }));
   renderPreview();
 }
 async function checkExisting() {
@@ -741,7 +1144,7 @@ const SET = `mutation($input: ProductSetInput!) { productSet(input: $input, sync
 $('btnImport').addEventListener('click', async () => {
   const todo = state.built.products.filter((p) => !state.existing.has(p.handle));
   const tag = currentTag();
-  if (!await confirmBox('Collectie inladen?', todo.length + ' producten worden als concept toegevoegd met label "' + tag + '". Klanten zien nog niets.', 'Importeren')) return;
+  if (!await confirmBox('Collectie inladen?', todo.length + ' producten worden als concept toegevoegd met label "' + tag + '"' + (splitTags($('extraTags').value).length ? ' en ' + splitTags($('extraTags').value).join(', ') : '') + '. Klanten zien nog niets.', 'Importeren')) return;
   state.importing = true; renderPreview();
   $('progressBox').classList.remove('hidden'); $('doneBox').classList.add('hidden'); $('importLog').innerHTML = '';
   const log = (cls, msg) => { const d = document.createElement('div'); d.innerHTML = '<span class="badge ' + cls + '">' + (cls === 'b-err' ? 'fout' : 'let op') + '</span> ' + esc(msg); $('importLog').prepend(d); };
