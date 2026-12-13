@@ -10,101 +10,244 @@
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script src="lib.js"></script>
 <style>
-  :root { --bg:#f1f1f1; --card:#fff; --ink:#303030; --muted:#616161; --line:#e3e3e3; --brand:#1a1a1a;
-          --ok:#0c5132; --okbg:#cdfee1; --warn:#5e4200; --warnbg:#ffef9d; --err:#8e0b21; --errbg:#fee9e8; --blue:#005bd3; }
+  :root {
+    --bg:#f4f5f7; --card:#fff; --ink:#1f2328; --muted:#646a73; --line:#e6e8eb; --soft:#f7f8fa;
+    --brand:#14213d; --accent:#f59e0b; --green:#047b5d; --greenbg:#d9f5e8; --amber:#7a5200; --amberbg:#fff1c2;
+    --red:#a4122a; --redbg:#fde8ea; --blue:#1d4ed8; --bluebg:#e6eeff; --r:14px;
+  }
   * { box-sizing: border-box; }
-  body { margin:0; font:14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 20px 16px 60px; }
-  h1 { font-size: 20px; margin: 0 0 4px; }
-  h2 { font-size: 16px; margin: 0 0 12px; }
-  .sub { color: var(--muted); margin: 0 0 18px; }
-  .tabs { display:flex; gap:6px; margin-bottom:16px; flex-wrap: wrap; }
-  .tab { border:1px solid var(--line); background:#fff; padding:8px 14px; border-radius:10px; cursor:pointer; font-weight:600; color:var(--muted); }
-  .tab.on { background: var(--brand); color:#fff; border-color: var(--brand); }
-  .card { background:var(--card); border-radius:12px; box-shadow: 0 1px 0 rgba(0,0,0,.07), 0 0 0 1px rgba(0,0,0,.04); padding:18px; margin-bottom:16px; }
-  .step { display:flex; gap:10px; align-items:center; font-weight:700; margin-bottom:10px; }
-  .num { width:26px; height:26px; border-radius:50%; background:var(--brand); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:13px; }
-  label.f { display:block; font-weight:600; margin: 10px 0 4px; }
-  input[type=text], select { width:100%; max-width:420px; padding:8px 10px; border:1px solid #8a8a8a; border-radius:8px; font: inherit; background:#fff; }
-  .hint { color: var(--muted); font-size: 13px; margin-top: 4px; }
-  .drop { border:2px dashed #b5b5b5; border-radius:12px; padding:28px; text-align:center; cursor:pointer; background:#fafafa; }
-  .drop.over { border-color: var(--blue); background:#eef4ff; }
-  .drop b { display:block; font-size:15px; margin-bottom:4px; }
-  .btn { border:0; border-radius:10px; padding:10px 16px; font: inherit; font-weight:650; cursor:pointer; background:var(--brand); color:#fff; }
-  .btn.sec { background:#fff; color:var(--ink); box-shadow: inset 0 0 0 1px #b5b5b5; }
-  .btn.small { padding:6px 10px; font-size:13px; border-radius:8px; }
-  .btn.green { background:#047b5d; }
-  .btn:disabled { opacity:.45; cursor:not-allowed; }
-  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
-  .stats { display:grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap:10px; margin: 6px 0 14px; }
-  .stat { background:#f7f7f7; border-radius:10px; padding:10px 12px; }
-  .stat .v { font-size:22px; font-weight:750; }
-  .stat .l { color:var(--muted); font-size:12px; }
+  body { margin:0; font:14px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  a { color: var(--blue); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 18px 18px 80px; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:14px; }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .logo { width:40px; height:40px; border-radius:11px; background:var(--brand); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; letter-spacing:.5px; }
+  .logo span { color: var(--accent); }
+  .brand h1 { font-size:18px; margin:0; line-height:1.2; }
+  .brand p { margin:0; color:var(--muted); font-size:13px; }
+  nav.tabs { display:flex; gap:4px; background:#e9ebef; padding:4px; border-radius:12px; flex-wrap:wrap; margin-bottom:18px; }
+  nav.tabs button { border:0; background:transparent; padding:8px 14px; border-radius:9px; font:inherit; font-weight:600; color:var(--muted); cursor:pointer; display:flex; align-items:center; gap:7px; }
+  nav.tabs button:hover { color: var(--ink); }
+  nav.tabs button.on { background:#fff; color:var(--ink); box-shadow:0 1px 2px rgba(0,0,0,.08); }
+  .ico { width:16px; height:16px; flex:none; }
+  .card { background:var(--card); border-radius:var(--r); box-shadow:0 1px 2px rgba(16,24,40,.06), 0 0 0 1px rgba(16,24,40,.04); padding:18px 20px; margin-bottom:16px; }
+  .card h2 { font-size:16px; margin:0 0 4px; }
+  .card .lead { color:var(--muted); margin:0 0 14px; font-size:13px; }
+  .head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+  .grid4 { display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:14px; margin-bottom:16px; }
+  .kpi { background:#fff; border-radius:var(--r); padding:16px 18px; box-shadow:0 1px 2px rgba(16,24,40,.06), 0 0 0 1px rgba(16,24,40,.04); }
+  .kpi .l { color:var(--muted); font-size:13px; font-weight:600; display:flex; align-items:center; gap:6px; }
+  .kpi .v { font-size:28px; font-weight:800; margin-top:4px; letter-spacing:-.5px; }
+  .dot { width:9px; height:9px; border-radius:50%; display:inline-block; }
+  .quick { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin-bottom:16px; }
+  .qa { display:flex; gap:14px; align-items:center; background:#fff; border-radius:var(--r); padding:16px 18px; cursor:pointer; border:1px solid var(--line); text-align:left; font:inherit; color:inherit; }
+  .qa:hover { border-color:#c9ced6; box-shadow:0 2px 8px rgba(16,24,40,.06); }
+  .qa .qi { width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center; flex:none; }
+  .qa b { display:block; }
+  .qa small { color:var(--muted); }
+  label.f { display:block; font-weight:600; margin: 12px 0 5px; }
+  input[type=text], input[type=search], select { padding:9px 11px; border:1px solid #c9ced6; border-radius:10px; font:inherit; background:#fff; color:var(--ink); }
+  input[type=text]:focus, input[type=search]:focus, select:focus { outline:2px solid #93b4ff; border-color:#93b4ff; }
+  .w-full { width:100%; max-width:440px; }
+  .hint { color:var(--muted); font-size:13px; margin-top:5px; }
+  .toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+  .toolbar input[type=search] { flex:1 1 260px; min-width:200px; }
+  .toolbar select { max-width:220px; }
+  .seg { display:inline-flex; background:#eef0f3; border-radius:10px; padding:3px; }
+  .seg button { border:0; background:transparent; padding:6px 11px; border-radius:8px; font:inherit; font-size:13px; font-weight:600; color:var(--muted); cursor:pointer; }
+  .seg button.on { background:#fff; color:var(--ink); box-shadow:0 1px 2px rgba(0,0,0,.08); }
+  .btn { border:0; border-radius:10px; padding:9px 15px; font:inherit; font-weight:650; cursor:pointer; background:var(--brand); color:#fff; display:inline-flex; align-items:center; gap:7px; text-decoration:none; white-space:nowrap; }
+  .btn:hover { filter:brightness(1.08); }
+  .btn.sec { background:#fff; color:var(--ink); box-shadow: inset 0 0 0 1px #c9ced6; }
+  .btn.green { background:var(--green); }
+  .btn.ghost { background:transparent; color:var(--ink); box-shadow:none; padding:6px 8px; }
+  .btn.small { padding:6px 11px; font-size:13px; border-radius:8px; }
+  .btn:disabled { opacity:.4; cursor:not-allowed; filter:none; }
+  .tbl { overflow:auto; border:1px solid var(--line); border-radius:12px; }
   table { width:100%; border-collapse: collapse; }
-  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align: middle; }
-  th { font-size:12px; color:var(--muted); font-weight:600; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align: middle; }
+  tbody tr:last-child td { border-bottom:0; }
+  th { font-size:12px; color:var(--muted); font-weight:650; background:var(--soft); text-transform:uppercase; letter-spacing:.3px; }
+  tbody tr:hover td { background:#fbfcfd; }
   td.r, th.r { text-align:right; }
-  .thumb { width:40px; height:40px; object-fit:cover; border-radius:6px; background:#eee; display:block; }
-  .badge { display:inline-block; padding:2px 8px; border-radius:20px; font-size:12px; font-weight:600; white-space:nowrap; }
-  .b-ok { background:var(--okbg); color:var(--ok); } .b-warn { background:var(--warnbg); color:var(--warn); }
-  .b-err { background:var(--errbg); color:var(--err); } .b-grey { background:#ebebeb; color:#4a4a4a; }
-  .msgs { max-height: 220px; overflow:auto; border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:13px; }
+  .thumb { width:44px; height:44px; object-fit:cover; border-radius:9px; background:#eef0f3; display:block; border:1px solid var(--line); }
+  .ttl { font-weight:650; }
+  .sub2 { color:var(--muted); font-size:12px; }
+  .actions { display:flex; gap:6px; justify-content:flex-end; flex-wrap:nowrap; }
+  input[type=checkbox] { width:16px; height:16px; accent-color: var(--brand); cursor:pointer; }
+  .badge { display:inline-flex; align-items:center; gap:5px; padding:2px 9px; border-radius:20px; font-size:12px; font-weight:650; white-space:nowrap; }
+  .badge::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; opacity:.8; }
+  .badge.nodot::before { display:none; }
+  .b-ok { background:var(--greenbg); color:var(--green); } .b-warn { background:var(--amberbg); color:var(--amber); }
+  .b-err { background:var(--redbg); color:var(--red); } .b-grey { background:#eceef1; color:#4a5059; } .b-blue { background:var(--bluebg); color:var(--blue); }
+  .strike { text-decoration: line-through; color: var(--muted); font-size: 12px; margin-left: 5px; }
+  .bulk { position:sticky; top:8px; z-index:3; display:flex; align-items:center; gap:10px; background:var(--brand); color:#fff; border-radius:12px; padding:9px 12px; margin-bottom:10px; flex-wrap:wrap; }
+  .pager { display:flex; justify-content:space-between; align-items:center; margin-top:12px; gap:10px; flex-wrap:wrap; }
+  .empty { text-align:center; color:var(--muted); padding:36px 10px; }
+  .spinner { display:inline-block; width:16px; height:16px; border:2px solid #c9ced6; border-top-color:var(--brand); border-radius:50%; animation:spin .8s linear infinite; vertical-align:middle; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .skel td div { height:12px; background:linear-gradient(90deg,#eef0f3,#f7f8fa,#eef0f3); background-size:200% 100%; animation: sh 1.2s infinite; border-radius:6px; }
+  @keyframes sh { to { background-position:-200% 0; } }
+  .steps { display:grid; gap:0; }
+  .step { display:flex; gap:10px; align-items:center; font-weight:750; margin-bottom:6px; font-size:15px; }
+  .num { width:26px; height:26px; border-radius:50%; background:var(--brand); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:13px; }
+  .drop { border:2px dashed #c3c8d0; border-radius:14px; padding:34px; text-align:center; cursor:pointer; background:var(--soft); transition:.15s; }
+  .drop:hover, .drop.over { border-color: var(--blue); background:var(--bluebg); }
+  .drop b { display:block; font-size:15px; margin:8px 0 2px; }
+  .stats { display:grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap:10px; margin: 8px 0 14px; }
+  .stat { background:var(--soft); border-radius:12px; padding:10px 14px; }
+  .stat .v { font-size:22px; font-weight:800; }
+  .stat .l { color:var(--muted); font-size:12px; }
+  .msgs { max-height: 220px; overflow:auto; border:1px solid var(--line); border-radius:10px; padding:6px 10px; font-size:13px; }
   .msgs div { padding:3px 0; }
-  .bar { height:12px; background:#e9e9e9; border-radius:8px; overflow:hidden; }
-  .bar > i { display:block; height:100%; width:0; background:#047b5d; transition: width .3s; }
-  .notice { padding:12px 14px; border-radius:10px; margin-bottom:14px; }
-  .notice.warn { background:var(--warnbg); color:var(--warn); }
-  .notice.err { background:var(--errbg); color:var(--err); }
-  .notice.ok { background:var(--okbg); color:var(--ok); }
+  .bar { height:10px; background:#e9ebef; border-radius:8px; overflow:hidden; }
+  .bar > i { display:block; height:100%; width:0; background:var(--green); transition: width .3s; }
+  .notice { padding:12px 14px; border-radius:12px; margin-bottom:14px; }
+  .notice.warn { background:var(--amberbg); color:var(--amber); }
+  .notice.ok { background:var(--greenbg); color:var(--green); }
   .hidden { display:none !important; }
-  .strike { text-decoration: line-through; color: var(--muted); font-size: 12px; margin-left: 4px; }
-  ol.help li { margin-bottom: 8px; }
-  .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center; z-index:10; }
-  .modal { background:#fff; border-radius:14px; padding:20px; width:min(460px, 92vw); }
-  .modal h3 { margin:0 0 8px; }
-  .chk { display:flex; gap:8px; align-items:center; margin:4px 0; }
+  ol.help li { margin-bottom: 9px; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; }
+  .chip { display:flex; gap:7px; align-items:center; border:1px solid var(--line); border-radius:10px; padding:7px 11px; cursor:pointer; }
+  .modal-bg { position:fixed; inset:0; background:rgba(15,23,42,.4); display:flex; align-items:center; justify-content:center; z-index:20; }
+  .modal { background:#fff; border-radius:16px; padding:22px; width:min(470px, 92vw); box-shadow:0 20px 50px rgba(0,0,0,.2); }
+  .modal h3 { margin:0 0 8px; font-size:17px; }
+  .modal p { color:#3c4249; }
+  .busy { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:var(--brand); color:#fff; padding:10px 16px; border-radius:12px; z-index:15; display:flex; gap:10px; align-items:center; box-shadow:0 8px 24px rgba(0,0,0,.2); }
+  .busy .spinner { border-color: rgba(255,255,255,.35); border-top-color:#fff; }
+  @media (max-width: 720px) { .hide-sm { display:none; } }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-home" viewBox="0 0 20 20"><path fill="currentColor" d="M10 2.5 2 9h2v8.5h4.5v-5h3v5H16V9h2z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 20 20"><path fill="currentColor" d="M10 1.8 2.5 5.5v9L10 18.2l7.5-3.7v-9zm0 1.9 5.2 2.5L10 8.8 4.8 6.2zM4 7.5l5.2 2.6v6.1L4 13.6zm12 0v6.1l-5.2 2.6v-6.1z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 20 20"><path fill="currentColor" d="M2 4.5A1.5 1.5 0 0 1 3.5 3h4l2 2h7A1.5 1.5 0 0 1 18 6.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 2 15.5z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 20 20"><path fill="currentColor" d="M10 2.5 5 7.5h3.2V13h3.6V7.5H15zM3 14.5h2v2h10v-2h2v3.5H3z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 20 20"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16m.1 12.8a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2m1.6-5.2c-.8.5-1 .8-1 1.5H9c0-1.3.5-1.9 1.4-2.5.7-.4.9-.7.9-1.2 0-.6-.5-1-1.2-1-.8 0-1.3.5-1.3 1.2H7.1C7.1 6 8.4 5 10.1 5S13 6 13 7.4c0 1-.5 1.6-1.3 2.2"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 20 20"><path fill="currentColor" d="M11 3h6v6h-2V6.4l-6.3 6.3-1.4-1.4L13.6 5H11zM4 5h5v2H5v8h8v-4h2v6H4z"/></symbol>
+</svg>
+
 <div class="wrap">
-  <h1>CS Import</h1>
-  <p class="sub">Laad een collectie van een leverancier in en zet ze online of offline. Nieuwe producten komen altijd eerst als <b>concept</b> binnen, zodat je ze rustig kunt nakijken.</p>
+  <div class="top">
+    <div class="brand">
+      <div class="logo">C<span>&amp;</span>S</div>
+      <div><h1>Productbeheer</h1><p>Collecties en producten van C&amp;S Safety &amp; Workwear</p></div>
+    </div>
+    <button class="btn sec small" id="btnRefreshAll">↻ Vernieuwen</button>
+  </div>
 
   <div id="notInAdmin" class="notice warn hidden">Open deze pagina via de Shopify-admin: <b>Apps → CS import Agent</b>. Buiten Shopify werkt ze niet.</div>
 
-  <div class="tabs">
-    <button class="tab on" data-tab="upload">1. Collectie opladen</button>
-    <button class="tab" data-tab="manage">2. Collecties beheren</button>
-    <button class="tab" data-tab="help">Hulp</button>
-  </div>
+  <nav class="tabs" id="nav">
+    <button data-tab="home" class="on"><svg class="ico"><use href="#i-home"/></svg>Overzicht</button>
+    <button data-tab="products"><svg class="ico"><use href="#i-box"/></svg>Producten</button>
+    <button data-tab="collections"><svg class="ico"><use href="#i-folder"/></svg>Collecties</button>
+    <button data-tab="import"><svg class="ico"><use href="#i-up"/></svg>Importeren</button>
+    <button data-tab="help"><svg class="ico"><use href="#i-help"/></svg>Hulp</button>
+  </nav>
 
-  <!-- ===================== UPLOAD ===================== -->
-  <section id="tab-upload">
-    <div class="card">
-      <div class="step"><span class="num">1</span>Van welke leverancier is de collectie?</div>
-      <label class="f" for="supplier">Leverancier</label>
-      <input type="text" id="supplier" list="supplierList" placeholder="bv. New Wave, L-Shop, Tricorp">
-      <datalist id="supplierList"></datalist>
-      <div class="hint">Alle producten krijgen het label <b id="tagPreview">import-…</b>. Daarmee kan je de hele collectie later in één keer online of offline zetten.</div>
+  <!-- ===================== OVERZICHT ===================== -->
+  <section id="tab-home">
+    <div class="grid4">
+      <div class="kpi"><div class="l"><span class="dot" style="background:var(--green)"></span>Online producten</div><div class="v" id="k-active">–</div></div>
+      <div class="kpi"><div class="l"><span class="dot" style="background:#9aa1ab"></span>Concept (niet zichtbaar)</div><div class="v" id="k-draft">–</div></div>
+      <div class="kpi"><div class="l"><span class="dot" style="background:var(--blue)"></span>Collecties</div><div class="v" id="k-coll">–</div></div>
+      <div class="kpi"><div class="l"><span class="dot" style="background:var(--accent)"></span>Merken</div><div class="v" id="k-brands">–</div></div>
+    </div>
 
-      <label class="f" for="rule">Prijs</label>
-      <select id="rule"></select>
-      <div class="hint">Alle prijzen zijn <b>exclusief btw</b>. Bij "adviesprijs −10%" verschijnt de adviesprijs als doorstreepte prijs.</div>
+    <div class="quick">
+      <button class="qa" data-go="import"><span class="qi" style="background:var(--greenbg);color:var(--green)"><svg class="ico" style="width:22px;height:22px"><use href="#i-up"/></svg></span><span><b>Nieuwe collectie importeren</b><small>CSV of Excel van een leverancier</small></span></button>
+      <button class="qa" data-go="products"><span class="qi" style="background:var(--bluebg);color:var(--blue)"><svg class="ico" style="width:22px;height:22px"><use href="#i-box"/></svg></span><span><b>Producten zoeken en beheren</b><small>Online of offline zetten</small></span></button>
+      <button class="qa" data-go="collections"><span class="qi" style="background:var(--amberbg);color:var(--amber)"><svg class="ico" style="width:22px;height:22px"><use href="#i-folder"/></svg></span><span><b>Collecties bekijken</b><small>Wat staat er op de webshop</small></span></button>
     </div>
 
     <div class="card">
+      <h2>Leverancierscollecties</h2>
+      <p class="lead">Elke import krijgt een label. Zet een hele levering in één klik online of offline. Er wordt nooit iets verwijderd.</p>
+      <div class="tbl"><table><thead><tr><th>Collectie (label)</th><th class="r">Producten</th><th class="r">Online</th><th class="r">Concept</th><th></th></tr></thead><tbody id="importRows"><tr><td colspan="5" class="empty"><span class="spinner"></span></td></tr></tbody></table></div>
+    </div>
+
+    <div class="card">
+      <h2>Verkoopkanalen</h2>
+      <p class="lead">Waar komt een product of collectie te staan als je op <b>online</b> klikt?</p>
+      <div class="chips" id="pubList"><span class="spinner"></span></div>
+    </div>
+  </section>
+
+  <!-- ===================== PRODUCTEN ===================== -->
+  <section id="tab-products" class="hidden">
+    <div class="card">
+      <h2>Producten</h2>
+      <p class="lead">Zoek op naam, artikelnummer of merk. Vink producten aan om er meerdere tegelijk online of offline te zetten.</p>
+      <div class="toolbar">
+        <input type="search" id="pSearch" placeholder="Zoeken… (bv. jacket, 351427, polo)">
+        <div class="seg" id="pStatus">
+          <button data-v="" class="on">Alles</button><button data-v="active">Actief</button><button data-v="draft">Concept</button><button data-v="archived">Archief</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <select id="pVendor"><option value="">Alle merken</option></select>
+        <select id="pColl"><option value="">Alle collecties</option></select>
+        <select id="pTag"><option value="">Alle imports</option></select>
+        <button class="btn small ghost" id="pReset">Filters wissen</button>
+      </div>
+      <div class="bulk hidden" id="bulk">
+        <b id="bulkCount">0 geselecteerd</b>
+        <button class="btn small green" id="bulkOn">Zet online</button>
+        <button class="btn small sec" id="bulkOff">Zet offline</button>
+        <button class="btn small ghost" style="color:#fff" id="bulkClear">Selectie wissen</button>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th style="width:36px"><input type="checkbox" id="pAll" title="Alles op deze pagina"></th><th style="width:60px"></th><th>Product</th><th>Status</th><th class="hide-sm">Varianten</th><th>Prijs excl. btw</th><th></th></tr></thead>
+        <tbody id="pRows"></tbody>
+      </table></div>
+      <div class="pager"><span class="hint" id="pInfo"></span><div style="display:flex;gap:8px"><button class="btn sec small" id="pPrev">← Vorige</button><button class="btn sec small" id="pNext">Volgende →</button></div></div>
+    </div>
+  </section>
+
+  <!-- ===================== COLLECTIES ===================== -->
+  <section id="tab-collections" class="hidden">
+    <div class="card">
+      <h2>Collecties</h2>
+      <p class="lead">Alle collecties in de winkel. <b>Op webshop</b> toont of de collectie zichtbaar is in de Online Store. Klik op een collectie om haar producten te zien.</p>
+      <div class="toolbar">
+        <input type="search" id="cSearch" placeholder="Zoek een collectie…">
+        <div class="seg" id="cFilter"><button data-v="" class="on">Alles</button><button data-v="on">Op webshop</button><button data-v="off">Niet op webshop</button><button data-v="empty">Leeg</button></div>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th style="width:60px"></th><th>Collectie</th><th class="hide-sm">Soort</th><th class="r">Producten</th><th>Op webshop</th><th></th></tr></thead>
+        <tbody id="cRows"></tbody>
+      </table></div>
+      <div class="hint" id="cInfo" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- ===================== IMPORT ===================== -->
+  <section id="tab-import" class="hidden">
+    <div class="card">
+      <div class="step"><span class="num">1</span>Van welke leverancier is de collectie?</div>
+      <label class="f" for="supplier">Leverancier</label>
+      <input type="text" class="w-full" id="supplier" list="supplierList" placeholder="bv. New Wave, L-Shop, Tricorp">
+      <datalist id="supplierList"></datalist>
+      <div class="hint">Alle producten krijgen het label <b id="tagPreview">import-…</b>. Daarmee zet je de hele levering later in één keer online of offline.</div>
+      <label class="f" for="rule">Prijs</label>
+      <select id="rule" class="w-full"></select>
+      <div class="hint">Alle prijzen zijn <b>exclusief btw</b>. Bij "adviesprijs −10%" verschijnt de adviesprijs als doorstreepte prijs.</div>
+    </div>
+    <div class="card">
       <div class="step"><span class="num">2</span>Kies het bestand</div>
       <div id="drop" class="drop">
+        <svg class="ico" style="width:30px;height:30px;color:var(--muted)"><use href="#i-up"/></svg>
         <b>Sleep het bestand hierheen of klik om te kiezen</b>
-        <span class="hint">CSV of Excel (.xlsx) volgens het CS-sjabloon of een Shopify-productexport</span>
+        <span class="hint">CSV of Excel (.xlsx) volgens het <a href="shopify-import-sjabloon.csv" download onclick="event.stopPropagation()">CS-sjabloon</a> of een Shopify-productexport</span>
       </div>
       <input type="file" id="file" accept=".csv,.xlsx,.xls,text/csv" class="hidden">
       <div id="fileName" class="hint"></div>
     </div>
-
     <div id="previewCard" class="card hidden">
       <div class="step"><span class="num">3</span>Controleer</div>
-      <div id="checking" class="hint">Bezig met nakijken welke producten al in de winkel staan…</div>
+      <div id="checking" class="hint"><span class="spinner"></span> Nakijken welke producten al in de winkel staan…</div>
       <div class="stats" id="stats"></div>
       <div id="problemsBox" class="hidden">
         <h2>Opmerkingen</h2>
@@ -112,17 +255,16 @@
         <p class="hint">Producten met een <span class="badge b-err">fout</span> worden niet ingeladen. <span class="badge b-warn">let op</span> is ter info.</p>
       </div>
       <h2 style="margin-top:14px">Voorbeeld</h2>
-      <div style="overflow:auto"><table id="previewTable"></table></div>
+      <div class="tbl"><table id="previewTable"></table></div>
       <div class="hint" id="previewMore"></div>
     </div>
-
     <div id="importCard" class="card hidden">
       <div class="step"><span class="num">4</span>Inladen</div>
-      <div class="row">
+      <div class="toolbar">
         <button class="btn green" id="btnImport" disabled>Importeer als concept</button>
         <span class="hint" id="importHint"></span>
       </div>
-      <div id="progressBox" class="hidden" style="margin-top:14px">
+      <div id="progressBox" class="hidden">
         <div class="bar"><i id="bar"></i></div>
         <div class="hint" id="progressText"></div>
         <div class="msgs" id="importLog" style="margin-top:8px"></div>
@@ -131,44 +273,27 @@
     </div>
   </section>
 
-  <!-- ===================== MANAGE ===================== -->
-  <section id="tab-manage" class="hidden">
-    <div class="card">
-      <div class="row" style="justify-content:space-between">
-        <h2 style="margin:0">Ingeladen collecties</h2>
-        <button class="btn sec small" id="btnReload">Vernieuwen</button>
-      </div>
-      <p class="hint">Online zetten = product actief en zichtbaar in de gekozen verkoopkanalen. Offline zetten = terug naar concept. Er wordt nooit iets verwijderd.</p>
-      <div id="manageMsg" class="hint">Laden…</div>
-      <div style="overflow:auto"><table id="manageTable"></table></div>
-    </div>
-    <div class="card">
-      <h2>Verkoopkanalen bij online zetten</h2>
-      <div id="pubList" class="hint">Laden…</div>
-    </div>
-  </section>
-
-  <!-- ===================== HELP ===================== -->
+  <!-- ===================== HULP ===================== -->
   <section id="tab-help" class="hidden">
     <div class="card">
       <h2>Zo werkt het</h2>
       <ol class="help">
-        <li>Vul het bestand van de leverancier in volgens het <a href="shopify-import-sjabloon.csv" download>CS-sjabloon (CSV)</a>. Eén rij per variant (kleur + maat). Rijen met dezelfde <b>Handle</b> horen bij hetzelfde product.</li>
-        <li>Zet in <b>Variant Price</b> de verkoopprijs excl. btw. Of voeg een kolom <b>Adviesprijs</b> of <b>Inkoopprijs</b> toe en kies de juiste prijsregel. Dan rekent de app de prijs zelf uit.</li>
-        <li>Kies bij "Collectie opladen" de leverancier en het bestand. Kijk de opmerkingen en het voorbeeld na.</li>
-        <li>Klik op <b>Importeer als concept</b>. Producten die al bestaan (zelfde handle) worden overgeslagen, dus niets wordt overschreven.</li>
-        <li>Kijk een paar producten na in Shopify (foto's, prijzen, tekst).</li>
-        <li>Ga naar <b>Collecties beheren</b> en klik op <b>Zet online</b>. Tijdelijk weghalen? Klik op <b>Zet offline</b>: de producten gaan terug naar concept en kunnen later weer online.</li>
+        <li><b>Overzicht</b> toont hoeveel producten online en in concept staan, en elke ingeladen leverancierscollectie.</li>
+        <li><b>Producten</b>: zoek, filter op merk, collectie of import, en zet producten online of offline. Vink er meerdere aan om ze tegelijk te wijzigen. Met het pijltje ↗ open je het product in Shopify om tekst, foto's of prijs aan te passen.</li>
+        <li><b>Collecties</b>: zie welke collecties op de webshop staan en hoeveel producten erin zitten. Klik op een collectie om haar producten te zien.</li>
+        <li><b>Importeren</b>: vul het bestand in volgens het <a href="shopify-import-sjabloon.csv" download>CS-sjabloon</a>, één rij per variant (kleur + maat). Kies leverancier en prijsregel, controleer en klik op <b>Importeer als concept</b>. Bestaande producten (zelfde handle) worden overgeslagen.</li>
+        <li>Kijk een paar producten na en zet de levering dan via <b>Overzicht</b> online.</li>
       </ol>
-      <p class="hint">Foto's komen van de link in de kolom Image Src. Werkt een link niet, dan komt het product zonder die foto binnen en zie je dat in het logboek.</p>
+      <p class="hint"><b>Online</b> = actief en zichtbaar in de gekozen verkoopkanalen. <b>Offline</b> = terug naar concept: klanten zien het niet meer, maar er wordt niets verwijderd.</p>
     </div>
   </section>
 </div>
 
 <div id="modal" class="modal-bg hidden"><div class="modal">
   <h3 id="mTitle"></h3><p id="mText"></p>
-  <div class="row" style="justify-content:flex-end"><button class="btn sec" id="mNo">Annuleren</button><button class="btn" id="mYes">Ja, doorgaan</button></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn sec" id="mNo">Annuleren</button><button class="btn" id="mYes">Ja, doorgaan</button></div>
 </div></div>
+<div id="busy" class="busy hidden"><span class="spinner"></span><span id="busyText">Bezig…</span></div>
 
 <script>
 'use strict';
@@ -177,19 +302,24 @@ const L = window.CSImport;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const eur = (n) => '€ ' + Number(n).toFixed(2).replace('.', ',');
+const gidNum = (gid) => String(gid).split('/').pop();
 const inAdmin = !!(window.shopify && window.top !== window.self);
 if (!inAdmin) $('notInAdmin').classList.remove('hidden');
 
 function toast(msg, isError) { try { window.shopify.toast.show(msg, { isError: !!isError }); } catch (e) { console.log(msg); } }
-function confirmBox(title, text) {
+function busy(text) { $('busy').classList.toggle('hidden', !text); if (text) $('busyText').textContent = text; }
+function confirmBox(title, text, yes) {
   return new Promise((resolve) => {
-    $('mTitle').textContent = title; $('mText').textContent = text; $('modal').classList.remove('hidden');
+    $('mTitle').textContent = title; $('mText').textContent = text; $('mYes').textContent = yes || 'Ja, doorgaan';
+    $('modal').classList.remove('hidden');
     const done = (v) => { $('modal').classList.add('hidden'); $('mYes').onclick = $('mNo').onclick = null; resolve(v); };
     $('mYes').onclick = () => done(true); $('mNo').onclick = () => done(false);
   });
 }
+const adminLink = (path) => 'shopify://admin/' + path;
 
-// ---------- GraphQL via Shopify direct API (uses the logged-in staff member's session) ----------
+// ---------- GraphQL via Shopify direct API (rights of the logged-in staff member) ----------
 async function gql(query, variables, tries = 0) {
   let res;
   try {
@@ -198,38 +328,329 @@ async function gql(query, variables, tries = 0) {
     if (tries < 4) { await sleep(1500 * (tries + 1)); return gql(query, variables, tries + 1); }
     throw new Error('Geen verbinding met Shopify (' + e.message + ')');
   }
-  if (res.status === 429 || res.status >= 500) {
-    if (tries < 6) { await sleep(2000 * (tries + 1)); return gql(query, variables, tries + 1); }
-  }
+  if ((res.status === 429 || res.status >= 500) && tries < 6) { await sleep(2000 * (tries + 1)); return gql(query, variables, tries + 1); }
   const json = await res.json().catch(() => ({}));
   if (json.errors && json.errors.length) {
     const throttled = json.errors.some((e) => e.extensions && e.extensions.code === 'THROTTLED');
     if (throttled && tries < 8) { await sleep(2000 * (tries + 1)); return gql(query, variables, tries + 1); }
     const denied = json.errors.find((e) => e.extensions && e.extensions.code === 'ACCESS_DENIED');
-    if (denied) throw new Error('Geen toegang: ' + denied.message + ' Vraag Nick om je rechten voor producten en deze app te controleren.');
+    if (denied) throw new Error('Geen toegang: ' + denied.message + ' Vraag Nick om je rechten te controleren.');
     throw new Error(json.errors.map((e) => e.message).join('; '));
   }
-  // Slow down a little when the bucket is low
   const t = json.extensions && json.extensions.cost && json.extensions.cost.throttleStatus;
   if (t && t.currentlyAvailable < 200) await sleep(1500);
   return json.data;
 }
+async function pool(items, n, fn) {
+  const q = items.slice(); const ws = [];
+  for (let i = 0; i < n; i++) ws.push((async () => { while (q.length) await fn(q.shift()); })());
+  await Promise.all(ws);
+}
 
-// ---------- Tabs ----------
-document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => {
-  document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('on', x === b));
-  ['upload', 'manage', 'help'].forEach((t) => $('tab-' + t).classList.toggle('hidden', b.dataset.tab !== t));
-  if (b.dataset.tab === 'manage' && inAdmin) loadManage();
+// ---------- Navigation ----------
+const loaded = {};
+let filtersReady = null;
+function go(tab) {
+  document.querySelectorAll('#nav button').forEach((x) => x.classList.toggle('on', x.dataset.tab === tab));
+  ['home', 'products', 'collections', 'import', 'help'].forEach((t) => $('tab-' + t).classList.toggle('hidden', t !== tab));
+  window.scrollTo(0, 0);
+  if (!inAdmin) return;
+  if (tab === 'products' && !loaded.products) { loaded.products = true; filtersReady = loadFilters(); filtersReady.then(loadProducts); }
+  if (tab === 'collections' && !loaded.collections) { loaded.collections = true; loadCollections(); }
+}
+async function showProductsWith(field, value) {
+  const first = !loaded.products;
+  if (first) { loaded.products = true; filtersReady = loadFilters(); }
+  go('products');
+  await filtersReady;
+  ['pVendor', 'pColl', 'pTag'].forEach((id) => { $(id).value = ''; });
+  $(field).value = value; resetAndLoad();
+}
+document.querySelectorAll('#nav button').forEach((b) => b.addEventListener('click', () => go(b.dataset.tab)));
+document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => go(b.dataset.go)));
+$('btnRefreshAll').addEventListener('click', () => { loadHome(); if (loaded.products) loadProducts(); if (loaded.collections) loadCollections(); });
+
+// ---------- Shared: sales channels + online/offline ----------
+let pubs = [];
+let onlineStoreId = null;
+let pubsReady = null;
+function chosenPubs() { return [...document.querySelectorAll('.pub:checked')].map((x) => x.value); }
+function loadPubs() {
+  if (pubsReady) return pubsReady;
+  pubsReady = (async () => {
+    try {
+      const d = await gql('{ publications(first: 30) { nodes { id name } } }');
+      pubs = d.publications.nodes;
+      const os = pubs.find((p) => /online store|onlinewinkel/i.test(p.name)); onlineStoreId = os ? os.id : (pubs[0] || {}).id;
+      const saved = JSON.parse(localStorage.getItem('csimport.pubs') || 'null');
+      $('pubList').innerHTML = pubs.map((p) => {
+        const on = saved ? saved.includes(p.id) : p.id === onlineStoreId;
+        return '<label class="chip"><input type="checkbox" class="pub" value="' + esc(p.id) + '"' + (on ? ' checked' : '') + '> ' + esc(p.name) + '</label>';
+      }).join('') || 'Geen verkoopkanalen gevonden.';
+      document.querySelectorAll('.pub').forEach((c) => c.addEventListener('change', () => localStorage.setItem('csimport.pubs', JSON.stringify(chosenPubs()))));
+    } catch (e) { $('pubList').textContent = 'Verkoopkanalen niet beschikbaar: ' + e.message; }
+  })();
+  return pubsReady;
+}
+const pubNames = () => pubs.filter((p) => chosenPubs().includes(p.id)).map((p) => p.name).join(', ');
+
+// online = ACTIVE + published to chosen channels; offline = DRAFT (nothing is deleted)
+async function setProductsOnline(ids, online, label) {
+  const chosen = chosenPubs();
+  if (online && !chosen.length) { toast('Kies eerst een verkoopkanaal (Overzicht → Verkoopkanalen).', true); return false; }
+  if (!ids.length) { toast('Er is niets om te wijzigen.'); return false; }
+  const what = ids.length === 1 ? '1 product' : ids.length + ' producten';
+  const ok = await confirmBox(online ? 'Online zetten?' : 'Offline zetten?',
+    online ? what + (label ? ' (' + label + ')' : '') + ' worden actief en zichtbaar in: ' + pubNames() + '.'
+           : what + (label ? ' (' + label + ')' : '') + ' gaan terug naar concept. Klanten zien ze niet meer. Er wordt niets verwijderd.',
+    online ? 'Zet online' : 'Zet offline');
+  if (!ok) return false;
+  let n = 0, errs = 0;
+  busy('Bezig… 0 / ' + ids.length);
+  await pool(ids, 3, async (id) => {
+    try {
+      const d = await gql('mutation($p: ProductUpdateInput!){ productUpdate(product: $p){ userErrors { message } } }', { p: { id, status: online ? 'ACTIVE' : 'DRAFT' } });
+      if (d.productUpdate.userErrors.length) errs++;
+      else if (online) {
+        const r = await gql('mutation($id: ID!, $in: [PublicationInput!]!){ publishablePublish(id: $id, input: $in){ userErrors { message } } }', { id, in: chosen.map((p) => ({ publicationId: p })) });
+        if (r.publishablePublish.userErrors.length) errs++;
+      }
+    } catch (e) { errs++; }
+    n++; busy('Bezig… ' + n + ' / ' + ids.length);
+  });
+  busy(null);
+  toast((online ? 'Online gezet: ' : 'Offline gezet: ') + (ids.length - errs) + (errs ? ', ' + errs + ' fouten' : ''), !!errs);
+  return true;
+}
+
+// ---------- Overzicht ----------
+async function allTags() {
+  const tags = []; let after = null;
+  for (let i = 0; i < 40; i++) {
+    const d = await gql('query($a:String){ productTags(first: 250, after: $a) { nodes pageInfo { hasNextPage endCursor } } }', { a: after });
+    d.productTags.nodes.forEach((t) => tags.push(t));
+    if (!d.productTags.pageInfo.hasNextPage) break; after = d.productTags.pageInfo.endCursor;
+  }
+  return tags;
+}
+function prettyTag(t) {
+  const m = t.match(/^(import|offline)-(.+?)-(\d{4})-(\d{2})$/);
+  if (!m) return t;
+  const months = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+  return (m[1] === 'offline' ? 'Offline gehaald: ' : '') + m[2].replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) + ' · ' + months[+m[4] - 1] + ' ' + m[3];
+}
+async function idsFor(query) {
+  const ids = []; let after = null;
+  for (;;) {
+    const d = await gql('query($q:String!,$a:String){ products(first: 250, after: $a, query: $q) { nodes { id } pageInfo { hasNextPage endCursor } } }', { q: query, a: after });
+    d.products.nodes.forEach((n) => ids.push(n.id));
+    if (!d.products.pageInfo.hasNextPage) return ids; after = d.products.pageInfo.endCursor;
+  }
+}
+let importTags = [];
+async function loadHome() {
+  try {
+    const d = await gql('{ a: productsCount(query:"status:active", limit:null){count} d: productsCount(query:"status:draft", limit:null){count} c: collectionsCount{count} v: productVendors(first: 250){ nodes } }');
+    $('k-active').textContent = d.a.count.toLocaleString('nl-BE'); $('k-draft').textContent = d.d.count.toLocaleString('nl-BE');
+    $('k-coll').textContent = d.c.count; $('k-brands').textContent = d.v.nodes.length;
+  } catch (e) { toast(e.message, true); }
+  try {
+    importTags = (await allTags()).filter((t) => /^(import|offline)-/i.test(t)).sort().reverse();
+    const names = [...new Set(importTags.filter((t) => /^import-/.test(t)).map((t) => t.replace(/^import-/, '').replace(/-\d{4}-\d{2}$/, '')))];
+    $('supplierList').innerHTML = names.map((n) => '<option value="' + esc(n) + '">').join('');
+    fillTagFilter();
+    if (!importTags.length) { $('importRows').innerHTML = '<tr><td colspan="5" class="empty">Nog geen ingeladen collecties.</td></tr>'; return; }
+    const rows = [];
+    for (const t of importTags) {
+      const q = (s) => 'tag:' + JSON.stringify(t) + (s ? ' AND status:' + s : '');
+      const c = await gql('query($a:String!,$b:String!,$c:String!){ all: productsCount(query:$a, limit:null){count} act: productsCount(query:$b, limit:null){count} dr: productsCount(query:$c, limit:null){count} }', { a: q(''), b: q('active'), c: q('draft') });
+      rows.push({ tag: t, all: c.all.count, act: c.act.count, dr: c.dr.count });
+    }
+    $('importRows').innerHTML = rows.map((r) => '<tr><td><div class="ttl">' + esc(prettyTag(r.tag)) + '</div><div class="sub2">' + esc(r.tag) + '</div></td>' +
+      '<td class="r">' + r.all + '</td><td class="r"><span class="badge b-ok">' + r.act + '</span></td><td class="r"><span class="badge b-grey">' + r.dr + '</span></td>' +
+      '<td><div class="actions">' +
+      '<button class="btn small green" data-on="' + esc(r.tag) + '"' + (r.dr ? '' : ' disabled') + '>Zet online</button>' +
+      '<button class="btn small sec" data-off="' + esc(r.tag) + '"' + (r.act ? '' : ' disabled') + '>Zet offline</button>' +
+      '<button class="btn small ghost" data-view="' + esc(r.tag) + '">Bekijk →</button></div></td></tr>').join('');
+    $('importRows').querySelectorAll('[data-on],[data-off]').forEach((b) => b.addEventListener('click', async () => {
+      const tag = b.dataset.on || b.dataset.off, online = !!b.dataset.on;
+      busy('Producten opzoeken…');
+      const ids = await idsFor('tag:' + JSON.stringify(tag) + ' AND status:' + (online ? 'draft' : 'active'));
+      busy(null);
+      if (await setProductsOnline(ids, online, prettyTag(tag))) loadHome();
+    }));
+    $('importRows').querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => showProductsWith('pTag', b.dataset.view)));
+  } catch (e) { $('importRows').innerHTML = '<tr><td colspan="5" class="empty">' + esc(e.message) + '</td></tr>'; }
+}
+
+// ---------- Producten ----------
+const P = { status: '', cursor: null, history: [], page: 1, selected: new Set(), nodes: [], next: {} };
+let collList = [];
+async function loadFilters() {
+  try {
+    const d = await gql('{ productVendors(first: 250){ nodes } }');
+    $('pVendor').innerHTML = '<option value="">Alle merken</option>' + d.productVendors.nodes.map((v) => '<option>' + esc(v) + '</option>').join('');
+  } catch (e) { /* filter stays empty */ }
+  try { if (!collList.length) await fetchCollections(); } catch (e) { /* ignore */ }
+  $('pColl').innerHTML = '<option value="">Alle collecties</option>' + collList.map((c) => '<option value="' + gidNum(c.id) + '">' + esc(c.title) + ' (' + c.productsCount.count + ')</option>').join('');
+  fillTagFilter();
+}
+function fillTagFilter() {
+  const cur = $('pTag').value;
+  $('pTag').innerHTML = '<option value="">Alle imports</option>' + importTags.map((t) => '<option value="' + esc(t) + '">' + esc(prettyTag(t)) + '</option>').join('');
+  $('pTag').value = cur;
+}
+function productQuery() {
+  const parts = [];
+  const s = $('pSearch').value.trim();
+  if (s) parts.push(s.split(/\s+/).map((w) => { const c = w.replace(/["():*\\]/g, ''); return c ? '(title:*' + c + '* OR sku:' + JSON.stringify(c) + ' OR vendor:' + JSON.stringify(c) + ')' : ''; }).filter(Boolean).join(' AND '));
+  if (P.status) parts.push('status:' + P.status);
+  if ($('pVendor').value) parts.push('vendor:' + JSON.stringify($('pVendor').value));
+  if ($('pColl').value) parts.push('collection_id:' + $('pColl').value);
+  if ($('pTag').value) parts.push('tag:' + JSON.stringify($('pTag').value));
+  return parts.filter(Boolean).join(' AND ');
+}
+const PQ = `query($q:String, $a:String, $p:ID!) { products(first: 50, after: $a, query: $q, sortKey: UPDATED_AT, reverse: true) {
+  nodes { id title vendor status totalVariants
+    featuredMedia { preview { image { url(transform:{maxWidth:96, maxHeight:96}) } } }
+    priceRangeV2 { minVariantPrice { amount } maxVariantPrice { amount } }
+    compareAtPriceRange { maxVariantCompareAtPrice { amount } }
+    publishedOnPublication(publicationId: $p) }
+  pageInfo { hasNextPage endCursor } } }`;
+let loadSeq = 0;
+async function loadProducts() {
+  const seq = ++loadSeq;
+  $('pRows').innerHTML = Array.from({ length: 6 }, () => '<tr class="skel">' + '<td><div></div></td>'.repeat(7) + '</tr>').join('');
+  try {
+    await loadPubs();
+    const q = productQuery();
+    const [d, cnt] = await Promise.all([
+      gql(PQ, { q: q || null, a: P.cursor, p: onlineStoreId }),
+      gql('query($q:String){ productsCount(query:$q, limit:null){count} }', { q: q || null }),
+    ]);
+    if (seq !== loadSeq) return;
+    P.nodes = d.products.nodes; P.next = d.products.pageInfo;
+    renderProducts();
+    const total = cnt.productsCount.count, from = (P.page - 1) * 50 + 1, to = from + P.nodes.length - 1;
+    $('pInfo').textContent = total ? from + '–' + to + ' van ' + total.toLocaleString('nl-BE') + ' producten' : '';
+    $('pPrev').disabled = P.page === 1; $('pNext').disabled = !P.next.hasNextPage;
+  } catch (e) { if (seq === loadSeq) $('pRows').innerHTML = '<tr><td colspan="7" class="empty">' + esc(e.message) + '</td></tr>'; }
+}
+function statusBadge(p) {
+  if (p.status === 'ACTIVE') return p.publishedOnPublication ? '<span class="badge b-ok">Online</span>' : '<span class="badge b-warn" title="Actief, maar niet zichtbaar in de Online Store">Niet op webshop</span>';
+  if (p.status === 'DRAFT') return '<span class="badge b-grey">Concept</span>';
+  if (p.status === 'ARCHIVED') return '<span class="badge b-grey">Archief</span>';
+  return '<span class="badge b-grey">' + esc(p.status) + '</span>';
+}
+function renderProducts() {
+  if (!P.nodes.length) { $('pRows').innerHTML = '<tr><td colspan="7" class="empty">Geen producten gevonden.</td></tr>'; updateBulk(); return; }
+  $('pRows').innerHTML = P.nodes.map((p) => {
+    const img = p.featuredMedia && p.featuredMedia.preview && p.featuredMedia.preview.image ? p.featuredMedia.preview.image.url : '';
+    const lo = +p.priceRangeV2.minVariantPrice.amount, hi = +p.priceRangeV2.maxVariantPrice.amount;
+    const cmp = p.compareAtPriceRange ? +p.compareAtPriceRange.maxVariantCompareAtPrice.amount : 0;
+    const online = p.status === 'ACTIVE' && p.publishedOnPublication;
+    return '<tr><td><input type="checkbox" class="psel" value="' + esc(p.id) + '"' + (P.selected.has(p.id) ? ' checked' : '') + '></td>' +
+      '<td>' + (img ? '<img class="thumb" loading="lazy" src="' + esc(img) + '">' : '<div class="thumb"></div>') + '</td>' +
+      '<td><div class="ttl">' + esc(p.title) + '</div><div class="sub2">' + esc(p.vendor || '') + '</div></td>' +
+      '<td>' + statusBadge(p) + '</td><td class="hide-sm">' + p.totalVariants + '</td>' +
+      '<td>' + (lo === hi ? eur(lo) : eur(lo) + ' – ' + eur(hi)) + (cmp > hi ? '<span class="strike">' + eur(cmp) + '</span>' : '') + '</td>' +
+      '<td><div class="actions">' + (online
+        ? '<button class="btn small sec" data-poff="' + esc(p.id) + '">Offline</button>'
+        : '<button class="btn small green" data-pon="' + esc(p.id) + '">Online</button>') +
+      '<a class="btn small ghost" target="_top" title="Openen in Shopify" href="' + adminLink('products/' + gidNum(p.id)) + '"><svg class="ico"><use href="#i-ext"/></svg></a></div></td></tr>';
+  }).join('');
+  $('pRows').querySelectorAll('.psel').forEach((c) => c.addEventListener('change', () => { c.checked ? P.selected.add(c.value) : P.selected.delete(c.value); updateBulk(); }));
+  $('pRows').querySelectorAll('[data-pon],[data-poff]').forEach((b) => b.addEventListener('click', async () => {
+    if (await setProductsOnline([b.dataset.pon || b.dataset.poff], !!b.dataset.pon)) loadProducts();
+  }));
+  $('pAll').checked = P.nodes.every((p) => P.selected.has(p.id));
+  updateBulk();
+}
+function updateBulk() { $('bulk').classList.toggle('hidden', !P.selected.size); $('bulkCount').textContent = P.selected.size + ' geselecteerd'; }
+$('pAll').addEventListener('change', (e) => { P.nodes.forEach((p) => e.target.checked ? P.selected.add(p.id) : P.selected.delete(p.id)); renderProducts(); });
+$('bulkClear').addEventListener('click', () => { P.selected.clear(); renderProducts(); });
+$('bulkOn').addEventListener('click', async () => { if (await setProductsOnline([...P.selected], true)) { P.selected.clear(); loadProducts(); } });
+$('bulkOff').addEventListener('click', async () => { if (await setProductsOnline([...P.selected], false)) { P.selected.clear(); loadProducts(); } });
+function resetAndLoad() { P.cursor = null; P.history = []; P.page = 1; loadProducts(); }
+let tSearch; $('pSearch').addEventListener('input', () => { clearTimeout(tSearch); tSearch = setTimeout(resetAndLoad, 400); });
+['pVendor', 'pColl', 'pTag'].forEach((id) => $(id).addEventListener('change', resetAndLoad));
+$('pReset').addEventListener('click', () => {
+  $('pSearch').value = ''; ['pVendor', 'pColl', 'pTag'].forEach((id) => { $(id).value = ''; });
+  P.status = ''; $('pStatus').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x.dataset.v === '')); resetAndLoad();
+});
+$('pStatus').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+  $('pStatus').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); P.status = b.dataset.v; resetAndLoad();
+}));
+$('pNext').addEventListener('click', () => { P.history.push(P.cursor); P.cursor = P.next.endCursor; P.page++; loadProducts(); });
+$('pPrev').addEventListener('click', () => { P.cursor = P.history.pop() || null; P.page = Math.max(1, P.page - 1); loadProducts(); });
+
+// ---------- Collecties ----------
+let cFilter = '';
+async function fetchCollections() {
+  await loadPubs();
+  const out = []; let after = null;
+  for (;;) {
+    const d = await gql(`query($a:String, $p:ID!){ collections(first: 100, after: $a, sortKey: TITLE) { nodes { id title handle
+      productsCount { count } ruleSet { appliedDisjunctively } image { url(transform:{maxWidth:96, maxHeight:96}) }
+      publishedOnPublication(publicationId: $p) } pageInfo { hasNextPage endCursor } } }`, { a: after, p: onlineStoreId });
+    out.push(...d.collections.nodes);
+    if (!d.collections.pageInfo.hasNextPage) break; after = d.collections.pageInfo.endCursor;
+  }
+  collList = out; return out;
+}
+async function loadCollections() {
+  $('cRows').innerHTML = Array.from({ length: 6 }, () => '<tr class="skel">' + '<td><div></div></td>'.repeat(6) + '</tr>').join('');
+  try { await fetchCollections(); renderCollections(); } catch (e) { $('cRows').innerHTML = '<tr><td colspan="6" class="empty">' + esc(e.message) + '</td></tr>'; }
+}
+function renderCollections() {
+  const s = $('cSearch').value.trim().toLowerCase();
+  const list = collList.filter((c) => (!s || c.title.toLowerCase().includes(s)) &&
+    (!cFilter || (cFilter === 'on' && c.publishedOnPublication) || (cFilter === 'off' && !c.publishedOnPublication) || (cFilter === 'empty' && !c.productsCount.count)));
+  $('cInfo').textContent = list.length + ' van ' + collList.length + ' collecties';
+  if (!list.length) { $('cRows').innerHTML = '<tr><td colspan="6" class="empty">Geen collecties gevonden.</td></tr>'; return; }
+  $('cRows').innerHTML = list.map((c) => {
+    const img = c.image ? c.image.url : '';
+    return '<tr><td>' + (img ? '<img class="thumb" loading="lazy" src="' + esc(img) + '">' : '<div class="thumb"></div>') + '</td>' +
+      '<td><a href="#" class="ttl" data-cview="' + gidNum(c.id) + '" style="color:inherit;text-decoration:none">' + esc(c.title) + '</a><div class="sub2">/' + esc(c.handle) + '</div></td>' +
+      '<td class="hide-sm">' + (c.ruleSet ? '<span class="badge nodot b-blue">Automatisch</span>' : '<span class="badge nodot b-grey">Handmatig</span>') + '</td>' +
+      '<td class="r">' + (c.productsCount.count ? c.productsCount.count : '<span class="badge b-warn">leeg</span>') + '</td>' +
+      '<td>' + (c.publishedOnPublication ? '<span class="badge b-ok">Ja</span>' : '<span class="badge b-grey">Nee</span>') + '</td>' +
+      '<td><div class="actions">' +
+      '<button class="btn small ghost" data-cview="' + gidNum(c.id) + '">Producten →</button>' +
+      (c.publishedOnPublication ? '<button class="btn small sec" data-coff="' + esc(c.id) + '">Van webshop halen</button>' : '<button class="btn small green" data-con="' + esc(c.id) + '">Op webshop zetten</button>') +
+      '<a class="btn small ghost" target="_top" title="Openen in Shopify" href="' + adminLink('collections/' + gidNum(c.id)) + '"><svg class="ico"><use href="#i-ext"/></svg></a>' +
+      '</div></td></tr>';
+  }).join('');
+  $('cRows').querySelectorAll('[data-cview]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); showProductsWith('pColl', b.dataset.cview); }));
+  $('cRows').querySelectorAll('[data-con],[data-coff]').forEach((b) => b.addEventListener('click', () => setCollectionOnline(b.dataset.con || b.dataset.coff, !!b.dataset.con)));
+}
+async function setCollectionOnline(id, online) {
+  const c = collList.find((x) => x.id === id);
+  const chosen = chosenPubs();
+  if (!chosen.length) { toast('Kies eerst een verkoopkanaal (Overzicht → Verkoopkanalen).', true); return; }
+  const ok = await confirmBox(online ? 'Collectie op webshop zetten?' : 'Collectie van webshop halen?',
+    '"' + c.title + '" wordt ' + (online ? 'zichtbaar in: ' : 'verborgen in: ') + pubNames() + '. De producten zelf veranderen niet.' + (online ? '' : ' Er wordt niets verwijderd.'),
+    online ? 'Op webshop zetten' : 'Van webshop halen');
+  if (!ok) return;
+  busy('Bezig…');
+  try {
+    const m = online ? 'publishablePublish' : 'publishableUnpublish';
+    const d = await gql('mutation($id: ID!, $in: [PublicationInput!]!){ ' + m + '(id: $id, input: $in){ userErrors { message } } }', { id, in: chosen.map((p) => ({ publicationId: p })) });
+    const errs = d[m].userErrors; toast(errs.length ? errs[0].message : (online ? 'Collectie staat op de webshop' : 'Collectie is van de webshop gehaald'), !!errs.length);
+  } catch (e) { toast(e.message, true); }
+  busy(null); loadCollections();
+}
+$('cSearch').addEventListener('input', renderCollections);
+$('cFilter').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+  $('cFilter').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); cFilter = b.dataset.v; renderCollections();
 }));
 
-// ---------- Upload tab ----------
+// ---------- Importeren ----------
 for (const [k, v] of Object.entries(L.RULES)) { const o = document.createElement('option'); o.value = k; o.textContent = v.label; $('rule').appendChild(o); }
 const state = { headers: null, rows: null, built: null, existing: new Set(), importing: false };
-
 function currentTag() { const s = $('supplier').value.trim(); return s ? L.supplierTag(s) : ''; }
 $('supplier').addEventListener('input', () => { $('tagPreview').textContent = currentTag() || 'import-…'; rebuild(); });
 $('rule').addEventListener('change', rebuild);
-
 const drop = $('drop');
 drop.addEventListener('click', () => $('file').click());
 drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
@@ -248,238 +669,117 @@ async function readFile(file) {
       setData(headers, rows);
     } else {
       let text = await file.text();
-      if (text.includes('�')) text = new TextDecoder('windows-1252').decode(await file.arrayBuffer()); // Excel-saved CSV
-      const delim = (text.split('\n')[0].split(';').length > text.split('\n')[0].split(',').length) ? ';' : ',';
+      if (text.includes('�')) text = new TextDecoder('windows-1252').decode(await file.arrayBuffer());
+      const first = text.split('\n')[0];
+      const delim = first.split(';').length > first.split(',').length ? ';' : ',';
       const r = Papa.parse(text, { header: true, skipEmptyLines: 'greedy', delimiter: delim });
       setData(r.meta.fields || [], r.data);
     }
   } catch (e) { toast('Bestand kon niet gelezen worden: ' + e.message, true); }
 }
-
 function setData(headers, rows) {
   state.headers = headers; state.rows = rows; state.existing = new Set();
   const c = L.colIndex(headers);
   if (!c.title && !c.handle) { toast('Geen kolom "Title" of "Handle" gevonden. Gebruik het CS-sjabloon.', true); return; }
-  rebuild();
-  checkExisting();
+  rebuild(); checkExisting();
 }
-
 function rebuild() {
   if (!state.rows) return;
-  const supplier = $('supplier').value.trim();
-  state.built = L.buildProducts(state.headers, state.rows, { supplier, rule: $('rule').value, importTag: currentTag() });
-  render();
+  state.built = L.buildProducts(state.headers, state.rows, { supplier: $('supplier').value.trim(), rule: $('rule').value, importTag: currentTag() });
+  renderPreview();
 }
-
 async function checkExisting() {
   if (!inAdmin || !state.built) { $('checking').classList.add('hidden'); return; }
   $('checking').classList.remove('hidden');
   const handles = state.built.products.map((p) => p.handle);
   try {
     for (let i = 0; i < handles.length; i += 40) {
-      const part = handles.slice(i, i + 40);
-      const q = part.map((h) => 'handle:' + JSON.stringify(h)).join(' OR ');
+      const q = handles.slice(i, i + 40).map((h) => 'handle:' + JSON.stringify(h)).join(' OR ');
       const d = await gql('query($q:String!){ products(first:50, query:$q){ nodes { handle } } }', { q });
       d.products.nodes.forEach((n) => state.existing.add(n.handle));
-      $('checking').textContent = 'Nakijken… ' + Math.min(i + 40, handles.length) + ' / ' + handles.length;
     }
   } catch (e) { toast(e.message, true); }
   $('checking').classList.add('hidden');
-  render();
+  renderPreview();
 }
-
 function priceRange(p) {
   const ps = p.variants.map((v) => v.price).filter((x) => x !== null);
   const cs = p.variants.map((v) => v.compare).filter((x) => x !== null);
-  const f = (n) => '€ ' + n.toFixed(2).replace('.', ',');
   const lo = Math.min(...ps), hi = Math.max(...ps);
-  let s = lo === hi ? f(lo) : f(lo) + ' – ' + f(hi);
-  if (cs.length) s += '<span class="strike">' + f(Math.max(...cs)) + '</span>';
+  let s = lo === hi ? eur(lo) : eur(lo) + ' – ' + eur(hi);
+  if (cs.length) s += '<span class="strike">' + eur(Math.max(...cs)) + '</span>';
   return s;
 }
-
-function render() {
+function renderPreview() {
   const b = state.built; if (!b) return;
   $('previewCard').classList.remove('hidden'); $('importCard').classList.remove('hidden');
   const newOnes = b.products.filter((p) => !state.existing.has(p.handle));
-  const variants = newOnes.reduce((a, p) => a + p.variants.length, 0);
-  const images = newOnes.reduce((a, p) => a + p.images.length, 0);
   const errors = b.problems.filter((x) => x.level === 'fout').length;
   $('stats').innerHTML = [
-    [newOnes.length, 'nieuwe producten'], [variants, 'varianten'], [images, "foto's"],
-    [state.existing.size, 'bestaan al (overslaan)'], [errors, 'fouten'],
+    [newOnes.length, 'nieuwe producten'], [newOnes.reduce((a, p) => a + p.variants.length, 0), 'varianten'],
+    [newOnes.reduce((a, p) => a + p.images.length, 0), "foto's"], [state.existing.size, 'bestaan al (overslaan)'], [errors, 'fouten'],
   ].map(([v, l]) => '<div class="stat"><div class="v">' + v + '</div><div class="l">' + l + '</div></div>').join('');
-
   $('problemsBox').classList.toggle('hidden', !b.problems.length);
   $('problems').innerHTML = b.problems.slice(0, 500).map((p) =>
     '<div><span class="badge ' + (p.level === 'fout' ? 'b-err' : 'b-warn') + '">' + p.level + '</span> rij ' + p.line + ': ' + esc(p.msg) + '</div>').join('');
-
   const show = b.products.slice(0, 60);
-  $('previewTable').innerHTML = '<tr><th></th><th>Product</th><th>Merk</th><th class="r">Varianten</th><th>Prijs excl. btw</th><th>Status</th></tr>' +
+  $('previewTable').innerHTML = '<thead><tr><th></th><th>Product</th><th>Merk</th><th class="r">Varianten</th><th>Prijs excl. btw</th><th>Status</th></tr></thead><tbody>' +
     show.map((p) => {
       const img = p.images[0] ? p.images[0].src : (p.variants.find((v) => v.image) || {}).image;
       const st = state.existing.has(p.handle) ? '<span class="badge b-grey">bestaat al</span>' : '<span class="badge b-ok">nieuw (concept)</span>';
       return '<tr><td>' + (img ? '<img class="thumb" loading="lazy" src="' + esc(img) + '">' : '<div class="thumb"></div>') + '</td>' +
-        '<td><b>' + esc(p.title) + '</b><div class="hint">' + esc(p.handle) + '</div></td><td>' + esc(p.vendor) + '</td>' +
+        '<td><div class="ttl">' + esc(p.title) + '</div><div class="sub2">' + esc(p.handle) + '</div></td><td>' + esc(p.vendor) + '</td>' +
         '<td class="r">' + p.variants.length + '</td><td>' + priceRange(p) + '</td><td>' + st + '</td></tr>';
-    }).join('');
+    }).join('') + '</tbody>';
   $('previewMore').textContent = b.products.length > show.length ? 'Eerste ' + show.length + ' van ' + b.products.length + ' producten getoond.' : '';
-
-  const ready = inAdmin && !state.importing && newOnes.length > 0 && $('supplier').value.trim();
-  $('btnImport').disabled = !ready;
+  const supplier = $('supplier').value.trim();
+  $('btnImport').disabled = !(inAdmin && !state.importing && newOnes.length > 0 && supplier);
   $('btnImport').textContent = 'Importeer ' + newOnes.length + ' producten als concept';
-  $('importHint').textContent = !$('supplier').value.trim() ? 'Vul eerst de leverancier in.' : (newOnes.length ? '' : 'Er is niets nieuws om in te laden.');
+  $('importHint').textContent = !supplier ? 'Vul eerst de leverancier in.' : (newOnes.length ? '' : 'Er is niets nieuws om in te laden.');
 }
-
 const SET = `mutation($input: ProductSetInput!) { productSet(input: $input, synchronous: true) {
-  product { id handle media(first: 50) { nodes { status mediaErrors { message } } } } userErrors { field message code } } }`;
-
+  product { id handle media(first: 50) { nodes { status } } } userErrors { field message code } } }`;
 $('btnImport').addEventListener('click', async () => {
   const todo = state.built.products.filter((p) => !state.existing.has(p.handle));
   const tag = currentTag();
-  const ok = await confirmBox('Collectie inladen?', todo.length + ' producten worden als concept toegevoegd met label "' + tag + '". Klanten zien nog niets.');
-  if (!ok) return;
-  state.importing = true; render();
+  if (!await confirmBox('Collectie inladen?', todo.length + ' producten worden als concept toegevoegd met label "' + tag + '". Klanten zien nog niets.', 'Importeren')) return;
+  state.importing = true; renderPreview();
   $('progressBox').classList.remove('hidden'); $('doneBox').classList.add('hidden'); $('importLog').innerHTML = '';
-  const log = (cls, msg) => { const d = document.createElement('div'); d.innerHTML = '<span class="badge ' + cls + '">' + (cls === 'b-err' ? 'fout' : cls === 'b-warn' ? 'let op' : 'ok') + '</span> ' + esc(msg); $('importLog').prepend(d); };
+  const log = (cls, msg) => { const d = document.createElement('div'); d.innerHTML = '<span class="badge ' + cls + '">' + (cls === 'b-err' ? 'fout' : 'let op') + '</span> ' + esc(msg); $('importLog').prepend(d); };
   const failed = []; let done = 0, created = 0;
-  const queue = todo.slice();
-  async function worker() {
-    while (queue.length) {
-      const p = queue.shift();
-      try {
-        const d = await gql(SET, { input: L.toProductSetInput(p) });
-        const r = d.productSet;
-        if (r.userErrors && r.userErrors.length) {
-          failed.push({ handle: p.handle, title: p.title, error: r.userErrors.map((e) => e.message).join('; ') });
-          log('b-err', p.title + ': ' + r.userErrors.map((e) => e.message).join('; '));
-        } else {
-          created++; state.existing.add(p.handle);
-          const bad = (r.product.media.nodes || []).filter((m) => m.status === 'FAILED').length;
-          if (bad) { log('b-warn', p.title + ': ' + bad + " foto('s) konden niet geladen worden"); failed.push({ handle: p.handle, title: p.title, error: bad + ' foto(s) niet geladen' }); }
-        }
-      } catch (e) {
-        failed.push({ handle: p.handle, title: p.title, error: e.message }); log('b-err', p.title + ': ' + e.message);
+  await pool(todo, 2, async (p) => {
+    try {
+      const r = (await gql(SET, { input: L.toProductSetInput(p) })).productSet;
+      if (r.userErrors && r.userErrors.length) {
+        const m = r.userErrors.map((e) => e.message).join('; ');
+        failed.push({ handle: p.handle, title: p.title, error: m }); log('b-err', p.title + ': ' + m);
+      } else {
+        created++; state.existing.add(p.handle);
+        const bad = (r.product.media.nodes || []).filter((m) => m.status === 'FAILED').length;
+        if (bad) { log('b-warn', p.title + ': ' + bad + " foto('s) niet geladen"); failed.push({ handle: p.handle, title: p.title, error: bad + ' foto(s) niet geladen' }); }
       }
-      done++;
-      $('bar').style.width = Math.round(done / todo.length * 100) + '%';
-      $('progressText').textContent = done + ' / ' + todo.length + ' verwerkt, ' + created + ' toegevoegd';
-    }
-  }
-  await Promise.all([worker(), worker()]);
-  state.importing = false; render();
+    } catch (e) { failed.push({ handle: p.handle, title: p.title, error: e.message }); log('b-err', p.title + ': ' + e.message); }
+    done++;
+    $('bar').style.width = Math.round(done / todo.length * 100) + '%';
+    $('progressText').textContent = done + ' / ' + todo.length + ' verwerkt, ' + created + ' toegevoegd';
+  });
+  state.importing = false; renderPreview();
   const box = $('doneBox'); box.classList.remove('hidden');
   box.innerHTML = '<div class="notice ' + (failed.length ? 'warn' : 'ok') + '"><b>' + created + ' producten toegevoegd als concept.</b> ' +
     (failed.length ? failed.length + ' met een probleem.' : 'Alles is gelukt.') + '</div>' +
-    '<div class="row"><a class="btn sec" target="_top" href="shopify://admin/products?query=' + encodeURIComponent('tag:' + tag) + '">Bekijk in Shopify</a>' +
+    '<div class="toolbar"><button class="btn sec" id="seeImported">Bekijk de producten</button>' +
     (failed.length ? '<button class="btn sec" id="dlFailed">Download lijst met problemen</button>' : '') + '</div>';
+  $('seeImported').onclick = async () => { await loadHome(); showProductsWith('pTag', tag); };
   if (failed.length) $('dlFailed').onclick = () => downloadCsv('problemen-' + tag + '.csv', failed);
   toast(created + ' producten toegevoegd');
 });
-
 function downloadCsv(name, rows) {
   const blob = new Blob(['﻿' + Papa.unparse(rows)], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
 }
 
-// ---------- Manage tab ----------
-let pubs = [];
-async function loadPubs() {
-  try {
-    const d = await gql('{ publications(first: 30) { nodes { id name } } }');
-    pubs = d.publications.nodes;
-    const saved = JSON.parse(localStorage.getItem('csimport.pubs') || 'null');
-    $('pubList').innerHTML = pubs.map((p) => {
-      const on = saved ? saved.includes(p.id) : /online store|onlinewinkel|webshop/i.test(p.name);
-      return '<label class="chk"><input type="checkbox" class="pub" value="' + esc(p.id) + '"' + (on ? ' checked' : '') + '> ' + esc(p.name) + '</label>';
-    }).join('') || 'Geen verkoopkanalen gevonden.';
-    document.querySelectorAll('.pub').forEach((c) => c.addEventListener('change', () =>
-      localStorage.setItem('csimport.pubs', JSON.stringify([...document.querySelectorAll('.pub:checked')].map((x) => x.value)))));
-  } catch (e) { $('pubList').textContent = 'Verkoopkanalen niet beschikbaar: ' + e.message; }
-}
-
-async function allTags() {
-  const tags = []; let after = null;
-  for (let i = 0; i < 40; i++) {
-    const d = await gql('query($a:String){ productTags(first: 250, after: $a) { nodes pageInfo { hasNextPage endCursor } } }', { a: after });
-    const c = d.productTags;
-    c.nodes.forEach((t) => tags.push(t));
-    if (!c.pageInfo.hasNextPage) break; after = c.pageInfo.endCursor;
-  }
-  return tags;
-}
-
-async function loadManage() {
-  $('manageMsg').textContent = 'Laden…'; $('manageTable').innerHTML = '';
-  if (!pubs.length) loadPubs();
-  try {
-    const tags = (await allTags()).filter((t) => /^(import|offline)-/i.test(t)).sort().reverse();
-    $('supplierList').innerHTML = '';
-    if (!tags.length) { $('manageMsg').textContent = 'Nog geen ingeladen collecties gevonden.'; return; }
-    const rows = [];
-    for (const t of tags) {
-      const q = (s) => 'tag:' + JSON.stringify(t) + (s ? ' AND status:' + s : '');
-      const d = await gql('query($a:String!,$b:String!,$c:String!){ all: productsCount(query:$a, limit: null){count} act: productsCount(query:$b, limit: null){count} dr: productsCount(query:$c, limit: null){count} }', { a: q(''), b: q('active'), c: q('draft') });
-      rows.push({ tag: t, all: d.all.count, act: d.act.count, dr: d.dr.count });
-    }
-    $('manageMsg').textContent = '';
-    $('manageTable').innerHTML = '<tr><th>Collectie (label)</th><th class="r">Producten</th><th class="r">Online</th><th class="r">Concept</th><th></th></tr>' +
-      rows.map((r) => '<tr><td><b>' + esc(r.tag) + '</b></td><td class="r">' + r.all + '</td><td class="r"><span class="badge b-ok">' + r.act + '</span></td><td class="r"><span class="badge b-grey">' + r.dr + '</span></td>' +
-        '<td class="r"><div class="row" style="justify-content:flex-end;gap:6px">' +
-        '<button class="btn small green" data-act="on" data-tag="' + esc(r.tag) + '"' + (r.dr ? '' : ' disabled') + '>Zet online</button>' +
-        '<button class="btn small sec" data-act="off" data-tag="' + esc(r.tag) + '"' + (r.act ? '' : ' disabled') + '>Zet offline</button>' +
-        '<a class="btn small sec" target="_top" href="shopify://admin/products?query=' + encodeURIComponent('tag:' + r.tag) + '">Bekijk</a></div></td></tr>').join('');
-    $('manageTable').querySelectorAll('button[data-act]').forEach((b) => b.addEventListener('click', () => switchStatus(b.dataset.tag, b.dataset.act === 'on')));
-  } catch (e) { $('manageMsg').textContent = e.message; }
-}
-$('btnReload').addEventListener('click', loadManage);
-
-async function idsFor(tag, status) {
-  const ids = []; let after = null;
-  for (;;) {
-    const d = await gql('query($q:String!,$a:String){ products(first: 250, after: $a, query: $q) { nodes { id } pageInfo { hasNextPage endCursor } } }',
-      { q: 'tag:' + JSON.stringify(tag) + ' AND status:' + status, a: after });
-    d.products.nodes.forEach((n) => ids.push(n.id));
-    if (!d.products.pageInfo.hasNextPage) return ids; after = d.products.pageInfo.endCursor;
-  }
-}
-
-async function switchStatus(tag, online) {
-  const chosen = [...document.querySelectorAll('.pub:checked')].map((x) => x.value);
-  if (online && !chosen.length) { toast('Kies eerst minstens één verkoopkanaal (onderaan).', true); return; }
-  const ids = await idsFor(tag, online ? 'draft' : 'active');
-  const names = pubs.filter((p) => chosen.includes(p.id)).map((p) => p.name).join(', ');
-  const ok = await confirmBox(online ? 'Collectie online zetten?' : 'Collectie offline zetten?',
-    online ? ids.length + ' producten met label "' + tag + '" worden actief en zichtbaar in: ' + names + '.'
-           : ids.length + ' producten met label "' + tag + '" gaan terug naar concept. Klanten zien ze niet meer. Er wordt niets verwijderd.');
-  if (!ok) return;
-  $('manageMsg').textContent = 'Bezig… 0 / ' + ids.length;
-  let n = 0, errs = 0;
-  const queue = ids.slice();
-  async function worker() {
-    while (queue.length) {
-      const id = queue.shift();
-      try {
-        const d = await gql('mutation($p: ProductUpdateInput!){ productUpdate(product: $p){ userErrors { message } } }', { p: { id, status: online ? 'ACTIVE' : 'DRAFT' } });
-        if (d.productUpdate.userErrors.length) errs++;
-        else if (online) {
-          const r = await gql('mutation($id: ID!, $in: [PublicationInput!]!){ publishablePublish(id: $id, input: $in){ userErrors { message } } }', { id, in: chosen.map((p) => ({ publicationId: p })) });
-          if (r.publishablePublish.userErrors.length) errs++;
-        }
-      } catch (e) { errs++; }
-      n++; $('manageMsg').textContent = 'Bezig… ' + n + ' / ' + ids.length;
-    }
-  }
-  await Promise.all([worker(), worker(), worker()]);
-  toast((online ? 'Online gezet: ' : 'Offline gezet: ') + (ids.length - errs) + (errs ? ', ' + errs + ' fouten' : ''), !!errs);
-  loadManage();
-}
-
-// Fill supplier suggestions from earlier imports
-if (inAdmin) allTags().then((tags) => {
-  const names = [...new Set(tags.filter((t) => /^import-/.test(t)).map((t) => t.replace(/^import-/, '').replace(/-\d{4}-\d{2}$/, '')))];
-  $('supplierList').innerHTML = names.map((n) => '<option value="' + esc(n) + '">').join('');
-}).catch(() => {});
+// ---------- Start ----------
+if (inAdmin) { loadPubs().then(loadHome); }
 </script>
 </body>
 </html>
