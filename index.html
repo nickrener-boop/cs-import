@@ -150,6 +150,30 @@
   .busy { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:var(--brand); color:#fff; padding:10px 16px; border-radius:12px; z-index:15; display:flex; gap:10px; align-items:center; box-shadow:0 8px 24px rgba(0,0,0,.2); }
   .busy .spinner { border-color: rgba(255,255,255,.35); border-top-color:#fff; }
   @media (max-width: 720px) { .hide-sm { display:none; } }
+  .oboard { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; align-items:start; }
+  @media (max-width: 900px) { .oboard { grid-template-columns:1fr 1fr; } }
+  @media (max-width: 560px) { .oboard { grid-template-columns:1fr; } }
+  .ocol { background:#e9ebef; border-radius:var(--r); padding:8px; min-height:120px; }
+  .ocolh { display:flex; align-items:center; gap:7px; font-weight:700; padding:4px 6px 8px; }
+  .ocolh .badge { margin-left:auto; }
+  .ocolh .dot { width:9px; height:9px; border-radius:50%; display:inline-block; }
+  .ocard { background:#fff; border-radius:11px; padding:10px 12px; margin-bottom:8px; cursor:pointer; border:1px solid var(--line); }
+  .ocard:hover { border-color:#b8bec7; } .ocard.sel { box-shadow: inset 0 0 0 2px var(--blue); }
+  .ohead { display:flex; align-items:center; gap:7px; } .ohead .sub2 { margin-left:auto; }
+  body.wall .top, body.wall nav.tabs, body.wall #tab-orders .hint { display:none; }
+  body.wall .wrap { max-width:none; } body.wall .ocard { font-size:16px; } body.wall .ocard b { font-size:18px; }
+  #printArea { display:none; }
+  @media print {
+    body > *:not(#printArea) { display:none !important; }
+    #printArea { display:block; font:12px/1.4 Arial, sans-serif; color:#000; }
+    #printArea h1 { font-size:20px; margin:0 0 4px; }
+    #printArea table { width:100%; border-collapse:collapse; margin-top:12px; }
+    #printArea th, #printArea td { border-bottom:1px solid #999; padding:6px 4px; text-align:left; vertical-align:top; }
+    #printArea .slip { page-break-after:always; } #printArea .slip:last-child { page-break-after:auto; }
+    #printArea .slh { display:flex; justify-content:space-between; border-bottom:2px solid #000; padding-bottom:8px; }
+    #printArea .sla { margin-top:14px; font-size:14px; } #printArea .thx { margin-top:24px; }
+  }
+
 
   input[type=number], input[type=url] { padding:9px 11px; border:1px solid #c9ced6; border-radius:10px; font:inherit; background:#fff; color:var(--ink); }
   textarea { padding:9px 11px; border:1px solid #c9ced6; border-radius:10px; font:inherit; width:100%; min-height:70px; resize:vertical; }
@@ -184,6 +208,7 @@
   <symbol id="i-help" viewBox="0 0 20 20"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16m.1 12.8a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2m1.6-5.2c-.8.5-1 .8-1 1.5H9c0-1.3.5-1.9 1.4-2.5.7-.4.9-.7.9-1.2 0-.6-.5-1-1.2-1-.8 0-1.3.5-1.3 1.2H7.1C7.1 6 8.4 5 10.1 5S13 6 13 7.4c0 1-.5 1.6-1.3 2.2"/></symbol>
   <symbol id="i-check" viewBox="0 0 20 20"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16m-1.2 11.6-3.4-3.4 1.4-1.4 2 2 4.6-4.6 1.4 1.4z"/></symbol>
   <symbol id="i-tag" viewBox="0 0 20 20"><path fill="currentColor" d="M2 3.5A1.5 1.5 0 0 1 3.5 2h6l8.5 8.5-7.5 7.5L2 9.5zM6 7.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 20 20"><path fill="currentColor" d="M1.5 4h10v3h3.3L18.5 10.5V15H17a2 2 0 0 1-4 0H8a2 2 0 0 1-4 0H1.5zm12 4.5V11h3.3l-2.2-2.5zM6 14a1 1 0 1 0 0 2 1 1 0 0 0 0-2m9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2"/></symbol>
   <symbol id="i-ext" viewBox="0 0 20 20"><path fill="currentColor" d="M11 3h6v6h-2V6.4l-6.3 6.3-1.4-1.4L13.6 5H11zM4 5h5v2H5v8h8v-4h2v6H4z"/></symbol>
 </svg>
 
@@ -191,7 +216,7 @@
   <div class="top">
     <div class="brand">
       <div class="logo">C<span>&amp;</span>S</div>
-      <div><h1>Productbeheer</h1><p>Collecties en producten van C&amp;S Safety &amp; Workwear · v4.1</p></div>
+      <div><h1>Productbeheer</h1><p>Collecties en producten van C&amp;S Safety &amp; Workwear · v4.2</p></div>
     </div>
     <button class="btn sec small" id="btnRefreshAll">↻ Vernieuwen</button>
   </div>
@@ -200,6 +225,7 @@
 
   <nav class="tabs" id="nav">
     <button data-tab="home" class="on"><svg class="ico"><use href="#i-home"/></svg>Overzicht</button>
+    <button data-tab="orders"><svg class="ico"><use href="#i-truck"/></svg>Orders <span class="badge nodot b-warn" id="k-orders" style="padding:0 7px">–</span></button>
     <button data-tab="products"><svg class="ico"><use href="#i-box"/></svg>Producten</button>
     <button data-tab="quality"><svg class="ico"><use href="#i-check"/></svg>Kwaliteit</button>
     <button data-tab="actions"><svg class="ico"><use href="#i-tag"/></svg>Acties</button>
@@ -218,6 +244,7 @@
     </div>
 
     <div class="quick">
+      <button class="qa" data-go="orders"><span class="qi" style="background:#f1e8ff;color:#7c3aed"><svg class="ico" style="width:22px;height:22px"><use href="#i-truck"/></svg></span><span><b>Orders verwerken</b><small>Picken, inpakken, verzenden of klaarzetten</small></span></button>
       <button class="qa" data-go="import"><span class="qi" style="background:var(--greenbg);color:var(--green)"><svg class="ico" style="width:22px;height:22px"><use href="#i-up"/></svg></span><span><b>Nieuwe collectie importeren</b><small>CSV of Excel van een leverancier</small></span></button>
       <button class="qa" data-go="products"><span class="qi" style="background:var(--bluebg);color:var(--blue)"><svg class="ico" style="width:22px;height:22px"><use href="#i-box"/></svg></span><span><b>Producten zoeken en beheren</b><small>Online of offline zetten</small></span></button>
       <button class="qa" data-go="quality"><span class="qi" style="background:var(--redbg);color:var(--red)"><svg class="ico" style="width:22px;height:22px"><use href="#i-check"/></svg></span><span><b>Kwaliteit nakijken</b><small>Wat ontbreekt er nog: foto's, EAN, SEO…</small></span></button>
@@ -241,6 +268,26 @@
       <p class="lead">Waar komt een product of collectie te staan als je op <b>online</b> klikt?</p>
       <div class="chips" id="pubList"><span class="spinner"></span></div>
     </div>
+  </section>
+
+  <!-- ===================== ORDERS ===================== -->
+  <section id="tab-orders" class="hidden">
+    <div class="toolbar" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <div class="actions" style="flex-wrap:wrap"><input type="search" id="oSearch" placeholder="Zoek order, klant of artikelnummer" style="min-width:260px">
+        <button class="btn small sec" id="oRefresh">Vernieuwen</button><span class="sub2" id="oUpdated"></span></div>
+      <div class="actions" style="flex-wrap:wrap"><button class="btn small sec" id="oPickList">Picklijst</button><button class="btn small sec" id="oSlips">Pakbonnen</button><button class="btn small" id="oScreen">Magazijnscherm</button></div>
+    </div>
+    <p class="hint" style="margin:0 0 10px">Klik op een order om te picken en te verzenden. Vink orders aan om voor alleen die orders een picklijst of pakbonnen te printen. Het bord ververst elke 30 seconden.</p>
+    <div class="oboard" id="oBoard"><div class="card"><span class="spinner"></span> Orders laden…</div></div>
+  </section>
+
+  <!-- ===================== ORDERDETAIL ===================== -->
+  <section id="tab-order" class="hidden">
+    <div class="toolbar" style="justify-content:space-between">
+      <button class="btn sec small" id="odBack">← Terug naar orders</button>
+      <div class="actions" id="odActions"></div>
+    </div>
+    <div id="odBody"></div>
   </section>
 
   <!-- ===================== PRODUCTEN ===================== -->
@@ -271,6 +318,7 @@
         <button class="btn small sec" id="bulkTags">Labels…</button>
         <button class="btn small sec" id="bulkAlt">Alt-teksten</button>
         <button class="btn small sec" id="bulkSeo">SEO invullen</button>
+        <button class="btn small sec" id="bulkGA">Gender/leeftijd</button>
         <button class="btn small sec" id="bulkArch">Archiveren</button>
         <button class="btn small danger" id="bulkDel">Verwijderen</button>
         <button class="btn small ghost" style="color:#fff" id="bulkClear">Selectie wissen</button>
@@ -512,13 +560,15 @@ async function pool(items, n, fn) {
 const loaded = {};
 let filtersReady = null;
 function go(tab) {
-  document.querySelectorAll('#nav button').forEach((x) => x.classList.toggle('on', x.dataset.tab === (tab === 'product' ? 'products' : tab)));
+  document.querySelectorAll('#nav button').forEach((x) => x.classList.toggle('on', x.dataset.tab === (tab === 'product' ? 'products' : tab === 'order' ? 'orders' : tab)));
   if (tab !== 'product') setDirty(false);
-  ['home', 'products', 'quality', 'actions', 'collections', 'import', 'help', 'product'].forEach((t) => $('tab-' + t).classList.toggle('hidden', t !== tab));
+  ['home', 'orders', 'order', 'products', 'quality', 'actions', 'collections', 'import', 'help', 'product'].forEach((t) => $('tab-' + t).classList.toggle('hidden', t !== tab));
   window.scrollTo(0, 0);
   if (!inAdmin) return;
   if (tab === 'products' && !loaded.products) { loaded.products = true; filtersReady = loadFilters(); filtersReady.then(loadProducts); }
   if (tab === 'actions') loadActionsTab();
+  if (tab === 'orders') { if (!loaded.orders) { loaded.orders = true; startOrderTimer(); } loadOrders(); }
+  if (tab !== 'orders' && tab !== 'order') document.body.classList.remove('wall');
   if (tab === 'quality' && !loaded.quality) { loaded.quality = true; loadQualityFilters(); }
   if (tab === 'collections' && !loaded.collections) { loaded.collections = true; loadCollections(); }
 }
@@ -696,7 +746,7 @@ async function loadHome() {
 
 // ---------- Kwaliteit (score per product) ----------
 const SCOREF = `mediaCount { count } description(truncateAt: 120) seo { title description } productType vendor
-  options { name values } variants(first: 1) { nodes { barcode price } } mat: metafield(namespace: "cs_pim", key: "materiaal") { value }
+  options { name values } variants(first: 1) { nodes { barcode price } } mat: metafield(namespace: "cs_pim", key: "materiaal") { value } gen: metafield(namespace: "cs_pim", key: "doelgroep") { value } age: metafield(namespace: "cs_pim", key: "leeftijd") { value } tags productType
   featuredMedia { alt preview { image { url(transform:{maxWidth:96, maxHeight:96}) } } }`;
 const CHECKS = [
   { k: 'foto', w: 20, l: 'Foto', fix: "Voeg foto's toe" },
@@ -706,7 +756,8 @@ const CHECKS = [
   { k: 'categorie', w: 10, l: 'Categorie', fix: 'Kies een categorie' },
   { k: 'seo', w: 10, l: 'SEO-titel en -omschrijving', fix: 'Vul SEO in' },
   { k: 'alt', w: 5, l: 'Alt-tekst op hoofdfoto', fix: 'Vul alt-teksten in' },
-  { k: 'materiaal', w: 10, l: 'Materiaal (kenmerk)', fix: 'Vul kenmerken in' },
+  { k: 'materiaal', w: 5, l: 'Materiaal (kenmerk)', fix: 'Vul kenmerken in' },
+  { k: 'gender', w: 5, l: 'Gender en leeftijd', fix: 'Vul gender en leeftijd in' },
   { k: 'merk', w: 5, l: 'Merk', fix: 'Vul het merk in' },
   { k: 'prijs', w: 5, l: 'Prijs hoger dan 0', fix: 'Vul een prijs in' },
 ];
@@ -725,6 +776,7 @@ function checkProduct(p) {
     seo: !!(seo.title && seo.description),
     alt: !!(p.featuredMedia && String(p.featuredMedia.alt || '').trim()),
     materiaal: !!(p.mat && String(p.mat.value || '').trim()),
+    gender: !!(p.gen && p.gen.value && p.age && p.age.value),
     merk: !!String(p.vendor || '').trim(),
     prijs: +v0.price > 0,
   };
@@ -789,7 +841,7 @@ function renderQuality() {
   $('qIssues').querySelectorAll('[data-qi]').forEach((b) => b.addEventListener('click', () => showQualityList(b.dataset.qi)));
   if (Q.list) showQualityList(Q.list);
 }
-const AUTOFIX = { alt: 'Alt-teksten automatisch invullen', seo: 'SEO automatisch invullen' };
+const AUTOFIX = { alt: 'Alt-teksten automatisch invullen', seo: 'SEO automatisch invullen', gender: 'Gender en leeftijd automatisch invullen' };
 function showQualityList(k) {
   Q.list = k;
   const c = CHECKS.find((x) => x.k === k);
@@ -797,7 +849,7 @@ function showQualityList(k) {
   $('qListCard').classList.remove('hidden');
   $('qListTitle').textContent = k === '_low' ? 'Laagste scores' : c.l + ' ontbreekt (' + list.length + ')';
   $('qListActions').innerHTML = AUTOFIX[k] && list.length ? '<button class="btn small green" id="qFix">' + AUTOFIX[k] + ' (' + list.length + ')</button>' : '';
-  if ($('qFix')) $('qFix').addEventListener('click', () => (k === 'alt' ? bulkAltFix : bulkSeoFix)(list.map((x) => x.id)));
+  if ($('qFix')) $('qFix').addEventListener('click', () => ({ alt: bulkAltFix, seo: bulkSeoFix, gender: bulkGenderFix })[k](list.map((x) => x.id)));
   const shown = list.slice(0, 300);
   $('qRows').innerHTML = shown.map((x) => '<tr><td>' + (x.img ? '<img class="thumb" loading="lazy" src="' + esc(x.img) + '">' : '<div class="thumb"></div>') + '</td>' +
     '<td><a href="#" class="ttl plink" data-open="' + esc(x.id) + '">' + esc(x.title) + '</a><div class="sub2">' + esc(x.vendor || '') + '</div></td>' +
@@ -862,6 +914,42 @@ async function bulkSeoFix(ids) {
   afterFix();
 }
 
+// ---------- Gender en leeftijd: automatisch herkennen uit naam, categorie en labels ----------
+function guessGA(p) {
+  const t = ' ' + [p.title, p.productType, (p.tags || []).join(' ')].join(' ').toLowerCase().replace(/[^a-z\u00e0-\u00ff0-9]+/g, ' ') + ' ';
+  let g = '', a = '';
+  if (/ (unisex) /.test(t)) g = 'Unisex';
+  else if (/ (women|womens|woman|ladies|lady|dames|dame|damen|female|femme|girls|girl|meisjes) /.test(t)) g = 'Dames';
+  else if (/ (men|mens|man|heren|heer|herren|male|homme|boys|boy|jongens) /.test(t)) g = 'Heren';
+  else if (/\sw\s*$/i.test(p.title || '')) g = 'Dames';
+  else if (/\sm\s*$/i.test(p.title || '')) g = 'Heren';
+  if (/ (baby|babies|infant|toddler|peuter) /.test(t)) a = 'Baby';
+  else if (/ (junior|jr|kids|kid|kinder|kinderen|kind|children|child|youth|enfant|boys|girls|jongens|meisjes) /.test(t)) a = 'Kinderen';
+  else if (/ (teen|teens|tiener|tieners) /.test(t)) a = 'Tieners';
+  else a = 'Volwassenen';
+  if (!g && a !== 'Volwassenen') g = 'Unisex';
+  return { g, a };
+}
+async function bulkGenderFix(ids) {
+  if (!await confirmBox('Gender en leeftijd invullen?', 'Bij ' + ids.length + ' producten worden gender (Heren, Dames, Unisex) en leeftijd (Volwassenen, Kinderen\u2026) afgeleid uit de productnaam, categorie en labels, bv. "Jacket Women" wordt Dames, "Junior" wordt Kinderen. Alleen lege velden worden ingevuld; wat al ingevuld is, blijft staan.', 'Invullen')) return;
+  let n = 0, f = 0, unknown = 0, errs = 0;
+  try { await ensureDefs(); } catch (e) { console.warn(e); }
+  busy('Gender en leeftijd\u2026 0 / ' + ids.length);
+  await pool(ids, 3, async (id) => {
+    try {
+      const p = (await gql('query($id: ID!){ product(id: $id){ id title productType tags gen: metafield(namespace: "cs_pim", key: "doelgroep"){ value } age: metafield(namespace: "cs_pim", key: "leeftijd"){ value } } }', { id })).product;
+      const gs = guessGA(p), m = [];
+      if (!(p.gen && p.gen.value)) { if (gs.g) m.push({ ownerId: id, namespace: 'cs_pim', key: 'doelgroep', type: 'single_line_text_field', value: gs.g }); else unknown++; }
+      if (!(p.age && p.age.value)) m.push({ ownerId: id, namespace: 'cs_pim', key: 'leeftijd', type: 'single_line_text_field', value: gs.a });
+      if (m.length) { const r = await gql('mutation($m: [MetafieldsSetInput!]!){ metafieldsSet(metafields: $m){ userErrors { message } } }', { m }); if (r.metafieldsSet.userErrors.length) errs++; else f++; }
+    } catch (e) { errs++; }
+    n++; busy('Gender en leeftijd\u2026 ' + n + ' / ' + ids.length);
+  });
+  busy(null);
+  toast('Ingevuld bij ' + f + ' producten' + (unknown ? '; bij ' + unknown + ' kon het gender niet herkend worden (vul die zelf in)' : '') + (errs ? ', ' + errs + ' fouten' : ''), !!errs);
+  afterFix();
+}
+
 // ---------- Kenmerken (metafields, namespace "cs_pim") ----------
 const NORMS = ['EN ISO 20471 klasse 1', 'EN ISO 20471 klasse 2', 'EN ISO 20471 klasse 3', 'EN 343', 'EN 342', 'EN 14058', 'EN ISO 11612', 'EN ISO 11611', 'EN ISO 14116', 'EN 1149-5', 'EN 13034', 'IEC 61482-2', 'EN 17353', 'EN ISO 20345 S1P', 'EN ISO 20345 S3', 'EN ISO 20345 S3S', 'EN ISO 20345 S7', 'EN 388', 'OEKO-TEX'];
 const ATTRS = [
@@ -869,7 +957,8 @@ const ATTRS = [
   { key: 'gewicht', name: 'Gewicht (g/m²)', type: 'number_integer', ph: 'bv. 280' },
   { key: 'normen', name: 'Normen', type: 'list.single_line_text_field', list: NORMS },
   { key: 'pasvorm', name: 'Pasvorm', type: 'single_line_text_field', choices: ['Regular fit', 'Slim fit', 'Comfort fit', 'Loose fit'] },
-  { key: 'doelgroep', name: 'Voor', type: 'single_line_text_field', choices: ['Heren', 'Dames', 'Unisex', 'Kinderen'] },
+  { key: 'doelgroep', name: 'Gender', type: 'single_line_text_field', choices: ['Heren', 'Dames', 'Unisex'] },
+  { key: 'leeftijd', name: 'Leeftijd', type: 'single_line_text_field', choices: ['Volwassenen', 'Tieners', 'Kinderen', 'Baby'] },
   { key: 'wasvoorschrift', name: 'Wasvoorschrift', type: 'multi_line_text_field', ph: 'bv. wassen op 60 °C, niet in de droogkast' },
   { key: 'leverancierscode', name: 'Artikelcode leverancier', type: 'single_line_text_field', ph: 'bv. 451009' },
   { key: 'bedrukbaar', name: 'Bedrukbaar met logo', type: 'boolean' },
@@ -907,6 +996,7 @@ function renderAttrs() {
         [...new Set(a.choices.concat(v ? [v] : []))].map((c) => '<option' + (c === v ? ' selected' : '') + '>' + esc(c) + '</option>').join('') + '</select></div>';
       return '<div><label class="f" for="at-' + a.key + '">' + esc(a.name) + '</label><input type="' + (a.type === 'number_integer' ? 'number' : 'text') + '" class="atin" id="at-' + a.key + '" value="' + esc(v) + '" placeholder="' + esc(a.ph || '') + '"></div>';
     }).join('') +
+    '<div class="full"><button class="btn small sec" id="gaAuto">Gender en leeftijd automatisch</button> <span class="hint">op basis van naam, categorie en labels</span></div>' +
     '<div class="full"><label class="f">Maattabel</label><div id="pdSize"></div></div>' +
     '</div></div>';
 }
@@ -1335,6 +1425,237 @@ async function stopAction(name) {
 $('aPreview').addEventListener('click', previewAction);
 $('aStart').addEventListener('click', startAction);
 
+// ---------- Orders: dashboard voor magazijn en winkel ----------
+const ORDF = `id name createdAt tags note displayFinancialStatus displayFulfillmentStatus cancelledAt
+  totalPriceSet { shopMoney { amount } } customer { displayName } email phone
+  shippingAddress { name company address1 address2 zip city countryCodeV2 phone } shippingLine { title }
+  lineItems(first: 100) { nodes { id name title variantTitle sku quantity unfulfilledQuantity image { url(transform:{maxWidth:120}) } variant { barcode } } }
+  fulfillmentOrders(first: 10) { nodes { id status deliveryMethod { methodType } } }
+  fulfillments(first: 5) { createdAt trackingInfo { company number url } }`;
+const O = { list: [], view: 'open', timer: null, cur: null, picked: {}, sel: new Set() };
+const ST = { pick: 'cs-picken', pack: 'cs-ingepakt' };
+const CARRIERS = [
+  { n: 'bpost', u: 'https://track.bpost.cloud/btr/web/#/search?itemCode={n}&lang=nl' },
+  { n: 'DPD', u: 'https://www.dpdgroup.com/be/mydpd/my-parcels/incoming?parcelNumber={n}' },
+  { n: 'PostNL', u: 'https://jouw.postnl.be/track-and-trace/{n}' },
+  { n: 'DHL Express', u: 'https://www.dhl.com/be-nl/home/tracking.html?tracking-id={n}' },
+  { n: 'DHL eCommerce', u: 'https://www.dhl.com/be-nl/home/tracking.html?tracking-id={n}' },
+  { n: 'GLS', u: 'https://gls-group.com/BE/nl/pakket-volgen?match={n}' },
+  { n: 'UPS', u: 'https://www.ups.com/track?tracknum={n}' },
+  { n: 'Andere', u: '' },
+];
+const isPickup = (o) => o.fulfillmentOrders.nodes.some((f) => f.deliveryMethod && /PICK_UP|PICKUP/.test(f.deliveryMethod.methodType) && f.deliveryMethod.methodType !== 'PICKUP_POINT');
+const openFOs = (o) => o.fulfillmentOrders.nodes.filter((f) => ['OPEN', 'IN_PROGRESS'].includes(f.status));
+function orderStage(o) {
+  if (o.cancelledAt) return 'done';
+  if (!openFOs(o).length) return 'done';
+  if (o.tags.includes(ST.pack)) return 'pack';
+  if (o.tags.includes(ST.pick)) return 'pick';
+  return 'new';
+}
+const ago = (d) => { const m = Math.round((Date.now() - new Date(d)) / 60000); return m < 60 ? m + ' min' : m < 1440 ? Math.round(m / 60) + ' u' : Math.round(m / 1440) + ' d'; };
+const payBadge = (o) => /PAID/.test(o.displayFinancialStatus) && !/PARTIALLY|PENDING/.test(o.displayFinancialStatus) ? '<span class="badge b-ok">Betaald</span>' : /PENDING|AUTHORIZED/.test(o.displayFinancialStatus) ? '<span class="badge b-warn">Nog niet betaald</span>' : '<span class="badge b-grey">' + esc(String(o.displayFinancialStatus || '').toLowerCase().replace(/_/g, ' ')) + '</span>';
+const shipBadge = (o) => isPickup(o) ? '<span class="badge nodot b-blue">Afhalen Rekem</span>' : '<span class="badge nodot b-grey">Verzenden</span>';
+async function loadOrders() {
+  const since = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
+  const q = 'status:open AND (fulfillment_status:unfulfilled OR fulfillment_status:partial OR fulfillment_status:scheduled OR fulfillment_status:on_hold)';
+  try {
+    const [a, b] = await Promise.all([
+      gql('query($q:String){ orders(first: 100, query: $q, sortKey: CREATED_AT, reverse: true){ nodes { ' + ORDF + ' } } }', { q }),
+      gql('query($q:String){ orders(first: 30, query: $q, sortKey: UPDATED_AT, reverse: true){ nodes { ' + ORDF + ' } } }', { q: 'fulfillment_status:shipped AND updated_at:>=' + since }),
+    ]);
+    const seen = new Set(O.list.map((o) => o.id));
+    const fresh = a.orders.nodes.filter((o) => !seen.has(o.id));
+    O.list = a.orders.nodes.concat(b.orders.nodes.filter((o) => !a.orders.nodes.some((x) => x.id === o.id)));
+    if (O.loadedOnce && fresh.length) toast(fresh.length === 1 ? 'Nieuwe order ' + fresh[0].name : fresh.length + ' nieuwe orders');
+    O.loadedOnce = true;
+    renderOrders();
+    $('oUpdated').textContent = 'Bijgewerkt om ' + new Date().toLocaleTimeString('nl-BE', { hour: '2-digit', minute: '2-digit' });
+  } catch (e) {
+    $('oBoard').innerHTML = '<div class="card empty">' + esc(/protected|customer data|Access denied|Geen toegang/i.test(e.message) ? 'Orders lezen lukt nog niet: ' + e.message + ' Kijk na of de app-update (Bijwerken) en de aanvraag voor klantgegevens in orde zijn.' : e.message) + '</div>';
+  }
+}
+function orderCard(o) {
+  const items = o.lineItems.nodes.reduce((s, l) => s + (l.unfulfilledQuantity || l.quantity), 0);
+  const addr = o.shippingAddress;
+  return '<div class="ocard' + (O.sel.has(o.id) ? ' sel' : '') + '" data-oid="' + esc(o.id) + '">' +
+    '<div class="ohead"><label onclick="event.stopPropagation()"><input type="checkbox" class="osel" value="' + esc(o.id) + '"' + (O.sel.has(o.id) ? ' checked' : '') + '></label><b>' + esc(o.name) + '</b><span class="sub2">' + ago(o.createdAt) + '</span></div>' +
+    '<div class="ttl">' + esc((o.customer && o.customer.displayName) || (addr && addr.name) || 'Klant') + '</div>' +
+    '<div class="sub2">' + esc(addr ? [addr.zip, addr.city].filter(Boolean).join(' ') : '') + ' · ' + items + ' stuks · ' + eur(o.totalPriceSet.shopMoney.amount) + '</div>' +
+    '<div class="tagrow" style="margin-top:6px">' + shipBadge(o) + payBadge(o) + (o.note ? '<span class="badge nodot b-warn" title="' + esc(o.note) + '">Opmerking</span>' : '') + '</div>' +
+    (orderStage(o) === 'done' && o.fulfillments[0] && o.fulfillments[0].trackingInfo[0] ? '<div class="sub2" style="margin-top:4px">' + esc(o.fulfillments[0].trackingInfo[0].company || '') + ' ' + esc(o.fulfillments[0].trackingInfo[0].number || '') + '</div>' : '') +
+    '</div>';
+}
+function renderOrders() {
+  const s = $('oSearch').value.trim().toLowerCase();
+  const list = O.list.filter((o) => !s || (o.name + ' ' + ((o.customer && o.customer.displayName) || '') + ' ' + o.lineItems.nodes.map((l) => l.sku + ' ' + l.name).join(' ')).toLowerCase().includes(s));
+  const cols = [['new', 'Nieuw', 'var(--blue)'], ['pick', 'Picken', 'var(--accent)'], ['pack', 'Ingepakt', '#7c3aed'], ['done', 'Verzonden / afgehaald (14 d)', 'var(--green)']];
+  const open = O.list.filter((o) => orderStage(o) !== 'done').length;
+  $('k-orders').textContent = open;
+  $('oBoard').innerHTML = cols.map(([k, label, color]) => {
+    const os = list.filter((o) => orderStage(o) === k);
+    return '<div class="ocol"><div class="ocolh"><span class="dot" style="background:' + color + '"></span>' + label + '<span class="badge nodot b-grey">' + os.length + '</span></div>' +
+      (os.map(orderCard).join('') || '<div class="empty" style="padding:18px 6px">Leeg</div>') + '</div>';
+  }).join('');
+  $('oBoard').querySelectorAll('.ocard').forEach((c) => c.addEventListener('click', () => openOrder(c.dataset.oid)));
+  $('oBoard').querySelectorAll('.osel').forEach((c) => c.addEventListener('change', () => { c.checked ? O.sel.add(c.value) : O.sel.delete(c.value); $('oPickList').textContent = 'Picklijst' + (O.sel.size ? ' (' + O.sel.size + ')' : ''); }));
+}
+function startOrderTimer() { clearInterval(O.timer); O.timer = setInterval(() => { if (!$('tab-orders').classList.contains('hidden') && !document.hidden) loadOrders(); }, 30000); }
+async function setOrderStage(o, stage) {
+  const add = stage === 'pick' ? [ST.pick] : stage === 'pack' ? [ST.pack] : [];
+  const remove = [ST.pick, ST.pack].filter((t) => !add.includes(t) && o.tags.includes(t));
+  busy('Bezig…');
+  try {
+    if (remove.length) await gql('mutation($id: ID!, $t: [String!]!){ tagsRemove(id: $id, tags: $t){ userErrors { message } } }', { id: o.id, t: remove });
+    if (add.length) await gql('mutation($id: ID!, $t: [String!]!){ tagsAdd(id: $id, tags: $t){ userErrors { message } } }', { id: o.id, t: add });
+    o.tags = o.tags.filter((t) => !remove.includes(t)).concat(add);
+  } catch (e) { toast(e.message, true); }
+  busy(null);
+}
+
+// ----- Orderdetail -----
+function openOrder(id) {
+  const o = O.list.find((x) => x.id === id); if (!o) return;
+  O.cur = o; O.picked[id] = O.picked[id] || {};
+  go('order'); renderOrder();
+}
+function pickedCount(o) { const p = O.picked[o.id] || {}; return o.lineItems.nodes.reduce((s, l) => s + Math.min(p[l.id] || 0, l.unfulfilledQuantity || l.quantity), 0); }
+function renderOrder() {
+  const o = O.cur, st = orderStage(o), p = O.picked[o.id] || {}, a = o.shippingAddress;
+  const need = o.lineItems.nodes.reduce((s, l) => s + (l.unfulfilledQuantity || 0), 0), got = pickedCount(o);
+  const pickup = isPickup(o);
+  $('odBody').innerHTML =
+    '<div class="card"><div class="head"><div><h2 style="font-size:20px">' + esc(o.name) + ' <span class="sub2" style="font-size:13px;font-weight:500">' + new Date(o.createdAt).toLocaleString('nl-BE', { dateStyle: 'medium', timeStyle: 'short' }) + '</span></h2>' +
+      '<div class="tagrow">' + shipBadge(o) + payBadge(o) + '<span class="badge nodot b-grey">' + esc({ new: 'Nieuw', pick: 'Picken', pack: 'Ingepakt', done: 'Afgewerkt' }[st]) + '</span></div></div>' +
+      '<div class="actions"><a class="btn small ghost" target="_top" href="' + adminLink('orders/' + gidNum(o.id)) + '">Shopify <svg class="ico"><use href="#i-ext"/></svg></a></div></div>' +
+      '<div class="pd-fields" style="margin-top:10px"><div><b>Klant</b><div>' + esc((o.customer && o.customer.displayName) || '') + '</div><div class="sub2">' + esc(o.email || '') + ' ' + esc(o.phone || (a && a.phone) || '') + '</div></div>' +
+      '<div><b>' + (pickup ? 'Afhalen' : 'Leveradres') + '</b><div>' + (a ? esc([a.name, a.company, a.address1, a.address2, [a.zip, a.city].join(' '), a.countryCodeV2].filter(Boolean).join(', ')) : '–') + '</div><div class="sub2">' + esc(o.shippingLine ? o.shippingLine.title : '') + '</div></div>' +
+      (o.note ? '<div class="full notice warn" style="margin:8px 0 0"><b>Opmerking klant:</b> ' + esc(o.note) + '</div>' : '') + '</div></div>' +
+    (st !== 'done' ? '<div class="card"><div class="head"><div><h2>Picken</h2><p class="lead">Scan de barcode (EAN) of typ het artikelnummer. Elk gescand stuk wordt afgevinkt; een verkeerd artikel geeft een waarschuwing.</p></div>' +
+      '<div><span class="score ' + (got >= need ? 's-hi' : got ? 's-mid' : 's-lo') + '" style="font-size:15px">' + got + ' / ' + need + '</span></div></div>' +
+      '<input type="search" id="oScan" class="w-full" placeholder="Scan of typ EAN / artikelnummer en druk Enter" autocomplete="off" style="max-width:520px;font-size:16px"></div>' : '') +
+    '<div class="card"><h2>Artikelen</h2><div class="tbl"><table><thead><tr><th style="width:60px"></th><th>Artikel</th><th>Artikelnummer</th><th class="hide-sm">EAN</th><th class="r">Aantal</th>' + (st !== 'done' ? '<th class="r">Gepickt</th>' : '') + '</tr></thead><tbody>' +
+      o.lineItems.nodes.map((l) => { const q = l.unfulfilledQuantity, n = Math.min(p[l.id] || 0, q);
+        return '<tr' + (st !== 'done' && q && n >= q ? ' style="background:var(--greenbg)"' : '') + '><td>' + (l.image ? '<img class="thumb" src="' + esc(l.image.url) + '">' : '<div class="thumb"></div>') + '</td>' +
+          '<td><div class="ttl">' + esc(l.title) + '</div><div class="sub2">' + esc(l.variantTitle || '') + '</div></td><td>' + esc(l.sku || '–') + '</td><td class="hide-sm sub2">' + esc((l.variant && l.variant.barcode) || '–') + '</td>' +
+          '<td class="r"><b>' + l.quantity + '</b>' + (q !== l.quantity ? '<div class="sub2">nog ' + q + '</div>' : '') + '</td>' +
+          (st !== 'done' ? '<td class="r"><div class="actions"><button class="btn small ghost" data-pm="' + esc(l.id) + '">−</button><b>' + n + '</b><button class="btn small ghost" data-pp="' + esc(l.id) + '">+</button></div></td>' : '') + '</tr>'; }).join('') +
+    '</tbody></table></div></div>' +
+    (st === 'done' ? '<div class="card"><h2>Verzending</h2>' + (o.fulfillments.map((f) => '<div>' + new Date(f.createdAt).toLocaleDateString('nl-BE') + ': ' + f.trackingInfo.map((t) => esc(t.company || '') + ' ' + (t.url ? '<a target="_blank" href="' + esc(t.url) + '">' + esc(t.number || 'volg') + '</a>' : esc(t.number || ''))).join(', ') + '</div>').join('') || '<span class="hint">Geen trackinggegevens.</span>') + '</div>' :
+    '<div class="card"><h2>' + (pickup ? 'Klaarzetten voor afhaling' : 'Verzenden') + '</h2>' +
+      (pickup ? '<p class="lead">Zet de order klaar in de winkel en klik hieronder. De klant krijgt van Shopify een mail dat de bestelling klaarligt in Rekem.</p><button class="btn green" id="oReady">Klaar voor afhaling → klant verwittigen</button>' :
+      '<p class="lead">Maak het label in <b>MyParcel</b> of <b>Sendcloud</b> (knop Shopify ↗ opent de order, daar staan hun knoppen): die apps zetten de track &amp; trace zelf in Shopify. Heb je het label ergens anders gemaakt, vul dan hieronder het trackingnummer in.</p>' +
+      '<div class="pd-fields" style="max-width:720px"><div><label class="f" for="oCarrier">Vervoerder</label><select id="oCarrier">' + CARRIERS.map((c) => '<option>' + esc(c.n) + '</option>').join('') + '</select></div>' +
+      '<div><label class="f" for="oTrack">Trackingnummer</label><input type="text" id="oTrack" placeholder="bv. 323212345678901234"></div>' +
+      '<div class="full"><label class="f" for="oUrl">Tracking-link (wordt automatisch ingevuld)</label><input type="text" id="oUrl" placeholder="https://…"></div>' +
+      '<div class="full"><label class="chip" style="display:inline-flex"><input type="checkbox" id="oNotify" checked> Klant mailen met track &amp; trace</label></div></div>' +
+      '<div class="toolbar" style="margin-top:12px"><button class="btn green" id="oShip">Verzonden → track &amp; trace naar klant</button></div>') + '</div>') +
+    '';
+  $('odActions').innerHTML = (st !== 'done' ? (st === 'new' ? '<button class="btn small" id="oToPick">Start picken</button>' : '') + (st !== 'pack' ? '<button class="btn small sec" id="oToPack">Ingepakt</button>' : '<button class="btn small sec" id="oToPick">Terug naar picken</button>') : '') +
+    '<button class="btn small sec" id="oPrint">Pakbon printen</button>';
+  // events
+  const bump = (lid, d) => { const pp = O.picked[o.id]; const l = o.lineItems.nodes.find((x) => x.id === lid); pp[lid] = Math.max(0, Math.min((pp[lid] || 0) + d, l.unfulfilledQuantity)); renderOrder(); };
+  $('odBody').querySelectorAll('[data-pp]').forEach((b) => b.addEventListener('click', () => bump(b.dataset.pp, 1)));
+  $('odBody').querySelectorAll('[data-pm]').forEach((b) => b.addEventListener('click', () => bump(b.dataset.pm, -1)));
+  if ($('oScan')) {
+    $('oScan').focus();
+    $('oScan').addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return; e.preventDefault();
+      const code = $('oScan').value.trim().toLowerCase(); if (!code) return;
+      const pp = O.picked[o.id];
+      const l = o.lineItems.nodes.find((x) => ((x.variant && x.variant.barcode) || '').toLowerCase() === code || (x.sku || '').toLowerCase() === code);
+      if (!l) { toast('Dit artikel (' + code + ') hoort niet bij ' + o.name + '!', true); $('oScan').value = ''; return; }
+      if ((pp[l.id] || 0) >= l.unfulfilledQuantity) { toast(l.title + ' ' + (l.variantTitle || '') + ' is al volledig gepickt.', true); $('oScan').value = ''; return; }
+      pp[l.id] = (pp[l.id] || 0) + 1;
+      if (orderStage(o) === 'new') setOrderStage(o, 'pick');
+      renderOrder(); toast('✓ ' + l.title + ' ' + (l.variantTitle || ''));
+      if (pickedCount(o) >= o.lineItems.nodes.reduce((s, x) => s + x.unfulfilledQuantity, 0)) toast('Alles gepickt voor ' + o.name + '. Inpakken maar!');
+    });
+  }
+  if ($('oToPick')) $('oToPick').addEventListener('click', async () => { await setOrderStage(o, 'pick'); renderOrder(); });
+  if ($('oToPack')) $('oToPack').addEventListener('click', async () => {
+    const need2 = o.lineItems.nodes.reduce((s, x) => s + x.unfulfilledQuantity, 0);
+    if (pickedCount(o) < need2 && !await confirmBox('Nog niet alles gepickt', pickedCount(o) + ' van ' + need2 + ' stuks zijn gescand. Toch als ingepakt markeren?', 'Toch ingepakt')) return;
+    await setOrderStage(o, 'pack'); renderOrder();
+  });
+  $('oPrint').addEventListener('click', () => printDocs([o], 'pakbon'));
+  if ($('oCarrier')) {
+    const fill = () => { const c = CARRIERS.find((x) => x.n === $('oCarrier').value); const n = $('oTrack').value.trim(); $('oUrl').value = c && c.u && n ? c.u.replace('{n}', encodeURIComponent(n)) : $('oUrl').value; };
+    $('oCarrier').addEventListener('change', fill); $('oTrack').addEventListener('input', fill);
+    $('oShip').addEventListener('click', () => shipOrder(o));
+  }
+  if ($('oReady')) $('oReady').addEventListener('click', () => readyForPickup(o));
+}
+async function shipOrder(o) {
+  const number = $('oTrack').value.trim(), company = $('oCarrier').value, url = $('oUrl').value.trim();
+  if (!number && !await confirmBox('Geen trackingnummer', 'Zonder trackingnummer krijgt de klant alleen een mail dat de bestelling verzonden is. Doorgaan?', 'Doorgaan')) return;
+  const fos = openFOs(o);
+  if (!fos.length) { toast('Er is niets meer te verzenden bij deze order.', true); return; }
+  if (!await confirmBox('Order ' + o.name + ' verzenden?', 'De order wordt in Shopify als verzonden gemarkeerd' + (number ? ' met ' + company + ' ' + number : '') + '. ' + ($('oNotify').checked ? 'De klant krijgt een mail met de track & trace.' : 'De klant krijgt géén mail.'), 'Verzenden')) return;
+  busy('Verzenden…');
+  try {
+    const f = { notifyCustomer: $('oNotify').checked, lineItemsByFulfillmentOrder: fos.map((x) => ({ fulfillmentOrderId: x.id })) };
+    if (number) f.trackingInfo = Object.assign({ number, company: company === 'Andere' ? undefined : company }, url ? { url } : {});
+    const d = await gql('mutation($f: FulfillmentInput!){ fulfillmentCreate(fulfillment: $f){ fulfillment { id status } userErrors { field message } } }', { f });
+    if (d.fulfillmentCreate.userErrors.length) throw new Error(d.fulfillmentCreate.userErrors[0].message);
+    await gql('mutation($id: ID!, $t: [String!]!){ tagsRemove(id: $id, tags: $t){ userErrors { message } } }', { id: o.id, t: [ST.pick, ST.pack] }).catch(() => {});
+    toast(o.name + ' verzonden' + ($('oNotify').checked ? '; klant is verwittigd' : ''));
+    busy(null); go('orders'); loadOrders();
+  } catch (e) { busy(null); toast(e.message, true); }
+}
+async function readyForPickup(o) {
+  const fos = openFOs(o);
+  if (!await confirmBox('Klaar voor afhaling?', 'De klant krijgt van Shopify een mail dat ' + o.name + ' klaarligt in de winkel. Na het afhalen markeer je de order in Shopify als afgehaald.', 'Klant verwittigen')) return;
+  busy('Bezig…');
+  try {
+    const d = await gql('mutation($i: FulfillmentOrderLineItemsPreparedForPickupInput!){ fulfillmentOrderLineItemsPreparedForPickup(input: $i){ userErrors { message } } }', { i: { lineItemsByFulfillmentOrder: fos.map((x) => ({ fulfillmentOrderId: x.id })) } });
+    const ue = d.fulfillmentOrderLineItemsPreparedForPickup.userErrors; if (ue.length) throw new Error(ue[0].message);
+    await setOrderStage(o, 'pack'); toast('Klant is verwittigd dat ' + o.name + ' klaarligt');
+  } catch (e) { toast(e.message, true); }
+  busy(null); loadOrders();
+}
+
+// ----- Printen: pakbon(nen) en picklijst -----
+function printDocs(orders, kind) {
+  const shop = 'C&amp;S Safety &amp; Workwear';
+  let html = '';
+  if (kind === 'picklijst') {
+    const agg = new Map();
+    orders.forEach((o) => o.lineItems.nodes.filter((l) => l.unfulfilledQuantity).forEach((l) => {
+      const k = l.sku || l.name; const r = agg.get(k) || { l, q: 0, orders: [] }; r.q += l.unfulfilledQuantity; r.orders.push(o.name); agg.set(k, r);
+    }));
+    const rows = [...agg.values()].sort((a, b) => String(a.l.sku || '').localeCompare(String(b.l.sku || '')));
+    html = '<h1>Picklijst</h1><p>' + new Date().toLocaleString('nl-BE') + ' · ' + orders.length + ' orders: ' + esc(orders.map((o) => o.name).join(', ')) + '</p>' +
+      '<table><thead><tr><th>☐</th><th>Artikelnummer</th><th>Artikel</th><th>Variant</th><th>EAN</th><th>Aantal</th><th>Orders</th></tr></thead><tbody>' +
+      rows.map((r) => '<tr><td>☐</td><td>' + esc(r.l.sku || '') + '</td><td>' + esc(r.l.title) + '</td><td>' + esc(r.l.variantTitle || '') + '</td><td>' + esc((r.l.variant && r.l.variant.barcode) || '') + '</td><td><b>' + r.q + '</b></td><td>' + esc([...new Set(r.orders)].join(', ')) + '</td></tr>').join('') + '</tbody></table>';
+  } else {
+    html = orders.map((o) => { const a = o.shippingAddress;
+      return '<div class="slip"><div class="slh"><div><h1>Pakbon ' + esc(o.name) + '</h1><div>' + new Date(o.createdAt).toLocaleDateString('nl-BE') + '</div></div><div style="text-align:right"><b>' + shop + '</b><div>Rekem, België</div><div>csworkwear.eu</div></div></div>' +
+        '<div class="sla"><b>' + (isPickup(o) ? 'Afhalen in de winkel' : 'Leveradres') + '</b><br>' + (a ? esc([a.name, a.company, a.address1, a.address2, [a.zip, a.city].join(' '), a.countryCodeV2].filter(Boolean).join('\n')).replace(/\n/g, '<br>') : '') + '</div>' +
+        '<table><thead><tr><th>Aantal</th><th>Artikel</th><th>Variant</th><th>Artikelnummer</th></tr></thead><tbody>' +
+        o.lineItems.nodes.map((l) => '<tr><td><b>' + l.quantity + '</b></td><td>' + esc(l.title) + '</td><td>' + esc(l.variantTitle || '') + '</td><td>' + esc(l.sku || '') + '</td></tr>').join('') + '</tbody></table>' +
+        (o.note ? '<p><b>Opmerking:</b> ' + esc(o.note) + '</p>' : '') + '<p class="thx">Bedankt voor je bestelling! Vragen? Contacteer ons via csworkwear.eu.</p></div>'; }).join('');
+  }
+  $('printArea').innerHTML = html;
+  setTimeout(() => window.print(), 50);
+}
+$('oSearch').addEventListener('input', renderOrders);
+$('oRefresh').addEventListener('click', loadOrders);
+$('oPickList').addEventListener('click', () => {
+  const os = O.sel.size ? O.list.filter((o) => O.sel.has(o.id)) : O.list.filter((o) => orderStage(o) === 'pick' || orderStage(o) === 'new');
+  if (!os.length) { toast('Geen orders om te picken.', true); return; }
+  printDocs(os, 'picklijst');
+});
+$('oSlips').addEventListener('click', () => {
+  const os = O.sel.size ? O.list.filter((o) => O.sel.has(o.id)) : O.list.filter((o) => orderStage(o) !== 'done');
+  if (!os.length) { toast('Geen open orders.', true); return; }
+  printDocs(os, 'pakbon');
+});
+$('oScreen').addEventListener('click', () => { document.body.classList.toggle('wall'); $('oScreen').textContent = document.body.classList.contains('wall') ? 'Magazijnscherm sluiten' : 'Magazijnscherm'; });
+$('odBack').addEventListener('click', () => { go('orders'); renderOrders(); });
+
+if (inAdmin) loadOrders();
+
 // ---------- Producten ----------
 const P = { status: '', cursor: null, history: [], page: 1, selected: new Set(), nodes: [], next: {} };
 let collList = [];
@@ -1452,6 +1773,7 @@ $('bulkClear').addEventListener('click', () => { P.selected.clear(); renderProdu
 $('bulkOn').addEventListener('click', async () => { if (await setProductsOnline([...P.selected], true)) { P.selected.clear(); loadProducts(); } });
 $('bulkAlt').addEventListener('click', () => bulkAltFix([...P.selected]));
 $('bulkSeo').addEventListener('click', () => bulkSeoFix([...P.selected]));
+$('bulkGA').addEventListener('click', () => bulkGenderFix([...P.selected]));
 $('bulkArch').addEventListener('click', async () => { if (await archiveProducts([...P.selected])) { P.selected.clear(); loadProducts(); } });
 $('bulkDel').addEventListener('click', async () => { if (await deleteProducts([...P.selected])) { P.selected.clear(); loadProducts(); loadHome(); } });
 $('bulkOff').addEventListener('click', async () => { if (await setProductsOnline([...P.selected], false)) { P.selected.clear(); loadProducts(); } });
@@ -1581,7 +1903,7 @@ function renderProductPage() {
   try { PD.norms = PD.mf.normen ? JSON.parse(PD.mf.normen) : []; } catch (e) { PD.norms = []; }
   PD.mediaOrderDirty = false; PD.colorDirty = false; PD.fr = null;
   { const col = colorOfMedia(); PD.media = p.media.nodes.map((m) => Object.assign({}, m, { color: col[m.id] || '' })); }
-  const chk = checkProduct(Object.assign({}, p, { variants: { nodes: PD.variants }, mat: PD.mf.materiaal ? { value: PD.mf.materiaal } : null, featuredMedia: p.media.nodes[0] || null, mediaCount: { count: p.media.nodes.length } }));
+  const chk = checkProduct(Object.assign({}, p, { variants: { nodes: PD.variants }, mat: PD.mf.materiaal ? { value: PD.mf.materiaal } : null, gen: PD.mf.doelgroep ? { value: PD.mf.doelgroep } : null, age: PD.mf.leeftijd ? { value: PD.mf.leeftijd } : null, featuredMedia: p.media.nodes[0] || null, mediaCount: { count: p.media.nodes.length } }));
   const imgs = p.media.nodes.filter((m) => m.preview && m.preview.image);
   const online = p.status === 'ACTIVE' && p.publishedOnPublication;
   $('pdTopActions').innerHTML = statusBadge(p) +
@@ -1634,6 +1956,11 @@ function renderProductPage() {
   PD.tags = p.tags.slice(); PD.colls = inColl.map((c) => c.id);
   renderChipEditors(manual);
   bindMediaCard(); renderNorms(); renderSizeChart(); bindSeoCard(); loadFrench();
+  $('gaAuto').addEventListener('click', () => {
+    const gs = guessGA({ title: $('pdTitle').value, productType: $('pdType').value, tags: PD.tags });
+    if (gs.g) $('at-doelgroep').value = gs.g; $('at-leeftijd').value = gs.a; setDirty(true);
+    toast(gs.g ? 'Voorstel: ' + gs.g + ', ' + gs.a + '. Klik op Opslaan.' : 'Gender niet herkend; leeftijd: ' + gs.a + '. Kies het gender zelf.', !gs.g);
+  });
   $('pdBody').querySelectorAll('.atin').forEach((i) => i.addEventListener(i.type === 'checkbox' || i.tagName === 'SELECT' ? 'change' : 'input', () => setDirty(true)));
   // events
   $('pdBody').querySelectorAll('.pd-thumbs img').forEach((im) => im.addEventListener('click', () => {
@@ -1969,5 +2296,6 @@ function downloadCsv(name, rows) {
 // ---------- Start ----------
 if (inAdmin) { loadPubs().then(loadHome); }
 </script>
+<div id="printArea"></div>
 </body>
 </html>
