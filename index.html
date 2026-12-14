@@ -213,6 +213,7 @@
   <symbol id="i-check" viewBox="0 0 20 20"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16m-1.2 11.6-3.4-3.4 1.4-1.4 2 2 4.6-4.6 1.4 1.4z"/></symbol>
   <symbol id="i-tag" viewBox="0 0 20 20"><path fill="currentColor" d="M2 3.5A1.5 1.5 0 0 1 3.5 2h6l8.5 8.5-7.5 7.5L2 9.5zM6 7.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/></symbol>
   <symbol id="i-truck" viewBox="0 0 20 20"><path fill="currentColor" d="M1.5 4h10v3h3.3L18.5 10.5V15H17a2 2 0 0 1-4 0H8a2 2 0 0 1-4 0H1.5zm12 4.5V11h3.3l-2.2-2.5zM6 14a1 1 0 1 0 0 2 1 1 0 0 0 0-2m9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 20 20"><path fill="currentColor" d="M10 3a7 7 0 0 1 6.3 4H18V2.5l-1.6 1.6A9 9 0 0 0 1.2 8.6l2 .4A7 7 0 0 1 10 3m6.8 8.4A7 7 0 0 1 3.7 13H2v4.5l1.6-1.6a9 9 0 0 0 15.2-4.5z"/></symbol>
   <symbol id="i-ext" viewBox="0 0 20 20"><path fill="currentColor" d="M11 3h6v6h-2V6.4l-6.3 6.3-1.4-1.4L13.6 5H11zM4 5h5v2H5v8h8v-4h2v6H4z"/></symbol>
 </svg>
 
@@ -220,7 +221,7 @@
   <div class="top">
     <div class="brand">
       <div class="logo">C<span>&amp;</span>S</div>
-      <div><h1>Productbeheer</h1><p>Collecties en producten van C&amp;S Safety &amp; Workwear · v4.4</p></div>
+      <div><h1>Productbeheer</h1><p>Collecties en producten van C&amp;S Safety &amp; Workwear · v4.5</p></div>
     </div>
     <button class="btn sec small" id="btnRefreshAll">↻ Vernieuwen</button>
   </div>
@@ -233,6 +234,7 @@
     <button data-tab="products"><svg class="ico"><use href="#i-box"/></svg>Producten</button>
     <button data-tab="quality"><svg class="ico"><use href="#i-check"/></svg>Kwaliteit</button>
     <button data-tab="actions"><svg class="ico"><use href="#i-tag"/></svg>Acties</button>
+    <button data-tab="suppliers"><svg class="ico"><use href="#i-sync"/></svg>Leveranciers</button>
     <button data-tab="collections"><svg class="ico"><use href="#i-folder"/></svg>Collecties</button>
     <button data-tab="import"><svg class="ico"><use href="#i-up"/></svg>Importeren</button>
     <button data-tab="help"><svg class="ico"><use href="#i-help"/></svg>Hulp</button>
@@ -398,6 +400,45 @@
       <h2>Lopende acties</h2>
       <p class="lead">Stop een actie om de oude prijzen terug te zetten. Varianten die je tijdens een actie zelf een andere prijs gaf, krijgen ook de prijs van vóór de actie terug.</p>
       <div class="tbl"><table><tbody id="aRunning"><tr><td class="empty">–</td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- ===================== LEVERANCIERS ===================== -->
+  <section id="tab-suppliers" class="hidden">
+    <div class="card hidden" id="supOffline"><h2>Server nog niet bereikbaar</h2><p class="lead">De voorraadkoppeling draait op de CS-server (Cloudflare). Die staat nog niet online of is even niet bereikbaar.</p><p class="hint" id="supOfflineMsg"></p></div>
+    <div id="supMain">
+      <div class="card">
+        <div class="toolbar" style="justify-content:space-between"><div><h2 style="margin:0">Voorraad van leveranciers</h2><p class="lead" style="margin:4px 0 0">Elke leverancier heeft een eigen locatie in Shopify. De server haalt de voorraad automatisch op en zet die daar; jullie eigen voorraad blijft apart. <span id="supIndex"></span></p></div>
+          <div class="actions"><button class="btn small sec" id="supReload">Vernieuwen</button><button class="btn small" id="supAdd">+ Leverancier toevoegen</button></div></div>
+        <div id="supResult"></div>
+        <div class="tbl"><table><thead><tr><th>Leverancier</th><th class="hide-sm">Koppeling</th><th>Laatste sync</th><th class="hide-sm">Resultaat</th><th></th></tr></thead><tbody id="supRows"></tbody></table></div>
+      </div>
+      <div class="card hidden" id="supEditor">
+        <h2 id="seTitle">Leverancier toevoegen</h2>
+        <div class="pd-fields">
+          <div><label class="f" for="seName">Naam</label><input type="text" id="seName" placeholder="bv. New Wave"></div>
+          <div><label class="f" for="seLoc">Locatie in Shopify</label><select id="seLoc"></select></div>
+          <div class="full"><label class="f">Hoe levert de leverancier de voorraad aan?</label><div class="seg" id="seType"><button data-v="url" class="on">Link</button><button data-v="api">API</button><button data-v="ftp">FTP</button><button data-v="email">E-mail</button><button data-v="upload">Zelf uploaden</button></div></div>
+        </div>
+        <div class="pd-fields" id="seSrc"></div>
+        <div class="toolbar" style="margin-top:14px"><button class="btn small sec" id="sePreview">Voorbeeld ophalen</button><span class="hint">Leest het bestand en toont de kolommen. Er wordt nog niets gewijzigd.</span></div>
+        <h2 style="margin-top:18px">Kolommen koppelen</h2>
+        <div class="pd-fields" id="seMap"></div>
+        <h2 style="margin-top:18px">Regels</h2>
+        <div class="pd-fields">
+          <div><label class="f" for="seBuffer">Buffer: zoveel stuks minder tonen</label><input type="number" id="seBuffer" min="0" value="0"></div>
+          <div><label class="f" for="seMax">Maximum tonen (leeg = geen)</label><input type="number" id="seMax" min="0"></div>
+          <div><label class="f" for="seInterval">Hoe vaak ophalen</label><select id="seInterval"><option value="15">Elk kwartier</option><option value="60">Elk uur</option><option value="240">Elke 4 uur</option><option value="720">2 keer per dag</option><option value="1440">1 keer per dag</option></select></div>
+          <div><label class="f" for="seOos">Als de leverancier niets meer heeft</label><select id="seOos"><option value="deny">Niet meer verkopen (tenzij eigen voorraad)</option><option value="continue">Toch verkopen (nalevering)</option></select></div>
+          <div class="full"><label class="chip" style="display:inline-flex"><input type="checkbox" id="seZero"> Artikels die niet meer in het bestand staan op 0 zetten</label>
+            <label class="chip" style="display:inline-flex;margin-left:8px"><input type="checkbox" id="seActive" checked> Automatisch synchroniseren</label></div>
+        </div>
+        <div class="toolbar" style="margin-top:16px;justify-content:space-between"><div class="actions"><button class="btn green" id="seSave">Opslaan</button><button class="btn sec" id="seCancel">Annuleren</button></div><button class="btn small ghost hidden" id="seDelete" style="color:var(--red)">Verwijderen</button></div>
+      </div>
+      <div class="card">
+        <h2>Logboek</h2>
+        <div class="tbl"><table><thead><tr><th>Wanneer</th><th>Leverancier</th><th>Hoe</th><th>Status</th><th class="r">Regels</th><th class="r">Gekoppeld</th><th class="r">Aangepast</th><th class="hide-sm">Opmerking</th></tr></thead><tbody id="supRuns"></tbody></table></div>
+      </div>
     </div>
   </section>
 
@@ -568,11 +609,12 @@ let filtersReady = null;
 function go(tab) {
   document.querySelectorAll('#nav button').forEach((x) => x.classList.toggle('on', x.dataset.tab === (tab === 'product' ? 'products' : tab === 'order' ? 'orders' : tab)));
   if (tab !== 'product') setDirty(false);
-  ['home', 'orders', 'order', 'products', 'quality', 'actions', 'collections', 'import', 'help', 'product'].forEach((t) => $('tab-' + t).classList.toggle('hidden', t !== tab));
+  ['home', 'orders', 'order', 'suppliers', 'products', 'quality', 'actions', 'collections', 'import', 'help', 'product'].forEach((t) => $('tab-' + t).classList.toggle('hidden', t !== tab));
   window.scrollTo(0, 0);
   if (!inAdmin) return;
   if (tab === 'products' && !loaded.products) { loaded.products = true; filtersReady = loadFilters(); filtersReady.then(loadProducts); }
   if (tab === 'actions') loadActionsTab();
+  if (tab === 'suppliers') loadSuppliers();
   if (tab === 'orders') { if (!loaded.orders) { loaded.orders = true; startOrderTimer(); } loadOrders(); }
   if (tab !== 'orders' && tab !== 'order') document.body.classList.remove('wall');
   if (tab === 'quality' && !loaded.quality) { loaded.quality = true; loadQualityFilters(); }
@@ -1690,6 +1732,192 @@ $('oScreen').addEventListener('click', () => { document.body.classList.toggle('w
 $('odBack').addEventListener('click', () => { go('orders'); setOrderView(O.view); });
 
 if (inAdmin) loadOrders();
+
+// ---------- Leveranciers: voorraadkoppeling via de CS-server (Cloudflare) ----------
+const BACKEND = (localStorage.getItem('csBackend') || 'https://cs-pim.csworkwear.workers.dev').replace(/\/+$/, '');
+const SUP = { list: [], cur: null, preview: null, locs: [] };
+async function be(method, path, body, raw) {
+  let tok = '';
+  try { tok = await window.shopify.idToken(); } catch (e) { /* buiten Shopify */ }
+  const headers = { authorization: 'Bearer ' + tok };
+  if (raw) headers['x-filename'] = encodeURIComponent(raw.name); else if (body) headers['content-type'] = 'application/json';
+  let res;
+  try { res = await fetch(BACKEND + path, { method, headers, body: raw || (body ? JSON.stringify(body) : undefined) }); }
+  catch (e) { throw new Error('De CS-server is niet bereikbaar (' + e.message + ').'); }
+  const j = await res.json().catch(() => ({ error: 'Onverwacht antwoord van de server (' + res.status + ')' }));
+  if (!res.ok || j.error) throw new Error(j.error || 'Fout ' + res.status);
+  return j;
+}
+const SRC_LABEL = { url: 'Link (CSV/Excel/JSON)', api: 'API', ftp: 'FTP', email: 'E-mail', upload: 'Handmatige upload' };
+const runBadge = (s) => !s ? '<span class="badge b-grey">Nog niet</span>' : s === 'ok' ? '<span class="badge b-ok">OK</span>' : s === 'proef' ? '<span class="badge b-blue">Proef</span>' : s === 'deels' ? '<span class="badge b-warn">Deels</span>' : s === 'bezig' ? '<span class="badge b-blue">Bezig</span>' : '<span class="badge b-err">Fout</span>';
+const when = (t) => t ? new Date(t.replace(' ', 'T') + (t.endsWith('Z') ? '' : 'Z')).toLocaleString('nl-BE', { dateStyle: 'short', timeStyle: 'short' }) : '–';
+
+async function loadSuppliers() {
+  $('supRows').innerHTML = '<tr><td colspan="6" class="empty"><span class="spinner"></span></td></tr>';
+  try {
+    const [list, st, runs] = await Promise.all([be('GET', '/api/suppliers'), be('GET', '/api/status'), be('GET', '/api/runs')]);
+    SUP.list = list;
+    $('supOffline').classList.add('hidden'); $('supMain').classList.remove('hidden');
+    $('supIndex').textContent = st.index_at ? 'Productindex: ' + Number(st.index_count).toLocaleString('nl-BE') + ' varianten, bijgewerkt ' + when(st.index_at) : 'Productindex wordt opgebouwd (gebeurt automatisch, de eerste keer duurt het een paar dagen).';
+    $('supRows').innerHTML = list.map((s) => '<tr><td><b>' + esc(s.name) + '</b>' + (s.active ? '' : ' <span class="badge nodot b-grey">uit</span>') + '<div class="sub2">' + esc(SRC_LABEL[s.source_type] || s.source_type) + (s.source_type !== 'upload' && s.source_type !== 'email' ? ' · elke ' + (s.interval_min >= 60 ? (s.interval_min / 60) + ' u' : s.interval_min + ' min') : '') + '</div></td>' +
+      '<td class="hide-sm">' + esc(s.match_on === 'barcode' ? 'EAN' : 'Artikelnummer') + ' → ' + esc(s.col_qty || '?') + (s.buffer ? '<div class="sub2">buffer ' + s.buffer + '</div>' : '') + '</td>' +
+      '<td>' + runBadge(s.last_status) + '<div class="sub2">' + when(s.last_run) + '</div></td><td class="hide-sm sub2" style="max-width:260px">' + esc(s.last_msg || '') + '</td>' +
+      '<td><div class="actions" style="justify-content:flex-end;flex-wrap:wrap">' +
+        (['url', 'api', 'ftp'].includes(s.source_type) ? '<button class="btn small sec" data-sdry="' + s.id + '">Proef</button><button class="btn small" data-ssync="' + s.id + '">Nu synchroniseren</button>' : '<label class="btn small sec" style="cursor:pointer">Bestand uploaden<input type="file" accept=".csv,.txt,.xlsx,.xls,.json" data-supl="' + s.id + '" hidden></label>') +
+        '<button class="btn small ghost" data-sedit="' + s.id + '">Bewerken</button></div></td></tr>').join('') || '<tr><td colspan="6" class="empty">Nog geen leveranciers. Klik op "Leverancier toevoegen".</td></tr>';
+    $('supRuns').innerHTML = runs.slice(0, 25).map((r) => '<tr><td>' + when(r.started) + '</td><td>' + esc(r.supplier || '') + '</td><td>' + esc({ manual: 'Handmatig', schema: 'Automatisch', email: 'E-mail', upload: 'Upload' }[r.trigger] || r.trigger) + '</td><td>' + runBadge(r.status) + '</td>' +
+      '<td class="r">' + (r.rows ?? '') + '</td><td class="r">' + (r.matched ?? '') + '</td><td class="r">' + (r.changed ?? '') + '</td><td class="hide-sm sub2" style="max-width:280px">' + esc(r.error || (r.unmatched && r.unmatched.length ? 'Niet gevonden in shop: ' + r.unmatched.slice(0, 6).join(', ') + (r.unmatched.length > 6 ? '…' : '') : '')) + '</td></tr>').join('') || '<tr><td colspan="8" class="empty">Nog geen synchronisaties.</td></tr>';
+    $('supRows').querySelectorAll('[data-sedit]').forEach((b) => b.addEventListener('click', () => editSupplier(SUP.list.find((x) => x.id === Number(b.dataset.sedit)))));
+    $('supRows').querySelectorAll('[data-ssync],[data-sdry]').forEach((b) => b.addEventListener('click', () => syncSupplier(Number(b.dataset.ssync || b.dataset.sdry), !!b.dataset.sdry)));
+    $('supRows').querySelectorAll('[data-supl]').forEach((i) => i.addEventListener('change', () => uploadStock(Number(i.dataset.supl), i.files[0])));
+  } catch (e) {
+    $('supMain').classList.add('hidden'); $('supOffline').classList.remove('hidden'); $('supOfflineMsg').textContent = e.message;
+  }
+}
+function showSyncResult(r, dry) {
+  const lines = [(dry ? 'Proef (er is niets gewijzigd): ' : '') + r.rows + ' regels in het bestand, ' + r.matched + ' gekoppeld aan producten, ' + r.changed + (dry ? ' zouden aangepast worden.' : ' aangepast.')];
+  if (r.tracked_on) lines.push(r.tracked_on + ' varianten krijgen voorraadbeheer aan.');
+  if (r.unmatched && r.unmatched.length) lines.push('Niet gevonden in de shop: ' + r.unmatched.slice(0, 10).join(', ') + (r.unmatched.length > 10 ? '…' : ''));
+  if (r.sample && r.sample.length) lines.push('Voorbeeld: ' + r.sample.slice(0, 6).map((x) => (x.sku || x.barcode) + ' ' + (x.from ?? '–') + ' → ' + x.to).join(' · '));
+  if (r.error) lines.push('Fout: ' + r.error);
+  $('supResult').innerHTML = '<div class="notice ' + (r.status === 'fout' ? 'warn' : 'ok') + '">' + lines.map(esc).join('<br>') + '</div>';
+}
+async function syncSupplier(id, dry) {
+  busy(dry ? 'Proef draaien…' : 'Voorraad synchroniseren…');
+  try { const r = await be('POST', '/api/suppliers/' + id + '/sync' + (dry ? '?dry=1' : '')); showSyncResult(r, dry); toast(r.msg || 'Klaar', r.status === 'fout'); }
+  catch (e) { toast(e.message, true); }
+  busy(null); loadSuppliers();
+}
+async function uploadStock(id, file) {
+  if (!file) return;
+  busy('Bestand verwerken…');
+  try {
+    const p = await be('POST', '/api/suppliers/' + id + '/upload?preview=1', null, file);
+    busy(null);
+    if (!await confirmBox('Voorraad bijwerken?', file.name + ': ' + p.total + ' regels, ' + (p.matched ?? 0) + ' gekoppeld aan producten in de shop' + (p.unmatched_count ? ', ' + p.unmatched_count + ' niet gevonden' : '') + '. De voorraad van deze leverancier wordt nu in Shopify gezet.', 'Bijwerken')) return;
+    busy('Voorraad bijwerken…');
+    const r = await be('POST', '/api/suppliers/' + id + '/upload', null, file);
+    showSyncResult(r, false); toast(r.msg || 'Klaar', r.status === 'fout');
+  } catch (e) { toast(e.message, true); }
+  busy(null); loadSuppliers();
+}
+
+// ----- Editor -----
+function supForm() {
+  const t = document.querySelector('#seType button.on').dataset.v;
+  const v = (id) => $(id) ? $(id).value.trim() : '';
+  const src = { format: v('seFormat') || 'auto', delimiter: v('seDelim') || 'auto', sheet: v('seSheet'), json_path: v('seJson'), header_row: Number(v('seHeadRow') || 0) };
+  if (t === 'url' || t === 'api') Object.assign(src, { url: v('seUrl'), method: v('seMethod') || 'GET', body: v('seBody'), query_param: v('seQParam') });
+  if (t === 'ftp') Object.assign(src, { host: v('seHost'), port: Number(v('sePort') || 0) || undefined, path: v('sePath'), tls: v('seTls') });
+  if (t === 'email') src.email_from = v('seFrom');
+  const secret = {};
+  if (v('seUser')) secret.user = v('seUser');
+  if (v('sePass')) secret.password = v('sePass');
+  if (v('seHName') && v('seHVal')) secret.headers = [{ name: v('seHName'), value: v('seHVal') }];
+  if (v('seBearer')) secret.bearer = v('seBearer');
+  if (v('seQKey')) secret.query_key = v('seQKey');
+  return {
+    name: v('seName'), source_type: t, source: src, secret,
+    match_on: v('seMatch') || 'sku', col_key: v('seColKey') || null, col_qty: v('seColQty') || null,
+    key_prefix: v('sePrefix'), key_strip: v('seStrip'), vendor_filter: v('seVendor'),
+    buffer: Number(v('seBuffer') || 0), max_qty: v('seMax') === '' ? '' : Number(v('seMax')), interval_min: Number(v('seInterval') || 60),
+    oos_policy: v('seOos') || 'deny', zero_missing: $('seZero').checked ? 1 : 0, active: $('seActive').checked ? 1 : 0,
+    location_id: v('seLoc') === '_new' ? null : v('seLoc') || null, create_location: v('seLoc') === '_new',
+  };
+}
+function renderSrcFields() {
+  const t = document.querySelector('#seType button.on').dataset.v; const s = (SUP.cur && SUP.cur.source) || {};
+  const sec = SUP.cur && SUP.cur.has_secret ? '<div class="hint">Er is al een wachtwoord/sleutel opgeslagen (versleuteld). Laat leeg om het te behouden.</div>' : '';
+  const f = (id, label, val, ph, type) => '<div><label class="f" for="' + id + '">' + label + '</label><input type="' + (type || 'text') + '" id="' + id + '" value="' + esc(val ?? '') + '" placeholder="' + esc(ph || '') + '" autocomplete="off"></div>';
+  const fileOpts = '<div><label class="f" for="seFormat">Bestandstype</label><select id="seFormat">' + [['auto', 'Automatisch'], ['csv', 'CSV / TXT'], ['xlsx', 'Excel'], ['json', 'JSON']].map(([k, l]) => '<option value="' + k + '"' + (s.format === k ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></div>' +
+    '<div><label class="f" for="seDelim">Scheidingsteken (CSV)</label><select id="seDelim">' + [['auto', 'Automatisch'], [';', 'Puntkomma ;'], [',', 'Komma ,'], ['\t', 'Tab'], ['|', 'Streep |']].map(([k, l]) => '<option value="' + esc(k) + '"' + (s.delimiter === k ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></div>' +
+    f('seSheet', 'Tabblad (Excel, leeg = eerste)', s.sheet) + f('seJson', 'Pad naar de lijst (JSON, bv. data.items)', s.json_path) + f('seHeadRow', 'Rij met kolomnamen (0 = eerste)', s.header_row || 0, '', 'number');
+  let h = '';
+  if (t === 'url') h = '<div class="full">' + f('seUrl', 'Link naar het voorraadbestand', s.url, 'https://leverancier.be/voorraad.csv') + '</div>' + f('seUser', 'Gebruikersnaam (als de link een login vraagt)', '') + f('sePass', 'Wachtwoord', '', '', 'password') + '<div class="full">' + sec + '</div>' + fileOpts;
+  if (t === 'api') h = '<div class="full">' + f('seUrl', 'API-adres', s.url, 'https://api.leverancier.com/v1/stock') + '</div>' +
+    '<div><label class="f" for="seMethod">Methode</label><select id="seMethod"><option' + (s.method !== 'POST' ? ' selected' : '') + '>GET</option><option' + (s.method === 'POST' ? ' selected' : '') + '>POST</option></select></div>' +
+    f('seHName', 'Naam van de sleutel-header (bv. x-api-key)', '') + f('seHVal', 'API-sleutel', '', '', 'password') + f('seBearer', 'Of: Bearer-token', '', '', 'password') +
+    f('seQParam', 'Of: sleutel in de link, parameternaam (bv. apikey)', s.query_param) + f('seQKey', 'Waarde van die sleutel', '', '', 'password') + f('seUser', 'Of: gebruikersnaam', '') + f('sePass', 'wachtwoord', '', '', 'password') +
+    '<div class="full">' + f('seBody', 'Body voor POST (optioneel)', s.body) + sec + '</div>' + fileOpts;
+  if (t === 'ftp') h = f('seHost', 'FTP-server', s.host, 'ftp.leverancier.com') + f('sePort', 'Poort (leeg = 21)', s.port, '', 'number') +
+    '<div class="full">' + f('sePath', 'Pad naar het bestand', s.path, '/stock/voorraad.csv') + '</div>' + f('seUser', 'Gebruikersnaam', '') + f('sePass', 'Wachtwoord', '', '', 'password') +
+    '<div><label class="f" for="seTls">Beveiliging</label><select id="seTls"><option value="none">Gewone FTP</option><option value="implicit"' + (s.tls === 'implicit' ? ' selected' : '') + '>FTPS (poort 990)</option></select><div class="hint">SFTP kan (nog) niet: vraag de leverancier dan om een link of mail.</div></div><div class="full">' + sec + '</div>' + fileOpts;
+  if (t === 'email') h = '<div class="full">' + f('seFrom', 'E-mailadres(sen) van de leverancier (komma tussen, of @domein.be voor het hele domein)', s.email_from, 'stock@leverancier.com') +
+    '<div class="hint">De leverancier mailt het voorraadbestand als bijlage (CSV of Excel). Bewaar eerst, daarna zie je hier het adres waar die mails naartoe moeten.</div>' + (SUP.cur && SUP.cur.id ? '<div class="notice ok" style="margin-top:8px">Laat de mails doorsturen naar het voorraadadres van de server (wordt ingesteld bij het online zetten).</div>' : '') + '</div>' + fileOpts;
+  if (t === 'upload') h = '<div class="full hint">Je uploadt zelf een bestand (CSV of Excel) via de knop "Bestand uploaden" in de lijst. Bewaar eerst, upload dan een bestand om de kolommen te kiezen.</div>' + fileOpts;
+  $('seSrc').innerHTML = h;
+}
+function renderMapping() {
+  const p = SUP.preview; const s = SUP.cur || {};
+  const cols = p ? p.columns : [s.col_key, s.col_qty].filter(Boolean);
+  const guess = (res) => cols.find((c) => res.some((r) => r.test(String(c).toLowerCase())));
+  const key = s.col_key || (s.match_on === 'barcode' ? guess([/ean|gtin|barcode/]) : guess([/^sku$|art|item|code|refer/])) || '';
+  const qty = s.col_qty || guess([/^(stock|voorraad|qty|quantity|available|beschikbaar|aantal)$/, /stock|voorraad|avail|qty|quant|beschikb|inventory/]) || '';
+  const opt = (sel) => '<option value="">Kies een kolom…</option>' + cols.map((c) => '<option' + (c === sel ? ' selected' : '') + '>' + esc(c) + '</option>').join('');
+  $('seMap').innerHTML = (p ? '<div class="full"><div class="hint">' + esc(p.filename || '') + ' · ' + p.total + ' regels' + (p.sheets && p.sheets.length > 1 ? ' · tabbladen: ' + p.sheets.map(esc).join(', ') : '') + '</div><div class="tbl" style="max-height:220px;overflow:auto;margin-top:6px"><table><thead><tr>' + p.columns.map((c) => '<th>' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' + p.sample.slice(0, 5).map((r) => '<tr>' + p.columns.map((c) => '<td class="sub2">' + esc(String(r[c] ?? '').slice(0, 40)) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>' +
+      (p.matched != null ? '<div class="notice ' + (p.matched ? 'ok' : 'warn') + '" style="margin-top:8px">' + p.matched + ' van ' + p.keys + ' artikels gevonden in de shop.' + (p.unmatched && p.unmatched.length ? ' Niet gevonden, bv.: ' + p.unmatched.slice(0, 5).map(esc).join(', ') : '') + '</div>' : '') + '</div>' : '<div class="full hint">Klik op "Voorbeeld ophalen" om de kolommen van het bestand te zien.</div>') +
+    '<div><label class="f" for="seMatch">Koppelen op</label><select id="seMatch"><option value="sku">Artikelnummer (SKU)</option><option value="barcode"' + (s.match_on === 'barcode' ? ' selected' : '') + '>EAN / barcode</option></select></div>' +
+    '<div><label class="f" for="seColKey">Kolom met het artikelnummer of de EAN</label><select id="seColKey">' + opt(key) + '</select></div>' +
+    '<div><label class="f" for="seColQty">Kolom met de voorraad</label><select id="seColQty">' + opt(qty) + '</select></div>' +
+    '<div><label class="f" for="seVendor">Alleen producten van merk (optioneel)</label><select id="seVendor"><option value="">Alle merken</option>' + vendorList.map((x) => '<option' + (x === s.vendor_filter ? ' selected' : '') + '>' + esc(x) + '</option>').join('') + '</select></div>' +
+    '<div><label class="f" for="sePrefix">Voor het artikelnummer zetten (optioneel)</label><input type="text" id="sePrefix" value="' + esc(s.key_prefix || '') + '" placeholder="bv. CR"></div>' +
+    '<div><label class="f" for="seStrip">Weghalen uit het artikelnummer (optioneel, tekst of patroon)</label><input type="text" id="seStrip" value="' + esc(s.key_strip || '') + '" placeholder="bv. ^0+ of -"></div>';
+}
+async function editSupplier(s) {
+  SUP.cur = s ? JSON.parse(JSON.stringify(s)) : null; SUP.preview = null;
+  if (!vendorList.length) await loadFilters().catch(() => {});
+  if (!SUP.locs.length) SUP.locs = await be('GET', '/api/locations').catch(() => []);
+  const c = SUP.cur || { source_type: 'url', interval_min: 60, buffer: 0, oos_policy: 'deny', active: 1 };
+  $('seTitle').textContent = s ? 'Leverancier bewerken: ' + s.name : 'Leverancier toevoegen';
+  $('seName').value = c.name || '';
+  document.querySelectorAll('#seType button').forEach((b) => b.classList.toggle('on', b.dataset.v === c.source_type));
+  $('seLoc').innerHTML = (c.location_id ? '' : '<option value="_new">Nieuwe locatie maken: "Leverancier – naam"</option>') + SUP.locs.map((l) => '<option value="' + esc(l.id) + '"' + (l.id === c.location_id ? ' selected' : '') + '>' + esc(l.name) + '</option>').join('');
+  $('seBuffer').value = c.buffer || 0; $('seMax').value = c.max_qty ?? ''; $('seInterval').value = String(c.interval_min || 60);
+  $('seOos').value = c.oos_policy || 'deny'; $('seZero').checked = !!c.zero_missing; $('seActive').checked = c.active !== 0;
+  $('seDelete').classList.toggle('hidden', !s);
+  renderSrcFields(); renderMapping();
+  $('supEditor').classList.remove('hidden'); $('supEditor').scrollIntoView({ behavior: 'smooth' });
+}
+async function saveSupplier(quiet) {
+  const f = supForm();
+  if (!f.name) { toast('Geef de leverancier een naam.', true); return null; }
+  if (f.create_location && !quiet && !await confirmBox('Nieuwe locatie in Shopify?', 'Er wordt een locatie "Leverancier – ' + f.name + '" gemaakt. Daar komt de voorraad van deze leverancier; jullie eigen voorraad blijft apart.', 'Locatie maken')) return null;
+  if (quiet) f.create_location = false;
+  busy('Opslaan…');
+  try {
+    const r = SUP.cur && SUP.cur.id ? await be('PUT', '/api/suppliers/' + SUP.cur.id, f) : await be('POST', '/api/suppliers', f);
+    SUP.cur = r; busy(null); return r;
+  } catch (e) { busy(null); toast(e.message, true); return null; }
+}
+document.querySelectorAll('#seType button').forEach((b) => b.addEventListener('click', () => { document.querySelectorAll('#seType button').forEach((x) => x.classList.toggle('on', x === b)); renderSrcFields(); }));
+$('supAdd').addEventListener('click', () => editSupplier(null));
+$('supReload').addEventListener('click', loadSuppliers);
+$('seCancel').addEventListener('click', () => $('supEditor').classList.add('hidden'));
+$('sePreview').addEventListener('click', async () => {
+  const t = supForm().source_type;
+  if (t === 'upload' || t === 'email') {
+    const r = await saveSupplier(true); if (!r) return;
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.csv,.txt,.xlsx,.xls,.json';
+    inp.onchange = async () => { busy('Bestand lezen…'); try { SUP.preview = await be('POST', '/api/suppliers/' + r.id + '/upload?preview=1', null, inp.files[0]); renderMapping(); } catch (e) { toast(e.message, true); } busy(null); };
+    inp.click(); return;
+  }
+  const r = await saveSupplier(true); if (!r) return;
+  busy('Voorbeeld ophalen…');
+  try { SUP.preview = await be('POST', '/api/suppliers/' + r.id + '/preview', {}); renderMapping(); toast('Voorbeeld opgehaald'); }
+  catch (e) { toast(e.message, true); }
+  busy(null);
+});
+$('seSave').addEventListener('click', async () => {
+  const f = supForm();
+  if (!f.col_key || !f.col_qty) { toast('Kies eerst de kolom met het artikelnummer en de kolom met de voorraad (via Voorbeeld ophalen).', true); return; }
+  if (!f.location_id && !f.create_location) { toast('Kies een locatie.', true); return; }
+  const r = await saveSupplier(false); if (!r) return;
+  toast('Leverancier opgeslagen'); $('supEditor').classList.add('hidden'); loadSuppliers();
+});
+$('seDelete').addEventListener('click', async () => {
+  if (!SUP.cur || !await confirmBox('Leverancier verwijderen?', 'De koppeling met "' + SUP.cur.name + '" en het logboek worden verwijderd. De voorraad en de locatie in Shopify blijven staan.', 'Verwijderen')) return;
+  try { await be('DELETE', '/api/suppliers/' + SUP.cur.id); toast('Verwijderd'); $('supEditor').classList.add('hidden'); loadSuppliers(); } catch (e) { toast(e.message, true); }
+});
 
 // ---------- Producten ----------
 const P = { status: '', cursor: null, history: [], page: 1, selected: new Set(), nodes: [], next: {} };
