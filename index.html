@@ -221,7 +221,7 @@
   <div class="top">
     <div class="brand">
       <div class="logo">C<span>&amp;</span>S</div>
-      <div><h1>Productbeheer</h1><p>Collecties en producten van C&amp;S Safety &amp; Workwear · v4.5</p></div>
+      <div><h1>Productbeheer</h1><p>Collecties en producten van C&amp;S Safety &amp; Workwear · v4.6</p></div>
     </div>
     <button class="btn sec small" id="btnRefreshAll">↻ Vernieuwen</button>
   </div>
@@ -1758,7 +1758,7 @@ async function loadSuppliers() {
     const [list, st, runs] = await Promise.all([be('GET', '/api/suppliers'), be('GET', '/api/status'), be('GET', '/api/runs')]);
     SUP.list = list;
     $('supOffline').classList.add('hidden'); $('supMain').classList.remove('hidden');
-    $('supIndex').textContent = st.index_at ? 'Productindex: ' + Number(st.index_count).toLocaleString('nl-BE') + ' varianten, bijgewerkt ' + when(st.index_at) : 'Productindex wordt opgebouwd (gebeurt automatisch, de eerste keer duurt het een paar dagen).';
+    $('supIndex').textContent = 'Artikels uit leveranciersbestanden worden bij de eerste keer in Shopify opgezocht en onthouden (' + Number(st.cache_count || 0).toLocaleString('nl-BE') + ' gekend).';
     $('supRows').innerHTML = list.map((s) => '<tr><td><b>' + esc(s.name) + '</b>' + (s.active ? '' : ' <span class="badge nodot b-grey">uit</span>') + '<div class="sub2">' + esc(SRC_LABEL[s.source_type] || s.source_type) + (s.source_type !== 'upload' && s.source_type !== 'email' ? ' · elke ' + (s.interval_min >= 60 ? (s.interval_min / 60) + ' u' : s.interval_min + ' min') : '') + '</div></td>' +
       '<td class="hide-sm">' + esc(s.match_on === 'barcode' ? 'EAN' : 'Artikelnummer') + ' → ' + esc(s.col_qty || '?') + (s.buffer ? '<div class="sub2">buffer ' + s.buffer + '</div>' : '') + '</td>' +
       '<td>' + runBadge(s.last_status) + '<div class="sub2">' + when(s.last_run) + '</div></td><td class="hide-sm sub2" style="max-width:260px">' + esc(s.last_msg || '') + '</td>' +
@@ -1776,6 +1776,7 @@ async function loadSuppliers() {
 }
 function showSyncResult(r, dry) {
   const lines = [(dry ? 'Proef (er is niets gewijzigd): ' : '') + r.rows + ' regels in het bestand, ' + r.matched + ' gekoppeld aan producten, ' + r.changed + (dry ? ' zouden aangepast worden.' : ' aangepast.')];
+  if (r.pending) lines.push('Nog niet alles verwerkt: de rest volgt vanzelf bij de volgende ronde (elk kwartier).');
   if (r.tracked_on) lines.push(r.tracked_on + ' varianten krijgen voorraadbeheer aan.');
   if (r.unmatched && r.unmatched.length) lines.push('Niet gevonden in de shop: ' + r.unmatched.slice(0, 10).join(', ') + (r.unmatched.length > 10 ? '…' : ''));
   if (r.sample && r.sample.length) lines.push('Voorbeeld: ' + r.sample.slice(0, 6).map((x) => (x.sku || x.barcode) + ' ' + (x.from ?? '–') + ' → ' + x.to).join(' · '));
@@ -1855,7 +1856,7 @@ function renderMapping() {
   const qty = s.col_qty || guess([/^(stock|voorraad|qty|quantity|available|beschikbaar|aantal)$/, /stock|voorraad|avail|qty|quant|beschikb|inventory/]) || '';
   const opt = (sel) => '<option value="">Kies een kolom…</option>' + cols.map((c) => '<option' + (c === sel ? ' selected' : '') + '>' + esc(c) + '</option>').join('');
   $('seMap').innerHTML = (p ? '<div class="full"><div class="hint">' + esc(p.filename || '') + ' · ' + p.total + ' regels' + (p.sheets && p.sheets.length > 1 ? ' · tabbladen: ' + p.sheets.map(esc).join(', ') : '') + '</div><div class="tbl" style="max-height:220px;overflow:auto;margin-top:6px"><table><thead><tr>' + p.columns.map((c) => '<th>' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' + p.sample.slice(0, 5).map((r) => '<tr>' + p.columns.map((c) => '<td class="sub2">' + esc(String(r[c] ?? '').slice(0, 40)) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>' +
-      (p.matched != null ? '<div class="notice ' + (p.matched ? 'ok' : 'warn') + '" style="margin-top:8px">' + p.matched + ' van ' + p.keys + ' artikels gevonden in de shop.' + (p.unmatched && p.unmatched.length ? ' Niet gevonden, bv.: ' + p.unmatched.slice(0, 5).map(esc).join(', ') : '') + '</div>' : '') + '</div>' : '<div class="full hint">Klik op "Voorbeeld ophalen" om de kolommen van het bestand te zien.</div>') +
+      (p.matched != null ? '<div class="notice ' + (p.matched ? 'ok' : 'warn') + '" style="margin-top:8px">' + p.matched + ' van ' + p.keys + ' artikels gevonden in de shop' + (p.pending ? ' (nog ' + p.pending + ' niet opgezocht; dat gebeurt bij het synchroniseren)' : '') + '.' + (p.unmatched && p.unmatched.length ? ' Niet gevonden, bv.: ' + p.unmatched.slice(0, 5).map(esc).join(', ') : '') + '</div>' : '') + '</div>' : '<div class="full hint">Klik op "Voorbeeld ophalen" om de kolommen van het bestand te zien.</div>') +
     '<div><label class="f" for="seMatch">Koppelen op</label><select id="seMatch"><option value="sku">Artikelnummer (SKU)</option><option value="barcode"' + (s.match_on === 'barcode' ? ' selected' : '') + '>EAN / barcode</option></select></div>' +
     '<div><label class="f" for="seColKey">Kolom met het artikelnummer of de EAN</label><select id="seColKey">' + opt(key) + '</select></div>' +
     '<div><label class="f" for="seColQty">Kolom met de voorraad</label><select id="seColQty">' + opt(qty) + '</select></div>' +
