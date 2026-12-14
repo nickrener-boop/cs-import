@@ -220,7 +220,7 @@
   <div class="top">
     <div class="brand">
       <div class="logo">C<span>&amp;</span>S</div>
-      <div><h1>Productbeheer</h1><p>Collecties en producten van C&amp;S Safety &amp; Workwear · v4.3</p></div>
+      <div><h1>Productbeheer</h1><p>Collecties en producten van C&amp;S Safety &amp; Workwear · v4.4</p></div>
     </div>
     <button class="btn sec small" id="btnRefreshAll">↻ Vernieuwen</button>
   </div>
@@ -318,6 +318,7 @@
       </div>
       <div class="bulk hidden" id="bulk">
         <b id="bulkCount">0 geselecteerd</b>
+        <button class="btn small ghost hidden" id="bulkAllRes" style="color:#fff;text-decoration:underline"></button>
         <button class="btn small green" id="bulkOn">Zet online</button>
         <button class="btn small sec" id="bulkOff">Zet offline</button>
         <button class="btn small sec" id="bulkTags">Labels…</button>
@@ -1755,6 +1756,7 @@ async function loadProducts() {
     P.nodes = d.products.nodes; P.next = d.products.pageInfo;
     renderProducts();
     const total = cnt.productsCount.count, from = (P.page - 1) * 50 + 1, to = from + P.nodes.length - 1;
+    P.total = total; updateBulk();
     $('pInfo').textContent = total ? from + '–' + to + ' van ' + total.toLocaleString('nl-BE') + ' producten' : '';
     $('pPrev').disabled = P.page === 1; $('pNext').disabled = !P.next.hasNextPage;
   } catch (e) { if (seq === loadSeq) $('pRows').innerHTML = '<tr><td colspan="8" class="empty">' + esc(e.message) + '</td></tr>'; }
@@ -1801,7 +1803,23 @@ function renderProducts() {
   $('pAll').checked = P.nodes.every((p) => P.selected.has(p.id));
   updateBulk();
 }
-function updateBulk() { $('bulk').classList.toggle('hidden', !P.selected.size); $('bulkCount').textContent = P.selected.size + ' geselecteerd'; }
+function updateBulk() {
+  $('bulk').classList.toggle('hidden', !P.selected.size);
+  $('bulkCount').textContent = P.selected.size.toLocaleString('nl-BE') + ' geselecteerd';
+  const pageAll = P.nodes.length && P.nodes.every((p) => P.selected.has(p.id));
+  const more = pageAll && P.total > P.selected.size;
+  $('bulkAllRes').classList.toggle('hidden', !more);
+  if (more) $('bulkAllRes').textContent = 'Alle ' + Number(P.total).toLocaleString('nl-BE') + ' resultaten selecteren';
+}
+$('bulkAllRes').addEventListener('click', async () => {
+  busy('Alle producten ophalen\u2026');
+  try {
+    const ids = await idsFor(productQuery() || 'status:active OR status:draft OR status:archived');
+    ids.forEach((id) => P.selected.add(id));
+    toast(ids.length.toLocaleString('nl-BE') + ' producten geselecteerd');
+  } catch (e) { toast(e.message, true); }
+  busy(null); renderProducts();
+});
 $('pAll').addEventListener('change', (e) => { P.nodes.forEach((p) => e.target.checked ? P.selected.add(p.id) : P.selected.delete(p.id)); renderProducts(); });
 $('bulkClear').addEventListener('click', () => { P.selected.clear(); renderProducts(); });
 $('bulkOn').addEventListener('click', async () => { if (await setProductsOnline([...P.selected], true)) { P.selected.clear(); loadProducts(); } });
