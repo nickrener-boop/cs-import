@@ -214,6 +214,7 @@
   <symbol id="i-tag" viewBox="0 0 20 20"><path fill="currentColor" d="M2 3.5A1.5 1.5 0 0 1 3.5 2h6l8.5 8.5-7.5 7.5L2 9.5zM6 7.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/></symbol>
   <symbol id="i-truck" viewBox="0 0 20 20"><path fill="currentColor" d="M1.5 4h10v3h3.3L18.5 10.5V15H17a2 2 0 0 1-4 0H8a2 2 0 0 1-4 0H1.5zm12 4.5V11h3.3l-2.2-2.5zM6 14a1 1 0 1 0 0 2 1 1 0 0 0 0-2m9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2"/></symbol>
   <symbol id="i-sync" viewBox="0 0 20 20"><path fill="currentColor" d="M10 3a7 7 0 0 1 6.3 4H18V2.5l-1.6 1.6A9 9 0 0 0 1.2 8.6l2 .4A7 7 0 0 1 10 3m6.8 8.4A7 7 0 0 1 3.7 13H2v4.5l1.6-1.6a9 9 0 0 0 15.2-4.5z"/></symbol>
+  <symbol id="i-euro" viewBox="0 0 20 20"><path fill="currentColor" d="M12.5 3.5c1.4 0 2.6.4 3.6 1.1l-.9 1.8a4.6 4.6 0 0 0-2.7-.9c-1.9 0-3.4 1.1-4 3H12v1.6H8.2v.8H12v1.6H8.5c.6 1.9 2.1 3 4 3 1 0 1.9-.3 2.7-.9l.9 1.8a6.2 6.2 0 0 1-3.6 1.1c-3.1 0-5.5-2-6.2-5H4.5v-1.6h1.6v-.8H4.5V8.5h1.8c.7-3 3.1-5 6.2-5"/></symbol>
   <symbol id="i-ext" viewBox="0 0 20 20"><path fill="currentColor" d="M11 3h6v6h-2V6.4l-6.3 6.3-1.4-1.4L13.6 5H11zM4 5h5v2H5v8h8v-4h2v6H4z"/></symbol>
 </svg>
 
@@ -221,7 +222,7 @@
   <div class="top">
     <div class="brand">
       <div class="logo">C<span>&amp;</span>S</div>
-      <div><h1>Productbeheer</h1><p>Collecties en producten van C&amp;S Safety &amp; Workwear · v4.6</p></div>
+      <div><h1>Productbeheer</h1><p>Collecties en producten van C&amp;S Safety &amp; Workwear · v4.7</p></div>
     </div>
     <button class="btn sec small" id="btnRefreshAll">↻ Vernieuwen</button>
   </div>
@@ -234,6 +235,7 @@
     <button data-tab="products"><svg class="ico"><use href="#i-box"/></svg>Producten</button>
     <button data-tab="quality"><svg class="ico"><use href="#i-check"/></svg>Kwaliteit</button>
     <button data-tab="actions"><svg class="ico"><use href="#i-tag"/></svg>Acties</button>
+    <button data-tab="prices"><svg class="ico"><use href="#i-euro"/></svg>Prijzen</button>
     <button data-tab="suppliers"><svg class="ico"><use href="#i-sync"/></svg>Leveranciers</button>
     <button data-tab="collections"><svg class="ico"><use href="#i-folder"/></svg>Collecties</button>
     <button data-tab="import"><svg class="ico"><use href="#i-up"/></svg>Importeren</button>
@@ -400,6 +402,38 @@
       <h2>Lopende acties</h2>
       <p class="lead">Stop een actie om de oude prijzen terug te zetten. Varianten die je tijdens een actie zelf een andere prijs gaf, krijgen ook de prijs van vóór de actie terug.</p>
       <div class="tbl"><table><tbody id="aRunning"><tr><td class="empty">–</td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- ===================== PRIJZEN ===================== -->
+  <section id="tab-prices" class="hidden">
+    <div class="card">
+      <div class="toolbar" style="justify-content:space-between"><div><h2 style="margin:0">Prijsregels per merk</h2><p class="lead" style="margin:4px 0 0">Bv. L-Shop: inkoopprijs × 2 − 10%. Je ziet altijd eerst een voorbeeld; pas daarna worden prijzen aangepast. Producten in een lopende actie (Black Friday, Solden…) worden overgeslagen. Prijzen zijn excl. btw.</p></div>
+        <div class="actions"><label class="btn small sec" style="cursor:pointer">Back-up terugzetten<input type="file" id="prRestore" accept=".csv" hidden></label><button class="btn small" id="prAdd">+ Prijsregel toevoegen</button></div></div>
+      <div class="tbl"><table><thead><tr><th>Merk</th><th>Regel</th><th>Laatst toegepast</th><th></th></tr></thead><tbody id="prRows"></tbody></table></div>
+    </div>
+    <div class="card hidden" id="prEditor">
+      <h2>Prijsregel</h2>
+      <div class="pd-fields">
+        <div><label class="f" for="preVendor">Merk</label><select id="preVendor"></select></div>
+        <div><label class="f" for="preTag">Alleen producten met label (optioneel)</label><input type="text" id="preTag" placeholder="bv. FW26"></div>
+        <div><label class="f" for="preBasis">Vertrek van</label><select id="preBasis"><option value="cost">Inkoopprijs (kosten per artikel)</option><option value="compare">Huidige doorstreepprijs (adviesprijs)</option><option value="price">Huidige verkoopprijs</option></select></div>
+        <div><label class="f" for="preFactor">Vermenigvuldigen met</label><input type="text" inputmode="decimal" id="preFactor" placeholder="bv. 2"></div>
+        <div><label class="f" for="preDisc">Daarna korting in %</label><input type="text" inputmode="decimal" id="preDisc" placeholder="bv. 10"></div>
+        <div><label class="f" for="preRound">Afronden</label><select id="preRound"><option value="none">Niet afronden</option><option value="c99">Op ,99</option><option value="c95">Op ,95</option><option value="c49_99">Op ,49 of ,99</option><option value="c05">Op 0,05</option></select><div class="hint">Let op: de shop werkt met prijzen excl. btw.</div></div>
+        <div><label class="f" for="preCmp">Doorstreepprijs</label><select id="preCmp"><option value="keep">Niet wijzigen</option><option value="advice">Basis × factor (zonder korting)</option><option value="basis">Gelijk aan de basis</option><option value="clear">Leegmaken</option></select></div>
+        <div><label class="f" for="preMin">Waarschuwen onder marge (%)</label><input type="number" id="preMin" min="0" max="95"></div>
+        <div class="full"><p class="hint" id="preEx"></p></div>
+      </div>
+      <div class="toolbar" style="margin-top:12px;justify-content:space-between"><div class="actions"><button class="btn green" id="preSave">Opslaan</button><button class="btn sec" id="prePreview">Voorbeeld</button><button class="btn sec" id="preCancel">Annuleren</button></div><button class="btn small ghost hidden" id="preDel" style="color:var(--red)">Verwijderen</button></div>
+    </div>
+    <div class="toolbar"><span class="hint" id="prProg"></span><button class="btn small sec hidden" id="prStop">Stoppen</button></div>
+    <div class="card hidden" id="prPrev">
+      <h2>Voorbeeld</h2>
+      <div id="prPrevSum"></div>
+      <div class="tbl" style="margin-top:10px"><table><thead><tr><th>Variant</th><th class="r">Inkoop</th><th class="r">Nu</th><th class="r">Nieuw</th><th class="r">Marge</th></tr></thead><tbody id="prPrevRows"></tbody></table></div>
+      <p class="hint">Eerste 40 wijzigingen getoond.</p>
+      <div class="toolbar" style="margin-top:10px"><button class="btn green" id="prApply">Prijzen aanpassen</button><button class="btn sec" id="prCancelPrev">Annuleren</button></div>
     </div>
   </section>
 
@@ -609,12 +643,13 @@ let filtersReady = null;
 function go(tab) {
   document.querySelectorAll('#nav button').forEach((x) => x.classList.toggle('on', x.dataset.tab === (tab === 'product' ? 'products' : tab === 'order' ? 'orders' : tab)));
   if (tab !== 'product') setDirty(false);
-  ['home', 'orders', 'order', 'suppliers', 'products', 'quality', 'actions', 'collections', 'import', 'help', 'product'].forEach((t) => $('tab-' + t).classList.toggle('hidden', t !== tab));
+  ['home', 'orders', 'order', 'prices', 'suppliers', 'products', 'quality', 'actions', 'collections', 'import', 'help', 'product'].forEach((t) => $('tab-' + t).classList.toggle('hidden', t !== tab));
   window.scrollTo(0, 0);
   if (!inAdmin) return;
   if (tab === 'products' && !loaded.products) { loaded.products = true; filtersReady = loadFilters(); filtersReady.then(loadProducts); }
   if (tab === 'actions') loadActionsTab();
   if (tab === 'suppliers') loadSuppliers();
+  if (tab === 'prices') loadPriceRules().catch((e) => toast(e.message, true));
   if (tab === 'orders') { if (!loaded.orders) { loaded.orders = true; startOrderTimer(); } loadOrders(); }
   if (tab !== 'orders' && tab !== 'order') document.body.classList.remove('wall');
   if (tab === 'quality' && !loaded.quality) { loaded.quality = true; loadQualityFilters(); }
@@ -1920,6 +1955,182 @@ $('seDelete').addEventListener('click', async () => {
   try { await be('DELETE', '/api/suppliers/' + SUP.cur.id); toast('Verwijderd'); $('supEditor').classList.add('hidden'); loadSuppliers(); } catch (e) { toast(e.message, true); }
 });
 
+// ---------- Prijzen: prijsregels per merk, marge, voorbeeld vóór toepassen ----------
+const PR = { rules: [], shopId: null, preview: null, stop: false };
+const ROUND = { none: 'Niet afronden', c99: 'Op ,99', c95: 'Op ,95', c49_99: 'Op ,49 of ,99', c05: 'Op 0,05' };
+function roundPrice(x, mode) {
+  if (!(x > 0)) return 0;
+  if (mode === 'c99') return Math.floor(x) + 0.99;
+  if (mode === 'c95') return Math.floor(x) + 0.95;
+  if (mode === 'c49_99') { const f = x - Math.floor(x); return Math.floor(x) + (f <= 0.49 ? 0.49 : 0.99); }
+  if (mode === 'c05') return Math.round(x * 20) / 20;
+  return Math.round(x * 100) / 100;
+}
+const BASIS = { cost: 'Inkoopprijs', compare: 'Huidige doorstreepprijs (advies)', price: 'Huidige verkoopprijs' };
+const CMP = { keep: 'Niet wijzigen', advice: 'Basis × factor (zonder korting)', basis: 'Gelijk aan de basis', clear: 'Leegmaken (geen doorstreepprijs)' };
+function ruleText(r) {
+  return BASIS[r.basis] + ' × ' + r.factor + (r.discount ? ' − ' + r.discount + '%' : '') + (r.round !== 'none' ? ', ' + ROUND[r.round].toLowerCase() : '') + '; doorstreepprijs: ' + CMP[r.cmp].toLowerCase();
+}
+async function loadPriceRules() {
+  const d = await gql('{ shop { id metafield(namespace: "cs_pim", key: "prijsregels"){ value } } }');
+  PR.shopId = d.shop.id; PR.rules = d.shop.metafield ? JSON.parse(d.shop.metafield.value || '[]') : [];
+  if (!vendorList.length) await loadFilters().catch(() => {});
+  renderPriceRules();
+}
+async function savePriceRules() {
+  const d = await gql('mutation($m:[MetafieldsSetInput!]!){ metafieldsSet(metafields:$m){ userErrors { message } } }', { m: [{ ownerId: PR.shopId, namespace: 'cs_pim', key: 'prijsregels', type: 'json', value: JSON.stringify(PR.rules) }] });
+  if (d.metafieldsSet.userErrors.length) throw new Error(d.metafieldsSet.userErrors[0].message);
+}
+function renderPriceRules() {
+  $('prRows').innerHTML = PR.rules.map((r, i) => '<tr><td><b>' + esc(r.vendor || 'Alle merken') + '</b>' + (r.tag ? '<div class="sub2">label ' + esc(r.tag) + '</div>' : '') + '</td><td>' + esc(ruleText(r)) + '<div class="sub2">minimum marge ' + (r.minMargin || 0) + '%</div></td>' +
+    '<td class="sub2">' + (r.lastRun ? esc(new Date(r.lastRun).toLocaleString('nl-BE', { dateStyle: 'short', timeStyle: 'short' })) + '<br>' + esc(r.lastResult || '') : 'Nog niet toegepast') + '</td>' +
+    '<td><div class="actions" style="justify-content:flex-end"><button class="btn small" data-prprev="' + i + '">Voorbeeld</button><button class="btn small ghost" data-predit="' + i + '">Bewerken</button></div></td></tr>').join('') ||
+    '<tr><td colspan="4" class="empty">Nog geen prijsregels. Klik op "Prijsregel toevoegen".</td></tr>';
+  $('prRows').querySelectorAll('[data-predit]').forEach((b) => b.addEventListener('click', () => editPriceRule(Number(b.dataset.predit))));
+  $('prRows').querySelectorAll('[data-prprev]').forEach((b) => b.addEventListener('click', () => previewPriceRule(PR.rules[Number(b.dataset.prprev)], Number(b.dataset.prprev))));
+}
+function editPriceRule(i) {
+  const r = i == null ? { vendor: '', tag: '', basis: 'cost', factor: 2, discount: 10, round: 'none', cmp: 'keep', minMargin: 20 } : PR.rules[i];
+  PR.editing = i;
+  $('preVendor').innerHTML = '<option value="">Kies een merk…</option>' + vendorList.map((v) => '<option' + (v === r.vendor ? ' selected' : '') + '>' + esc(v) + '</option>').join('');
+  $('preTag').value = r.tag || ''; $('preBasis').value = r.basis; $('preFactor').value = r.factor; $('preDisc').value = r.discount || 0;
+  $('preRound').value = r.round; $('preCmp').value = r.cmp; $('preMin').value = r.minMargin || 0;
+  $('preDel').classList.toggle('hidden', i == null);
+  $('prEditor').classList.remove('hidden'); updateRuleExample();
+  $('prEditor').scrollIntoView({ behavior: 'smooth' });
+}
+function ruleFromForm() {
+  return { vendor: $('preVendor').value, tag: $('preTag').value.trim(), basis: $('preBasis').value, factor: Number(String($('preFactor').value).replace(',', '.')) || 1,
+    discount: Number(String($('preDisc').value).replace(',', '.')) || 0, round: $('preRound').value, cmp: $('preCmp').value, minMargin: Number($('preMin').value) || 0 };
+}
+function calcPrices(r, v) {
+  const cost = v.cost, price = v.price, cmp = v.cmp;
+  const basis = r.basis === 'cost' ? cost : r.basis === 'compare' ? cmp : price;
+  if (!(basis > 0)) return { skip: r.basis === 'cost' ? 'geen inkoopprijs' : r.basis === 'compare' ? 'geen doorstreepprijs' : 'geen prijs' };
+  const np = roundPrice(basis * r.factor * (1 - (r.discount || 0) / 100), r.round);
+  let nc = cmp;
+  if (r.cmp === 'advice') nc = Math.round(basis * r.factor * 100) / 100;
+  else if (r.cmp === 'basis') nc = basis;
+  else if (r.cmp === 'clear') nc = null;
+  if (nc !== null && nc <= np) nc = null; // een doorstreepprijs lager dan de prijs toont Shopify niet
+  const margin = cost > 0 ? (np - cost) / np * 100 : null;
+  return { np, nc, margin, low: margin !== null && margin < (r.minMargin || 0) };
+}
+function updateRuleExample() {
+  const r = ruleFromForm();
+  const ex = calcPrices(r, { cost: 10, price: 20, cmp: 25 });
+  $('preEx').textContent = ex.skip ? '' : 'Voorbeeld met inkoop € 10, prijs € 20, doorstreepprijs € 25 → nieuwe prijs ' + eur(ex.np) + (ex.nc ? ', doorstreepprijs ' + eur(ex.nc) : ', geen doorstreepprijs') + (ex.margin !== null ? ', marge ' + Math.round(ex.margin) + '%' : '') + '.';
+}
+async function previewPriceRule(r, idx) {
+  if (!r.vendor) { toast('Kies een merk.', true); return; }
+  PR.stop = false; PR.preview = null; $('prPrev').classList.add('hidden');
+  const q = 'vendor:' + JSON.stringify(r.vendor) + (r.tag ? ' AND tag:' + JSON.stringify(r.tag) : '');
+  const total = (await gql('query($q:String){ productVariantsCount(query:$q, limit:null){count} }', { q })).productVariantsCount.count;
+  const plan = new Map(); let seen = 0, skipAct = 0, skipNo = 0, same = 0, low = 0, after = null;
+  $('prStop').classList.remove('hidden');
+  try {
+    for (;;) {
+      if (PR.stop) throw new Error('Gestopt');
+      const d = await gql('query($q:String,$a:String){ productVariants(first: 250, after: $a, query: $q){ pageInfo { hasNextPage endCursor } nodes { id sku title price compareAtPrice product { id title } inventoryItem { unitCost { amount } } metafield(namespace: "cs_pim", key: "actie"){ value } } } }', { q, a: after });
+      for (const v of d.productVariants.nodes) {
+        seen++;
+        if (v.metafield && v.metafield.value) { skipAct++; continue; }
+        const cur = { cost: v.inventoryItem.unitCost ? +v.inventoryItem.unitCost.amount : null, price: +v.price, cmp: v.compareAtPrice ? +v.compareAtPrice : null };
+        const c = calcPrices(r, cur);
+        if (c.skip) { skipNo++; continue; }
+        if (c.low) low++;
+        if (Math.abs(c.np - cur.price) < 0.005 && (c.nc ?? null) === (cur.cmp ?? null)) { same++; continue; }
+        const a = plan.get(v.product.id) || { pid: v.product.id, title: v.product.title, ch: [] };
+        a.ch.push({ id: v.id, sku: v.sku, title: v.title, old: cur, np: c.np, nc: c.nc, margin: c.margin, low: c.low });
+        plan.set(v.product.id, a);
+      }
+      $('prProg').textContent = 'Nakijken: ' + seen.toLocaleString('nl-BE') + ' van ' + Number(total).toLocaleString('nl-BE') + ' varianten…';
+      if (!d.productVariants.pageInfo.hasNextPage) break;
+      after = d.productVariants.pageInfo.endCursor;
+    }
+  } catch (e) { $('prStop').classList.add('hidden'); $('prProg').textContent = ''; toast(e.message, e.message !== 'Gestopt'); return; }
+  $('prStop').classList.add('hidden'); $('prProg').textContent = '';
+  const ch = [...plan.values()].flatMap((x) => x.ch);
+  const avg = ch.length ? ch.reduce((s, x) => s + (x.np - x.old.price) / x.old.price * 100, 0) / ch.length : 0;
+  PR.preview = { r, idx, plan: [...plan.values()], n: ch.length };
+  $('prPrevSum').innerHTML = '<b>' + ch.length.toLocaleString('nl-BE') + '</b> prijzen wijzigen in <b>' + plan.size.toLocaleString('nl-BE') + '</b> producten, gemiddeld ' + (avg >= 0 ? '+' : '') + avg.toFixed(1).replace('.', ',') + '%.' +
+    '<div class="sub2" style="margin-top:4px">' + seen.toLocaleString('nl-BE') + ' varianten nagekeken · ' + same.toLocaleString('nl-BE') + ' al juist' + (skipAct ? ' · ' + skipAct + ' overgeslagen (lopende actie)' : '') + (skipNo ? ' · ' + skipNo.toLocaleString('nl-BE') + ' overgeslagen (' + (r.basis === 'cost' ? 'geen inkoopprijs' : 'geen basisprijs') + ')' : '') + '</div>' +
+    (low ? '<div class="notice warn" style="margin:8px 0 0">' + low.toLocaleString('nl-BE') + ' varianten komen onder de minimum marge van ' + r.minMargin + '%. Kijk de inkoopprijzen of de regel na.</div>' : '');
+  $('prPrevRows').innerHTML = ch.slice(0, 40).map((x) => '<tr><td>' + esc(x.sku || '') + '<div class="sub2">' + esc(x.title) + '</div></td><td class="r">' + (x.old.cost ? eur(x.old.cost) : '–') + '</td><td class="r">' + eur(x.old.price) + (x.old.cmp ? '<div class="sub2"><s>' + eur(x.old.cmp) + '</s></div>' : '') + '</td><td class="r"><b>' + eur(x.np) + '</b>' + (x.nc ? '<div class="sub2"><s>' + eur(x.nc) + '</s></div>' : '') + '</td><td class="r">' + (x.margin === null ? '–' : '<span class="score ' + (x.low ? 's-lo' : x.margin < 35 ? 's-mid' : 's-hi') + '">' + Math.round(x.margin) + '%</span>') + '</td></tr>').join('') || '<tr><td colspan="5" class="empty">Niets te wijzigen: alle prijzen kloppen al met deze regel.</td></tr>';
+  $('prApply').disabled = !ch.length;
+  $('prPrev').classList.remove('hidden'); $('prPrev').scrollIntoView({ behavior: 'smooth' });
+}
+function downloadCSV(name, rows) {
+  const csv = rows.map((r) => r.map((c) => { const s = String(c ?? ''); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(';')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+}
+async function applyPriceRule() {
+  const P0 = PR.preview; if (!P0 || !P0.n) return;
+  if (!await confirmBox('Prijzen aanpassen?', P0.n.toLocaleString('nl-BE') + ' prijzen van ' + P0.r.vendor + ' worden aangepast in Shopify. Er wordt eerst een back-up (CSV) met de oude prijzen gedownload; daarmee kun je alles terugzetten.', 'Prijzen aanpassen')) return;
+  const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
+  downloadCSV('prijzen-backup-' + P0.r.vendor.replace(/\W+/g, '-') + '-' + stamp + '.csv', [['variant_id', 'sku', 'product', 'variant', 'oude_prijs', 'oude_doorstreepprijs', 'nieuwe_prijs', 'nieuwe_doorstreepprijs']]
+    .concat(P0.plan.flatMap((p) => p.ch.map((x) => [x.id, x.sku, p.title, x.title, x.old.price.toFixed(2), x.old.cmp === null ? '' : x.old.cmp.toFixed(2), x.np.toFixed(2), x.nc === null ? '' : x.nc.toFixed(2)]))));
+  let n = 0, errs = 0; PR.stop = false;
+  busy('Prijzen aanpassen… 0 / ' + P0.plan.length);
+  await pool(P0.plan, 3, async (p) => {
+    if (PR.stop) return;
+    try {
+      for (let i = 0; i < p.ch.length; i += 100) {
+        const d = await gql('mutation($pid: ID!, $v: [ProductVariantsBulkInput!]!){ productVariantsBulkUpdate(productId: $pid, variants: $v){ userErrors { message } } }',
+          { pid: p.pid, v: p.ch.slice(i, i + 100).map((x) => ({ id: x.id, price: x.np.toFixed(2), compareAtPrice: x.nc === null ? null : x.nc.toFixed(2) })) });
+        if (d.productVariantsBulkUpdate.userErrors.length) errs++;
+      }
+    } catch (e) { errs++; }
+    n++; busy('Prijzen aanpassen… ' + n + ' / ' + P0.plan.length);
+  });
+  busy(null);
+  const res = P0.n + ' prijzen in ' + (P0.plan.length - errs) + ' producten' + (errs ? ', ' + errs + ' fouten' : '');
+  toast('Aangepast: ' + res, !!errs);
+  if (P0.idx != null && PR.rules[P0.idx]) { PR.rules[P0.idx].lastRun = new Date().toISOString(); PR.rules[P0.idx].lastResult = res; await savePriceRules().catch(() => {}); }
+  PR.preview = null; $('prPrev').classList.add('hidden'); renderPriceRules();
+}
+async function restorePrices(file) {
+  const text = await file.text();
+  const lines = text.replace(/^﻿/, '').split(/\r?\n/).filter(Boolean).map((l) => l.split(';').map((c) => c.replace(/^"|"$/g, '')));
+  const h = lines.shift() || []; const iv = h.indexOf('variant_id'), ip = h.indexOf('oude_prijs'), ic = h.indexOf('oude_doorstreepprijs');
+  if (iv < 0 || ip < 0) { toast('Dit is geen back-upbestand van de app.', true); return; }
+  const ids = lines.map((l) => ({ id: l[iv], price: l[ip], cmp: l[ic] || null }));
+  if (!await confirmBox('Prijzen terugzetten?', ids.length.toLocaleString('nl-BE') + ' varianten krijgen hun oude prijs en doorstreepprijs terug uit ' + file.name + '.', 'Terugzetten')) return;
+  busy('Producten opzoeken…');
+  const byProd = new Map();
+  for (let i = 0; i < ids.length; i += 100) {
+    const d = await gql('query($ids:[ID!]!){ nodes(ids: $ids){ ... on ProductVariant { id product { id } } } }', { ids: ids.slice(i, i + 100).map((x) => x.id) });
+    d.nodes.forEach((nd, j) => { if (nd) { const a = byProd.get(nd.product.id) || []; a.push(ids[i + j]); byProd.set(nd.product.id, a); } });
+  }
+  let n = 0, errs = 0;
+  await pool([...byProd.entries()], 3, async ([pid, vs]) => {
+    try {
+      const d = await gql('mutation($pid: ID!, $v: [ProductVariantsBulkInput!]!){ productVariantsBulkUpdate(productId: $pid, variants: $v){ userErrors { message } } }', { pid, v: vs.map((x) => ({ id: x.id, price: x.price, compareAtPrice: x.cmp })) });
+      if (d.productVariantsBulkUpdate.userErrors.length) errs++;
+    } catch (e) { errs++; }
+    n++; busy('Terugzetten… ' + n + ' / ' + byProd.size);
+  });
+  busy(null); toast('Teruggezet in ' + (byProd.size - errs) + ' producten' + (errs ? ', ' + errs + ' fouten' : ''), !!errs);
+}
+['preBasis', 'preFactor', 'preDisc', 'preRound', 'preCmp'].forEach((id) => { $(id).addEventListener('input', updateRuleExample); $(id).addEventListener('change', updateRuleExample); });
+$('prAdd').addEventListener('click', () => editPriceRule(null));
+$('preCancel').addEventListener('click', () => $('prEditor').classList.add('hidden'));
+$('preSave').addEventListener('click', async () => {
+  const r = ruleFromForm(); if (!r.vendor) { toast('Kies een merk.', true); return; }
+  if (PR.editing == null) PR.rules.push(r); else PR.rules[PR.editing] = Object.assign(PR.rules[PR.editing], r);
+  try { await savePriceRules(); toast('Prijsregel opgeslagen'); $('prEditor').classList.add('hidden'); renderPriceRules(); } catch (e) { toast(e.message, true); }
+});
+$('prePreview').addEventListener('click', () => previewPriceRule(ruleFromForm(), PR.editing));
+$('preDel').addEventListener('click', async () => {
+  if (PR.editing == null || !await confirmBox('Prijsregel verwijderen?', 'Alleen de regel verdwijnt; de prijzen in de shop blijven zoals ze zijn.', 'Verwijderen')) return;
+  PR.rules.splice(PR.editing, 1); try { await savePriceRules(); } catch (e) { toast(e.message, true); }
+  $('prEditor').classList.add('hidden'); renderPriceRules();
+});
+$('prStop').addEventListener('click', () => { PR.stop = true; });
+$('prApply').addEventListener('click', applyPriceRule);
+$('prCancelPrev').addEventListener('click', () => { PR.preview = null; $('prPrev').classList.add('hidden'); });
+$('prRestore').addEventListener('change', (e) => { if (e.target.files[0]) restorePrices(e.target.files[0]); e.target.value = ''; });
+
 // ---------- Producten ----------
 const P = { status: '', cursor: null, history: [], page: 1, selected: new Set(), nodes: [], next: {} };
 let collList = [];
@@ -2138,7 +2349,7 @@ const PDQ = `query($id: ID!, $a: String, $p: ID!) { product(id: $id) {
   options { name position values }
   media(first: 100) { nodes { id alt mediaContentType status preview { image { url(transform:{maxWidth:900}) } } ... on MediaImage { image { url(transform:{maxWidth:120}) } } } }
   collections(first: 50) { nodes { id title ruleSet { appliedDisjunctively } } }
-  variants(first: 250, after: $a) { nodes { id title sku barcode price compareAtPrice position
+  variants(first: 250, after: $a) { nodes { id title sku barcode price compareAtPrice position inventoryItem { unitCost { amount } }
     selectedOptions { name value } actie: metafield(namespace: "cs_pim", key: "actie") { value } media(first: 1) { nodes { id ... on MediaImage { image { url(transform:{maxWidth:120}) } } } } }
     pageInfo { hasNextPage endCursor } } } }`;
 async function leaveProduct() {
@@ -2224,12 +2435,13 @@ function renderProductPage() {
           '<div style="flex:1"><div class="cg-name">' + esc(color) + '</div><div class="cg-meta">' + vs.length + (vs.length === 1 ? ' variant' : ' varianten') + (vs.length ? ' · ' + (lo === hi ? eur(lo) : eur(lo) + ' – ' + eur(hi)) : '') + '</div></div>' +
           '<span class="hint">▾</span></summary><div class="cg-body">' +
           (vs.length > 1 ? '<div class="cg-bulk">Hele kleur: prijs <input type="text" inputmode="decimal" data-gp="' + gi + '" placeholder="prijs"> doorstreept <input type="text" inputmode="decimal" data-gc="' + gi + '" placeholder="leeg = geen"> <button class="btn small sec" data-ga="' + gi + '">Toepassen</button></div>' : '') +
-          '<div class="tbl"><table><thead><tr><th>' + esc(otherOpts.join(' / ') || 'Variant') + '</th><th>Artikelnummer (SKU)</th><th class="hide-sm">EAN</th><th>Prijs</th><th>Doorstreept</th></tr></thead><tbody>' +
+          '<div class="tbl"><table><thead><tr><th>' + esc(otherOpts.join(' / ') || 'Variant') + '</th><th>Artikelnummer (SKU)</th><th class="hide-sm">EAN</th><th>Prijs</th><th>Doorstreept</th><th class="hide-sm r">Inkoop / marge</th></tr></thead><tbody>' +
           vs.map((v) => '<tr data-g="' + gi + '"><td>' + esc(v.selectedOptions.filter((o) => !colorOpt || o.name !== colorOpt.name).map((o) => o.value).join(' / ') || v.title) + '</td>' +
             '<td><input type="text" class="vin" data-v="' + esc(v.id) + '" data-f="sku" value="' + esc(v.sku || '') + '"></td>' +
             '<td class="hide-sm sub2">' + esc(v.barcode || '–') + '</td>' +
             '<td><input type="text" inputmode="decimal" class="vin" data-v="' + esc(v.id) + '" data-f="price" value="' + fmt2(v.price) + '"></td>' +
-            '<td><input type="text" inputmode="decimal" class="vin" data-v="' + esc(v.id) + '" data-f="compareAtPrice" value="' + fmt2(v.compareAtPrice) + '">' + (() => { try { const a = v.actie && JSON.parse(v.actie.value); return a ? '<span class="actbadge" title="Prijs v\u00f3\u00f3r de actie: ' + esc(eur(a.p)) + '">' + esc(a.a) + '</span>' : ''; } catch (e) { return ''; } })() + '</td></tr>').join('') +
+            '<td><input type="text" inputmode="decimal" class="vin" data-v="' + esc(v.id) + '" data-f="compareAtPrice" value="' + fmt2(v.compareAtPrice) + '">' + (() => { try { const a = v.actie && JSON.parse(v.actie.value); return a ? '<span class="actbadge" title="Prijs v\u00f3\u00f3r de actie: ' + esc(eur(a.p)) + '">' + esc(a.a) + '</span>' : ''; } catch (e) { return ''; } })() + '</td>' +
+            '<td class="hide-sm r sub2">' + (() => { const c = v.inventoryItem && v.inventoryItem.unitCost ? +v.inventoryItem.unitCost.amount : 0; if (!c) return '\u2013'; const m = (+v.price - c) / +v.price * 100; return eur(c) + ' <span class="score ' + (m < 20 ? 's-lo' : m < 35 ? 's-mid' : 's-hi') + '">' + Math.round(m) + '%</span>'; })() + '</td></tr>').join('') +
           '</tbody></table></div></div></details>';
       }).join('') + '</div>' + renderSeoCard() +
     '<div class="card"><div class="head"><div><h2>Frans</h2><p class="lead">Wat Franstalige klanten zien. Leeg = de webshop toont de Nederlandse tekst.</p></div><div id="frState"></div></div><div id="frBody"><span class="spinner"></span></div></div>';
