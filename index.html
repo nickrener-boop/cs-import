@@ -150,6 +150,10 @@
   .busy { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:var(--brand); color:#fff; padding:10px 16px; border-radius:12px; z-index:15; display:flex; gap:10px; align-items:center; box-shadow:0 8px 24px rgba(0,0,0,.2); }
   .busy .spinner { border-color: rgba(255,255,255,.35); border-top-color:#fff; }
   @media (max-width: 720px) { .hide-sm { display:none; } }
+  .seg { display:inline-flex; background:#e9ebef; border-radius:10px; padding:3px; }
+  .seg button { border:0; background:transparent; font:inherit; font-weight:600; color:var(--muted); padding:6px 12px; border-radius:8px; cursor:pointer; }
+  .seg button.on { background:#fff; color:var(--ink); box-shadow:0 1px 2px rgba(0,0,0,.08); }
+  #oAllRows tr { cursor:pointer; } #oAllRows tr:hover td { background:var(--soft); }
   .oboard { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; align-items:start; }
   @media (max-width: 900px) { .oboard { grid-template-columns:1fr 1fr; } }
   @media (max-width: 560px) { .oboard { grid-template-columns:1fr; } }
@@ -216,7 +220,7 @@
   <div class="top">
     <div class="brand">
       <div class="logo">C<span>&amp;</span>S</div>
-      <div><h1>Productbeheer</h1><p>Collecties en producten van C&amp;S Safety &amp; Workwear · v4.2</p></div>
+      <div><h1>Productbeheer</h1><p>Collecties en producten van C&amp;S Safety &amp; Workwear · v4.3</p></div>
     </div>
     <button class="btn sec small" id="btnRefreshAll">↻ Vernieuwen</button>
   </div>
@@ -273,11 +277,12 @@
   <!-- ===================== ORDERS ===================== -->
   <section id="tab-orders" class="hidden">
     <div class="toolbar" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
-      <div class="actions" style="flex-wrap:wrap"><input type="search" id="oSearch" placeholder="Zoek order, klant of artikelnummer" style="min-width:260px">
+      <div class="actions" style="flex-wrap:wrap"><div class="seg" id="oView"><button data-v="open" class="on">Te verwerken</button><button data-v="all">Alle orders</button></div><input type="search" id="oSearch" placeholder="Zoek order, klant of artikelnummer" style="min-width:260px">
         <button class="btn small sec" id="oRefresh">Vernieuwen</button><span class="sub2" id="oUpdated"></span></div>
       <div class="actions" style="flex-wrap:wrap"><button class="btn small sec" id="oPickList">Picklijst</button><button class="btn small sec" id="oSlips">Pakbonnen</button><button class="btn small" id="oScreen">Magazijnscherm</button></div>
     </div>
     <p class="hint" style="margin:0 0 10px">Klik op een order om te picken en te verzenden. Vink orders aan om voor alleen die orders een picklijst of pakbonnen te printen. Het bord ververst elke 30 seconden.</p>
+    <div class="card hidden" id="oAll" style="padding:0"><div class="tbl"><table><thead><tr><th>Order</th><th>Datum</th><th>Klant</th><th class="hide-sm">Plaats</th><th class="r">Totaal</th><th>Betaling</th><th>Verwerking</th><th class="hide-sm">Track &amp; trace</th></tr></thead><tbody id="oAllRows"></tbody></table></div><div class="toolbar" style="padding:10px 14px"><button class="btn small sec hidden" id="oMore">Meer laden</button><span class="hint" id="oAllHint"></span></div></div>
     <div class="oboard" id="oBoard"><div class="card"><span class="spinner"></span> Orders laden…</div></div>
   </section>
 
@@ -1469,7 +1474,7 @@ async function loadOrders() {
     O.list = a.orders.nodes.concat(b.orders.nodes.filter((o) => !a.orders.nodes.some((x) => x.id === o.id)));
     if (O.loadedOnce && fresh.length) toast(fresh.length === 1 ? 'Nieuwe order ' + fresh[0].name : fresh.length + ' nieuwe orders');
     O.loadedOnce = true;
-    renderOrders();
+    if (O.view !== 'all') renderOrders(); else $('k-orders').textContent = O.list.filter((o) => orderStage(o) !== 'done').length;
     $('oUpdated').textContent = 'Bijgewerkt om ' + new Date().toLocaleTimeString('nl-BE', { hour: '2-digit', minute: '2-digit' });
   } catch (e) {
     $('oBoard').innerHTML = '<div class="card empty">' + esc(/protected|customer data|Access denied|Geen toegang/i.test(e.message) ? 'Orders lezen lukt nog niet: ' + e.message + ' Kijk na of de app-update (Bijwerken) en de aanvraag voor klantgegevens in orde zijn.' : e.message) + '</div>';
@@ -1640,7 +1645,36 @@ function printDocs(orders, kind) {
   setTimeout(() => window.print(), 50);
 }
 $('oSearch').addEventListener('input', renderOrders);
-$('oRefresh').addEventListener('click', loadOrders);
+$('oRefresh').addEventListener('click', () => O.view === 'all' ? loadAllOrders() : loadOrders());
+// ----- Alle orders (ook afgewerkte, uit Shopify) -----
+const OA = { list: [], cursor: null, q: '' };
+const fulBadge = (o) => { const st = orderStage(o); if (o.cancelledAt) return '<span class="badge b-err">Geannuleerd</span>';
+  return st === 'done' ? '<span class="badge b-ok">' + (isPickup(o) ? 'Afgehaald' : 'Verzonden') + '</span>' : '<span class="badge b-warn">' + ({ new: 'Nieuw', pick: 'Picken', pack: 'Ingepakt' }[st]) + '</span>'; };
+async function loadAllOrders(more) {
+  if (!more) { OA.list = []; OA.cursor = null; $('oAllRows').innerHTML = '<tr><td colspan="8" class="empty"><span class="spinner"></span></td></tr>'; }
+  const s = $('oSearch').value.trim();
+  try {
+    const d = await gql('query($q:String,$a:String){ orders(first: 50, after: $a, query: $q, sortKey: CREATED_AT, reverse: true){ pageInfo { hasNextPage endCursor } nodes { ' + ORDF + ' } } }', { q: s || null, a: OA.cursor });
+    OA.list = OA.list.concat(d.orders.nodes); OA.cursor = d.orders.pageInfo.hasNextPage ? d.orders.pageInfo.endCursor : null;
+    d.orders.nodes.forEach((o) => { if (!O.list.some((x) => x.id === o.id)) O.list.push(o); });
+    $('oAllRows').innerHTML = OA.list.map((o) => { const t = o.fulfillments[0] && o.fulfillments[0].trackingInfo[0]; const a = o.shippingAddress;
+      return '<tr data-oid="' + esc(o.id) + '"><td><b>' + esc(o.name) + '</b></td><td>' + new Date(o.createdAt).toLocaleDateString('nl-BE') + '</td><td>' + esc((o.customer && o.customer.displayName) || (a && a.name) || '') + '</td><td class="hide-sm">' + esc(a ? a.city || '' : '') + '</td><td class="r">' + eur(o.totalPriceSet.shopMoney.amount) + '</td><td>' + payBadge(o) + '</td><td>' + fulBadge(o) + '</td><td class="hide-sm sub2">' + (t ? (t.url ? '<a target="_blank" href="' + esc(t.url) + '" onclick="event.stopPropagation()">' : '') + esc((t.company || '') + ' ' + (t.number || '')) + (t.url ? '</a>' : '') : '') + '</td></tr>'; }).join('') || '<tr><td colspan="8" class="empty">Geen orders gevonden.</td></tr>';
+    $('oAllRows').querySelectorAll('tr[data-oid]').forEach((r) => r.addEventListener('click', () => openOrder(r.dataset.oid)));
+    $('oMore').classList.toggle('hidden', !OA.cursor);
+    $('oAllHint').textContent = OA.list.length + ' orders' + (s ? ' gevonden' : '') + '. Shopify geeft deze app orders van de laatste 60 dagen; oudere orders open je in Shopify zelf.';
+  } catch (e) { $('oAllRows').innerHTML = '<tr><td colspan="8" class="empty">' + esc(e.message) + '</td></tr>'; }
+}
+function setOrderView(v) {
+  O.view = v; document.querySelectorAll('#oView button').forEach((b) => b.classList.toggle('on', b.dataset.v === v));
+  $('oAll').classList.toggle('hidden', v !== 'all'); $('oBoard').classList.toggle('hidden', v === 'all');
+  ['oPickList', 'oSlips', 'oScreen'].forEach((id) => $(id).classList.toggle('hidden', v === 'all'));
+  if (v === 'all') loadAllOrders(); else renderOrders();
+}
+document.querySelectorAll('#oView button').forEach((b) => b.addEventListener('click', () => setOrderView(b.dataset.v)));
+$('oMore').addEventListener('click', () => loadAllOrders(true));
+let oSearchT = null;
+$('oSearch').addEventListener('input', () => { if (O.view === 'all') { clearTimeout(oSearchT); oSearchT = setTimeout(() => loadAllOrders(), 400); } });
+
 $('oPickList').addEventListener('click', () => {
   const os = O.sel.size ? O.list.filter((o) => O.sel.has(o.id)) : O.list.filter((o) => orderStage(o) === 'pick' || orderStage(o) === 'new');
   if (!os.length) { toast('Geen orders om te picken.', true); return; }
@@ -1652,7 +1686,7 @@ $('oSlips').addEventListener('click', () => {
   printDocs(os, 'pakbon');
 });
 $('oScreen').addEventListener('click', () => { document.body.classList.toggle('wall'); $('oScreen').textContent = document.body.classList.contains('wall') ? 'Magazijnscherm sluiten' : 'Magazijnscherm'; });
-$('odBack').addEventListener('click', () => { go('orders'); renderOrders(); });
+$('odBack').addEventListener('click', () => { go('orders'); setOrderView(O.view); });
 
 if (inAdmin) loadOrders();
 
